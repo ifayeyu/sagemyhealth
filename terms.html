@@ -106,14 +106,23 @@
     @media (max-width: 660px) { .nav-links { display: none; } .nav-hamburger { display: flex !important; } .nav-cta { display: none; } }
     @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
     @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
-  </style>
+  
+/* Nav bar matches footer background */
+.site-nav{background:var(--sage-dark);border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-links a,.nav-links a.active{color:#fff}
+.nav-links a:hover{color:rgba(255,255,255,.75)}
+.nav-cta{background:#fff;color:var(--sage-dark)}
+.nav-cta:hover{background:rgba(255,255,255,.88)}
+.nav-hamburger span{background:#fff}
+.nav-hamburger:hover{background:rgba(255,255,255,.12)}
+</style>
 </head>
 <body>
 
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo" aria-label="SageMyHealth home">
-      <img src="calculators/assets/sage-logo-header.png" alt="SageMyHealth" />
+      <img src="calculators/assets/sage-logo-footer.png" alt="SageMyHealth" />
     </a>
     <ul class="nav-links">
       <li><a href="index.html#categories">Calculators</a></li>

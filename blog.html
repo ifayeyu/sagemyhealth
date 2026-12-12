@@ -156,7 +156,7 @@
 
     /* ─── PAGE HERO ─────────────────────────────────── */
     .page-hero {
-      background: linear-gradient(150deg, var(--sage-dark) 0%, #3a5546 55%, #4a6a57 100%);
+      background: #E9F2EB;
       padding: 60px 24px 64px;
       position: relative; overflow: hidden;
     }
@@ -170,21 +170,21 @@
     .hero-label {
       display: inline-flex; align-items: center; gap: 7px;
       font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
-      text-transform: uppercase; color: #BED0BF;
-      background: rgba(163,212,120,0.12); border: 1px solid rgba(163,212,120,0.25);
+      text-transform: uppercase; color: var(--sage-dark);
+      background: rgba(255,255,255,0.7); border: 1px solid rgba(58,85,70,0.2);
       border-radius: 20px; padding: 5px 14px; margin-bottom: 20px;
     }
     .page-hero h1 {
       font-size: clamp(30px, 4.5vw, 48px);
       font-weight: 800;
-      color: #fff;
+      color: var(--text-dark);
       letter-spacing: -0.6px;
       line-height: 1.14;
       margin-bottom: 18px;
     }
     .page-hero p {
       font-size: 17px;
-      color: rgba(255,255,255,0.72);
+      color: var(--text-mid);
       line-height: 1.75;
       max-width: 520px;
       margin: 0 auto 28px;
@@ -195,9 +195,9 @@
       gap: 32px; flex-wrap: wrap;
     }
     .hero-stat { display: flex; flex-direction: column; align-items: center; }
-    .hero-stat-num { font-size: 28px; font-weight: 800; color: #fff; line-height: 1; }
-    .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 500; margin-top: 3px; white-space: nowrap; }
-    .hero-stat-divider { width: 1px; height: 36px; background: rgba(255,255,255,0.15); }
+    .hero-stat-num { font-size: 28px; font-weight: 800; color: var(--sage-dark); line-height: 1; }
+    .hero-stat-label { font-size: 12px; color: var(--text-mid); font-weight: 500; margin-top: 3px; white-space: nowrap; }
+    .hero-stat-divider { width: 1px; height: 36px; background: rgba(0,0,0,0.12); }
 
     /* ─── MAIN WRAPPER ──────────────────────────────── */
     .blog-page { max-width: 1200px; margin: 0 auto; padding: 56px 24px 96px; }
@@ -501,7 +501,16 @@
       .footer-brand { grid-column: 1 / -1; }
     }
     @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
-  </style>
+  
+/* Nav bar matches footer background */
+.site-nav{background:var(--sage-dark);border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-links a,.nav-links a.active{color:#fff}
+.nav-links a:hover{color:rgba(255,255,255,.75)}
+.nav-cta{background:#fff;color:var(--sage-dark)}
+.nav-cta:hover{background:rgba(255,255,255,.88)}
+.nav-hamburger span{background:#fff}
+.nav-hamburger:hover{background:rgba(255,255,255,.12)}
+</style>
 </head>
 <body>
 
@@ -509,7 +518,7 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
-      <img src="calculators/assets/sage-logo-header.png" alt="SageMyHealth" style="height:47px;width:auto;object-fit:contain" />
+      <img src="calculators/assets/sage-logo-footer.png" alt="SageMyHealth" style="height:47px;width:auto;object-fit:contain" />
     </a>
     <ul class="nav-links">
       <li><a href="index.html#categories">Calculators</a></li>
