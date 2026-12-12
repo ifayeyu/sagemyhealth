@@ -470,7 +470,7 @@
     .cat-group-line { flex: 1; height: 1px; background: var(--border); }
 
     .cat-card {
-      background: var(--bg);
+      background: var(--white);
       border: 1.5px solid var(--border);
       border-radius: var(--r-lg); padding: 20px 20px 18px;
       display: flex; flex-direction: column; gap: 10px;
@@ -487,10 +487,20 @@
     .cat-card.mind::before   { background: var(--pillar-mind); }
     .cat-card.women::before  { background: var(--pillar-women); }
 
+    /* Outline = 50% of each section's header pill color; full color on hover */
+    .cat-card.body   { border-color: rgba(134, 173, 149, 0.5); }
+    .cat-card.heart  { border-color: rgba(111, 154, 197, 0.5); }
+    .cat-card.mind   { border-color: rgba(164, 150, 200, 0.5); }
+    .cat-card.women  { border-color: rgba(185, 157, 139, 0.5); }
+
     .cat-card:hover {
-      border-color: var(--sage-light); background: var(--white);
+      background: var(--white);
       transform: translateY(-2px);
     }
+    .cat-card.body:hover   { border-color: var(--pillar-body); }
+    .cat-card.heart:hover  { border-color: var(--pillar-heart); }
+    .cat-card.mind:hover   { border-color: var(--pillar-mind); }
+    .cat-card.women:hover  { border-color: var(--pillar-women); }
     .cat-card:hover::before { opacity: 1; }
     .cat-icon-wrap {
       width: 44px; height: 44px; background: var(--white);
