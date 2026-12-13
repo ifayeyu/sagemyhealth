@@ -49,6 +49,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--amber-soft:#FEF3C7;--amber-text:#92400E;--green-soft:#D1FAE5;--green-text:#065F46;--red-soft:#FEE2E2;--red-text:#991B1B}
+
     :root {
       --sage: #5D7A66;
       --sage-dark: #3D5044;
@@ -633,12 +636,21 @@
 <p class="editorial-intro">Pulmonary function testing measures how efficiently your lungs move air in and out, and how well oxygen and carbon dioxide are exchanged. The two key values estimated here &#8212; FVC (Forced Vital Capacity) and FEV1 (Forced Expiratory Volume in 1 second) &#8212; are the foundation of clinical spirometry, the standard test used to diagnose and monitor asthma, COPD, and other respiratory conditions. Your results are compared to predicted values based on your age, sex, height, and ethnicity, generating a percent-predicted score. A value of 80% predicted is the lower threshold of normal in most clinical guidelines. Beyond their diagnostic role, FEV1 and FVC are powerful predictors of all-cause mortality in longitudinal studies &#8212; better lung function at any age is associated with longer, healthier life.</p>
 <p class="editorial-h3">What Your Score Means</p>
 <div class="score-grid"><div class="score-cell green"><div class="score-cell-label">Normal</div><div class="score-cell-range">&#8805;80% predicted</div><div class="score-cell-desc">Lung function within the expected normal range for your age, sex, and height. No obstructive or restrictive pattern detected.</div></div><div class="score-cell yellow"><div class="score-cell-label">Mild Reduction</div><div class="score-cell-range">70&#8211;79% predicted</div><div class="score-cell-desc">Slight reduction in lung function. May reflect early pathology, measurement variability, or normal variation. Clinical spirometry with bronchodilator testing is recommended for confirmation.</div></div><div class="score-cell orange"><div class="score-cell-label">Moderate Reduction</div><div class="score-cell-range">50&#8211;69% predicted</div><div class="score-cell-desc">Significant reduction in ventilatory capacity. Medical evaluation is recommended, including spirometry, history, and assessment for asthma, COPD, or restrictive lung disease.</div></div><div class="score-cell red"><div class="score-cell-label">Severe Reduction</div><div class="score-cell-range">&lt;50% predicted</div><div class="score-cell-desc">Substantially impaired lung function. Clinical evaluation and management are essential. This level significantly affects exercise capacity and quality of life.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
 <p class="editorial-h3">What to Do Next</p>
 <ol class="editorial-steps">
-<li><strong>If you suspect abnormal results, get a formal spirometry test.</strong> Calculator-based estimates cannot replace clinical spirometry, which measures flow-volume loops under standardised conditions and includes bronchodilator reversibility testing &#8212; the key step that distinguishes asthma from COPD.</li>
-<li><strong>If you smoke, stop &#8212; the single most effective intervention for lung function.</strong> FEV1 declines at approximately 30&#8211;35 mL per year in healthy non-smokers; in susceptible smokers this accelerates to 60&#8211;100 mL per year. Cessation at any age significantly slows the rate of decline.</li>
-<li><strong>Aerobic exercise consistently improves respiratory function.</strong> Cardiorespiratory training increases respiratory muscle strength, tidal volume, and efficiency of gas exchange. Endurance athletes have FVC values 20&#8211;40% above age-matched sedentary individuals.</li>
-<li><strong>Monitor indoor air quality.</strong> Chronic indoor pollutants &#8212; from cooking fumes, mould, VOCs from building materials, and second-hand smoke &#8212; contribute meaningfully to respiratory impairment. HEPA filtration and ventilation are evidence-based interventions for lung health in high-exposure environments.</li>
+<li><strong>If you suspect abnormal results, get a formal spirometry test.</strong><span class="step-desc">Calculator-based estimates cannot replace clinical spirometry, which measures flow-volume loops under standardised conditions and includes bronchodilator reversibility testing &#8212; the key step that distinguishes asthma from COPD.</span></li>
+<li><strong>If you smoke, stop &#8212; the single most effective intervention for lung function.</strong><span class="step-desc">FEV1 declines at approximately 30&#8211;35 mL per year in healthy non-smokers; in susceptible smokers this accelerates to 60&#8211;100 mL per year. Cessation at any age significantly slows the rate of decline.</span></li>
+<li><strong>Aerobic exercise consistently improves respiratory function.</strong><span class="step-desc">Cardiorespiratory training increases respiratory muscle strength, tidal volume, and efficiency of gas exchange. Endurance athletes have FVC values 20&#8211;40% above age-matched sedentary individuals.</span></li>
+<li><strong>Monitor indoor air quality.</strong><span class="step-desc">Chronic indoor pollutants &#8212; from cooking fumes, mould, VOCs from building materials, and second-hand smoke &#8212; contribute meaningfully to respiratory impairment. HEPA filtration and ventilation are evidence-based interventions for lung health in high-exposure environments.</span></li>
 </ol>
 <p class="editorial-h3">Frequently Asked Questions</p>
 <div class="faq-block">

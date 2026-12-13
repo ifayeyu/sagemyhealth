@@ -49,6 +49,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--placeholder:#A3B2AA}
+
     :root {
       --sage: #5D7A66;
       --sage-dark: #3D5044;
@@ -629,22 +632,6 @@
 .faq-item[open] summary{background:#EBF2EC}
 .faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
 </style>
-            <div class="related-info"><strong>BMI Calculator</strong><span>Body mass index check</span></div>
-          </a>
-          <a href="metabolic-syndrome.html" class="related-card">
-            <div class="related-icon">⚡</div>
-            <div class="related-info"><strong>Metabolic Syndrome</strong><span>5-factor risk check</span></div>
-          </a>
-          <a href="blood-pressure.html" class="related-card">
-            <div class="related-icon">🩺</div>
-            <div class="related-info"><strong>Blood Pressure</strong><span>Understand your reading</span></div>
-          </a>
-          <a href="healthy-weight.html" class="related-card">
-            <div class="related-icon">⚖️</div>
-            <div class="related-info"><strong>Healthy Weight Range</strong><span>Ideal weight for your height</span></div>
-          </a>
-          </div>
-        </div>
 
 <!-- ── EDITORIAL CONTENT ── -->
 <section class="calc-editorial">
@@ -653,12 +640,21 @@
 <p class="editorial-intro">The waist-to-height ratio (WHtR) has emerged over the past two decades as one of the most powerful simple measures of cardiometabolic risk &#8212; more predictive of cardiovascular disease, type 2 diabetes, hypertension, and metabolic syndrome than BMI alone. Unlike BMI, which reflects total body mass relative to height, WHtR specifically captures abdominal adiposity &#8212; the accumulation of visceral fat around the abdominal organs that is metabolically distinct from subcutaneous fat. Visceral fat is not inert tissue; it is endocrinologically active, secreting inflammatory cytokines (IL-6, TNF-&#945;) and disrupting insulin signalling in ways that directly drive cardiometabolic disease. The simple rule: keep your waist circumference to less than half your height.</p>
 <p class="editorial-h3">What Your Score Means</p>
 <div class="score-grid"><div class="score-cell green"><div class="score-cell-label">Healthy</div><div class="score-cell-range">WHtR &lt; 0.50</div><div class="score-cell-desc">Waist circumference is proportionate to height. Cardiometabolic risk from abdominal adiposity is within the healthy range. Maintaining this ratio is one of the most direct protective measures for cardiovascular health.</div></div><div class="score-cell yellow"><div class="score-cell-label">Increased Risk</div><div class="score-cell-range">WHtR 0.50&#8211;0.59</div><div class="score-cell-desc">Visceral adiposity is above the optimal range. Cardiometabolic risk is measurably elevated. Interventions targeting central fat &#8212; aerobic exercise and dietary quality &#8212; directly address this measure.</div></div><div class="score-cell orange"><div class="score-cell-label">High Risk</div><div class="score-cell-range">WHtR 0.60&#8211;0.69</div><div class="score-cell-desc">Substantial excess central adiposity. A large meta-analysis by Ashwell et al. found WHtR in this range associated with approximately 2&#8211;3 times the risk of cardiovascular events compared to the healthy range.</div></div><div class="score-cell red"><div class="score-cell-label">Very High Risk</div><div class="score-cell-range">WHtR &#8805; 0.70</div><div class="score-cell-desc">Severe central adiposity. This level is associated with very high risk of type 2 diabetes, metabolic syndrome, cardiovascular disease, and non-alcoholic fatty liver disease. Medical evaluation is strongly recommended.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
 <p class="editorial-h3">What to Do Next</p>
 <ol class="editorial-steps">
-<li><strong>Measure your waist correctly for an accurate WHtR.</strong> Measure at the midpoint between the bottom of the lowest rib and the top of the hip bone (iliac crest), which is approximately at the level of the navel for most people. Take the measurement at the end of a normal exhale, with the tape parallel to the floor and snug but not compressing the skin.</li>
-<li><strong>Prioritise aerobic exercise as the most effective intervention for visceral fat.</strong> Visceral fat responds more readily to aerobic exercise than subcutaneous fat. Research consistently shows that regular cardiorespiratory training reduces visceral fat independent of total weight loss &#8212; even when body weight stays roughly the same.</li>
-<li><strong>Address dietary quality rather than just caloric quantity.</strong> Ultra-processed foods, high-fructose sweeteners (particularly from beverages), trans fats, and excessive alcohol are especially strongly associated with visceral fat accumulation. The Mediterranean and DASH dietary patterns are associated with lower WHtR in population studies.</li>
-<li><strong>Track WHtR rather than BMI as your primary health metric going forward.</strong> Because WHtR is more sensitive to changes in visceral fat and less confounded by muscle mass, it is a more clinically informative indicator of metabolic improvement than BMI. A decrease in WHtR even without significant scale weight change is a meaningful sign of improving metabolic health.</li>
+<li><strong>Measure your waist correctly for an accurate WHtR.</strong><span class="step-desc">Measure at the midpoint between the bottom of the lowest rib and the top of the hip bone (iliac crest), which is approximately at the level of the navel for most people. Take the measurement at the end of a normal exhale, with the tape parallel to the floor and snug but not compressing the skin.</span></li>
+<li><strong>Prioritise aerobic exercise as the most effective intervention for visceral fat.</strong><span class="step-desc">Visceral fat responds more readily to aerobic exercise than subcutaneous fat. Research consistently shows that regular cardiorespiratory training reduces visceral fat independent of total weight loss &#8212; even when body weight stays roughly the same.</span></li>
+<li><strong>Address dietary quality rather than just caloric quantity.</strong><span class="step-desc">Ultra-processed foods, high-fructose sweeteners (particularly from beverages), trans fats, and excessive alcohol are especially strongly associated with visceral fat accumulation. The Mediterranean and DASH dietary patterns are associated with lower WHtR in population studies.</span></li>
+<li><strong>Track WHtR rather than BMI as your primary health metric going forward.</strong><span class="step-desc">Because WHtR is more sensitive to changes in visceral fat and less confounded by muscle mass, it is a more clinically informative indicator of metabolic improvement than BMI. A decrease in WHtR even without significant scale weight change is a meaningful sign of improving metabolic health.</span></li>
 </ol>
 <p class="editorial-h3">Frequently Asked Questions</p>
 <div class="faq-block">

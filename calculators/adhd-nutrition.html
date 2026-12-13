@@ -61,6 +61,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--cream:#EEF4EF}
+
     :root {
       --sage: #5D7A66;
       --sage-dark: #3D5044;
@@ -496,13 +499,22 @@
         <div class="score-cell orange"><div class="score-cell-label">Needs Work</div><div class="score-cell-desc">Several nutrition factors are working against your focus. Prioritise the flagged areas — especially iron and blood-sugar stability.</div></div>
         <div class="score-cell red"><div class="score-cell-label">Priority Gaps</div><div class="score-cell-desc">Multiple important gaps. These are very fixable, and doing so may noticeably reduce the friction around attention and energy.</div></div>
       </div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
       <p class="editorial-h3">Where to Start</p>
       <ol class="editorial-steps">
-        <li><strong>Anchor the morning with protein.</strong> A breakfast built around protein (eggs, Greek yoghurt, nuts) steadies blood sugar and supplies the building blocks for dopamine — the single highest-leverage change for most people.</li>
-        <li><strong>Check iron before supplementing.</strong> Low iron genuinely worsens attention, but iron is not something to guess at — ask your doctor for a ferritin test, and only supplement if you're actually low.</li>
-        <li><strong>Smooth the blood-sugar curve.</strong> Swap refined carbs and sugary drinks for whole grains, fruit, and protein-paired snacks. The goal is fewer crashes, which so often masquerade as poor concentration.</li>
-        <li><strong>Add omega-3 and the minerals.</strong> Oily fish twice a week (or a quality supplement), plus nuts, seeds, and legumes for zinc and magnesium — low-risk additions with modest, real upside.</li>
-        <li><strong>Don't forget water.</strong> Even mild dehydration dents concentration. A visible water bottle is a simple, effective cue.</li>
+        <li><strong>Anchor the morning with protein.</strong><span class="step-desc">A breakfast built around protein (eggs, Greek yoghurt, nuts) steadies blood sugar and supplies the building blocks for dopamine — the single highest-leverage change for most people.</span></li>
+        <li><strong>Check iron before supplementing.</strong><span class="step-desc">Low iron genuinely worsens attention, but iron is not something to guess at — ask your doctor for a ferritin test, and only supplement if you're actually low.</span></li>
+        <li><strong>Smooth the blood-sugar curve.</strong><span class="step-desc">Swap refined carbs and sugary drinks for whole grains, fruit, and protein-paired snacks. The goal is fewer crashes, which so often masquerade as poor concentration.</span></li>
+        <li><strong>Add omega-3 and the minerals.</strong><span class="step-desc">Oily fish twice a week (or a quality supplement), plus nuts, seeds, and legumes for zinc and magnesium — low-risk additions with modest, real upside.</span></li>
+        <li><strong>Don't forget water.</strong><span class="step-desc">Even mild dehydration dents concentration. A visible water bottle is a simple, effective cue.</span></li>
       </ol>
       <p class="editorial-h3">Frequently Asked Questions</p>
       <details class="faq-item"><summary>Can diet treat ADHD?</summary><div class="faq-answer">No. Diet doesn't cause or cure ADHD and isn't a substitute for evidence-based treatment. But correcting real nutritional shortfalls — especially low iron and unstable blood sugar — removes things that make focus harder. Nutrition supports; it doesn't treat.</div></details>

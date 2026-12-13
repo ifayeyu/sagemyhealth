@@ -49,6 +49,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--risk-brd:#854D0E;--risk-brd-bg:#FEFCE8;--risk-hi:#991B1B;--risk-hi-bg:#FEF2F2;--risk-int:#9A3412;--risk-int-bg:#FFF7ED;--risk-low:#166534;--risk-low-bg:#F0FDF4}
+
     /* ============================================================
        SageMyHealth — Brand Colour Tokens
     ============================================================ */
@@ -877,22 +880,6 @@
 .faq-item[open] summary{background:#EBF2EC}
 .faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
 </style>
-            <div class="related-info"><strong>Blood Pressure</strong><span>Understand your reading</span></div>
-          </a>
-          <a href="heart-rate.html" class="related-card">
-            <div class="related-icon">❤️</div>
-            <div class="related-info"><strong>Heart Rate Zones</strong><span>Training zone finder</span></div>
-          </a>
-          <a href="metabolic-syndrome.html" class="related-card">
-            <div class="related-icon">⚡</div>
-            <div class="related-info"><strong>Metabolic Syndrome</strong><span>5-factor risk check</span></div>
-          </a>
-          <a href="waist-to-height.html" class="related-card">
-            <div class="related-icon">📏</div>
-            <div class="related-info"><strong>Waist-to-Height Ratio</strong><span>Abdominal fat risk</span></div>
-          </a>
-          </div>
-        </div>
 
 <!-- ── EDITORIAL CONTENT ── -->
 <section class="calc-editorial">
@@ -901,12 +888,21 @@
 <p class="editorial-intro">The Atherosclerotic Cardiovascular Disease (ASCVD) Pooled Cohort Equations, developed collaboratively by the American Heart Association and American College of Cardiology in 2013, represent the most widely used validated tool for estimating an individual's 10-year risk of a first major cardiovascular event &#8212; specifically heart attack or stroke. The model draws on data from multiple large cohort studies and incorporates age, sex, race, total cholesterol, HDL cholesterol, systolic blood pressure, blood pressure treatment status, smoking, and diabetes. The resulting percentage guides shared decision-making about the threshold at which statin therapy, aspirin, and blood pressure medications offer a net benefit. This is not a prediction of certainty &#8212; it is a probability estimate that helps contextualise your risk and the potential benefit of intervention.</p>
 <p class="editorial-h3">What Your Score Means</p>
 <div class="score-grid"><div class="score-cell green"><div class="score-cell-label">Low Risk</div><div class="score-cell-range">10-year ASCVD &lt;5%</div><div class="score-cell-desc">Low likelihood of a cardiovascular event in the next 10 years. Lifestyle optimisation remains the focus; pharmacological primary prevention is generally not recommended.</div></div><div class="score-cell yellow"><div class="score-cell-label">Borderline Risk</div><div class="score-cell-range">10-year ASCVD 5&#8211;7.4%</div><div class="score-cell-desc">Risk-enhancing factors (family history, inflammation, coronary calcium score) may tip the statin decision. Lifestyle intervention is the primary management approach.</div></div><div class="score-cell orange"><div class="score-cell-label">Intermediate Risk</div><div class="score-cell-range">10-year ASCVD 7.5&#8211;19.9%</div><div class="score-cell-desc">This range triggers a clinician-patient discussion about statin therapy, where the ACC/AHA guidelines indicate a meaningful expected benefit from treatment. Lifestyle intervention is essential regardless of medication decision.</div></div><div class="score-cell red"><div class="score-cell-label">High Risk</div><div class="score-cell-range">10-year ASCVD &#8805;20%</div><div class="score-cell-desc">High-intensity statin therapy is recommended by ACC/AHA guidelines unless contraindicated. Multiple lifestyle and pharmacological interventions should be considered in a comprehensive risk reduction plan.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
 <p class="editorial-h3">What to Do Next</p>
 <ol class="editorial-steps">
-<li><strong>Use this score as a conversation starter with your doctor, not a final answer.</strong> The Pooled Cohort Equations have known limitations &#8212; they may overestimate risk in contemporary populations with better risk factor control. A coronary artery calcium (CAC) score (a CT scan measure of arterial calcification) is a powerful additional test for the borderline risk range.</li>
-<li><strong>Target the modifiable risk factors in your equation.</strong> LDL cholesterol, systolic blood pressure, smoking status, and diabetes are all modifiable inputs in your ASCVD score. Improving each produces a calculable, direct reduction in your 10-year probability.</li>
-<li><strong>Never smoke or stop smoking now &#8212; the single highest-value cardiovascular intervention.</strong> Smoking approximately doubles cardiovascular risk at every age. Within 1 year of cessation, cardiovascular risk drops substantially; within 15 years, it approaches that of a never-smoker.</li>
-<li><strong>Discuss the statin decision explicitly with your doctor using your ASCVD score.</strong> For intermediate-risk individuals, the ACC/AHA now recommends a shared decision conversation that includes the patient's values, risk-enhancing factors, and the expected absolute risk reduction from treatment before prescribing.</li>
+<li><strong>Use this score as a conversation starter with your doctor, not a final answer.</strong><span class="step-desc">The Pooled Cohort Equations have known limitations &#8212; they may overestimate risk in contemporary populations with better risk factor control. A coronary artery calcium (CAC) score (a CT scan measure of arterial calcification) is a powerful additional test for the borderline risk range.</span></li>
+<li><strong>Target the modifiable risk factors in your equation.</strong><span class="step-desc">LDL cholesterol, systolic blood pressure, smoking status, and diabetes are all modifiable inputs in your ASCVD score. Improving each produces a calculable, direct reduction in your 10-year probability.</span></li>
+<li><strong>Never smoke or stop smoking now &#8212; the single highest-value cardiovascular intervention.</strong><span class="step-desc">Smoking approximately doubles cardiovascular risk at every age. Within 1 year of cessation, cardiovascular risk drops substantially; within 15 years, it approaches that of a never-smoker.</span></li>
+<li><strong>Discuss the statin decision explicitly with your doctor using your ASCVD score.</strong><span class="step-desc">For intermediate-risk individuals, the ACC/AHA now recommends a shared decision conversation that includes the patient's values, risk-enhancing factors, and the expected absolute risk reduction from treatment before prescribing.</span></li>
 </ol>
 <p class="editorial-h3">Frequently Asked Questions</p>
 <div class="faq-block">

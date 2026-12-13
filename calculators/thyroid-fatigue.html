@@ -919,22 +919,6 @@
 .faq-item[open] summary{background:#EBF2EC}
 .faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
 </style>
-            <div class="related-info"><strong>Iron Deficiency Risk</strong><span>Low iron warning signs</span></div>
-          </a>
-          <a href="brain-fatigue.html" class="related-card">
-            <div class="related-icon">🧠</div>
-            <div class="related-info"><strong>Brain Fatigue</strong><span>Mental exhaustion check</span></div>
-          </a>
-          <a href="hair-loss-risk.html" class="related-card">
-            <div class="related-icon">💇</div>
-            <div class="related-info"><strong>Hair Loss Risk</strong><span>Stress & nutrition impact</span></div>
-          </a>
-          <a href="anxiety-score.html" class="related-card">
-            <div class="related-icon">😟</div>
-            <div class="related-info"><strong>Anxiety Score (GAD-7)</strong><span>Clinical anxiety assessment</span></div>
-          </a>
-          </div>
-        </div>
 
 <!-- ── EDITORIAL CONTENT ── -->
 <section class="calc-editorial">
@@ -943,12 +927,21 @@
 <p class="editorial-intro">The thyroid gland &#8212; a small butterfly-shaped structure at the base of the neck &#8212; produces hormones (T3 and T4) that regulate the metabolic rate of virtually every cell in the body. When thyroid output is insufficient (hypothyroidism), cellular energy production slows across all systems: the cardiovascular system, digestive system, nervous system, and musculoskeletal system. The result is a constellation of symptoms that are often insidious in onset, frequently normalised by patients as ageing or stress, and among the most commonly missed diagnoses in primary care. Hypothyroidism affects approximately 5% of the general population &#8212; but subclinical hypothyroidism (where TSH is elevated but T4 is still normal) may affect an additional 5&#8211;10%, particularly in older women. This screener estimates the likelihood that thyroid dysfunction is contributing to your symptoms.</p>
 <p class="editorial-h3">What Your Score Means</p>
 <div class="score-grid"><div class="score-cell green"><div class="score-cell-label">Low Suspicion</div><div class="score-cell-range">Low score range</div><div class="score-cell-desc">Few thyroid-specific symptoms are present. Fatigue is more likely attributable to sleep, stress, iron deficiency, or other common causes at this level.</div></div><div class="score-cell yellow"><div class="score-cell-label">Moderate Suspicion</div><div class="score-cell-range">Mid score range</div><div class="score-cell-desc">Some characteristic hypothyroid symptoms are present. A TSH test &#8212; a simple, inexpensive blood test &#8212; is a reasonable and worthwhile next step.</div></div><div class="score-cell red"><div class="score-cell-label">High Suspicion</div><div class="score-cell-range">High score range</div><div class="score-cell-desc">Multiple characteristic hypothyroid symptoms are present. TSH, free T4, and ideally anti-TPO antibodies (to screen for autoimmune thyroiditis, the most common cause) are clinically indicated.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
 <p class="editorial-h3">What to Do Next</p>
 <ol class="editorial-steps">
-<li><strong>Request a TSH test from your doctor as the first step.</strong> TSH (thyroid-stimulating hormone) is the most sensitive indicator of thyroid function. An elevated TSH indicates the pituitary is working harder than normal to stimulate a flagging thyroid &#8212; the earliest detectable signal of hypothyroidism. TSH rises before T4 falls.</li>
-<li><strong>If TSH is abnormal, request free T4 and anti-TPO antibodies.</strong> Free T4 (the active thyroid hormone) confirms whether hypothyroidism is clinical or subclinical. Anti-TPO (thyroid peroxidase) antibodies are elevated in 90% of Hashimoto's thyroiditis &#8212; the autoimmune condition that is the most common cause of hypothyroidism in iodine-sufficient countries.</li>
-<li><strong>Be aware that TSH within the laboratory reference range does not rule out symptom burden.</strong> The standard reference range for TSH (typically 0.4&#8211;4.0 mIU/L) captures the middle 95% of a mixed reference population. Some patients feel significantly better at TSH values in the lower half of the range. If symptoms persist despite a normal TSH, this nuance is worth discussing with your provider.</li>
-<li><strong>Address iodine and selenium status if you are at risk for deficiency.</strong> Iodine is essential for thyroid hormone synthesis. Selenium is required for T4-to-T3 conversion. Both deficiencies are rare in Western populations on varied diets but are more common in those following very restrictive dietary patterns or living in iodine-depleted soil regions.</li>
+<li><strong>Request a TSH test from your doctor as the first step.</strong><span class="step-desc">TSH (thyroid-stimulating hormone) is the most sensitive indicator of thyroid function. An elevated TSH indicates the pituitary is working harder than normal to stimulate a flagging thyroid &#8212; the earliest detectable signal of hypothyroidism. TSH rises before T4 falls.</span></li>
+<li><strong>If TSH is abnormal, request free T4 and anti-TPO antibodies.</strong><span class="step-desc">Free T4 (the active thyroid hormone) confirms whether hypothyroidism is clinical or subclinical. Anti-TPO (thyroid peroxidase) antibodies are elevated in 90% of Hashimoto's thyroiditis &#8212; the autoimmune condition that is the most common cause of hypothyroidism in iodine-sufficient countries.</span></li>
+<li><strong>Be aware that TSH within the laboratory reference range does not rule out symptom burden.</strong><span class="step-desc">The standard reference range for TSH (typically 0.4&#8211;4.0 mIU/L) captures the middle 95% of a mixed reference population. Some patients feel significantly better at TSH values in the lower half of the range. If symptoms persist despite a normal TSH, this nuance is worth discussing with your provider.</span></li>
+<li><strong>Address iodine and selenium status if you are at risk for deficiency.</strong><span class="step-desc">Iodine is essential for thyroid hormone synthesis. Selenium is required for T4-to-T3 conversion. Both deficiencies are rare in Western populations on varied diets but are more common in those following very restrictive dietary patterns or living in iodine-depleted soil regions.</span></li>
 </ol>
 <p class="editorial-h3">Frequently Asked Questions</p>
 <div class="faq-block">

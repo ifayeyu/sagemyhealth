@@ -49,6 +49,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--cream:#EEF4EF;--w-green:#5D7A66;--w-green-dark:#3D5044}
+
     :root {
       --sage: #5D7A66;
       --sage-dark: #3D5044;
@@ -642,7 +645,7 @@
 
         <!-- Related -->
         <div>
-          <p class="related-title">Related calculators</p>
+          <p class="related-title">You might also like</p>
           <div class="related-grid">
             <a href="bmi.html" class="related-card">
               <div class="related-icon">📊</div>
@@ -704,28 +707,6 @@
 .faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
 </style>
 
-        <!-- Related calculators -->
-        <div class="related-section">
-          <p class="related-title">You might also like</p>
-          <div class="related-grid">
-          <a href="bmi.html" class="related-card">
-            <div class="related-icon">⚖️</div>
-            <div class="related-info"><strong>BMI Calculator</strong><span>Body mass index check</span></div>
-          </a>
-          <a href="tdee.html" class="related-card">
-            <div class="related-icon">🔥</div>
-            <div class="related-info"><strong>Daily Calories (TDEE)</strong><span>Your calorie target</span></div>
-          </a>
-          <a href="waist-to-height.html" class="related-card">
-            <div class="related-icon">📏</div>
-            <div class="related-info"><strong>Waist-to-Height Ratio</strong><span>Abdominal fat risk</span></div>
-          </a>
-          <a href="metabolic-syndrome.html" class="related-card">
-            <div class="related-icon">⚡</div>
-            <div class="related-info"><strong>Metabolic Syndrome</strong><span>5-factor risk check</span></div>
-          </a>
-          </div>
-        </div>
 
 <!-- ── EDITORIAL CONTENT ── -->
 <section class="calc-editorial">
@@ -734,12 +715,21 @@
 <p class="editorial-intro">The concept of a healthy weight range emerged from epidemiological studies that identified the body weight range associated with the lowest all-cause mortality in large populations. It is not a single target number but a span &#8212; typically derived from BMI 18.5 to 24.9 kg/m&#178; but adjusted for individual factors including age, sex, frame size, and ethnic background. Importantly, the research is clear that what you are made of matters as much as what you weigh. Two people at the same weight can have dramatically different health profiles depending on their ratio of muscle to fat, distribution of fat (visceral versus subcutaneous), and metabolic fitness. This calculator gives you the population-based range; your personal health profile fills in the rest.</p>
 <p class="editorial-h3">What Your Score Means</p>
 <div class="score-grid"><div class="score-cell green"><div class="score-cell-label">Within Healthy Range</div><div class="score-cell-range">BMI 18.5&#8211;24.9 (population norm)</div><div class="score-cell-desc">Your weight falls within the population range most associated with optimal health outcomes. Individual variation in body composition still matters &#8212; metabolic health, fitness, and waist circumference provide additional context.</div></div><div class="score-cell yellow"><div class="score-cell-label">Below or Above Range</div><div class="score-cell-range">Outside BMI 18.5&#8211;24.9</div><div class="score-cell-desc">Your weight falls outside the population-norm range. This is a starting point for a more detailed health conversation &#8212; not a diagnosis. The degree of difference and your metabolic health profile determine clinical significance.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
 <p class="editorial-h3">What to Do Next</p>
 <ol class="editorial-steps">
-<li><strong>Interpret this range as a population guide, not a personal prescription.</strong> The healthy weight range is derived from population averages. Your ideal weight depends on your muscle mass, bone density, age, and metabolic health. A 55-year-old woman with high muscle mass may have optimal health at a BMI that appears technically overweight.</li>
-<li><strong>Focus on metabolic health, not just weight.</strong> Blood pressure, fasting glucose, LDL/HDL cholesterol, and triglycerides are more direct measures of cardiometabolic risk than weight alone. Someone with normal weight and poor metabolic markers (sometimes called TOFI &#8212; thin outside, fat inside) may carry higher risk than someone heavier with excellent markers.</li>
-<li><strong>Set functional goals alongside weight goals.</strong> Strength, endurance, flexibility, and quality of sleep are health targets that are independent of weight and often more motivating. Research consistently shows that improvements in fitness produce health benefits even when weight remains unchanged.</li>
-<li><strong>Seek gradual, sustainable change if weight loss is a goal.</strong> The evidence strongly supports rates of 0.5&#8211;1 kg per week (achieved through a 500&#8211;750 kcal/day deficit) as most likely to preserve muscle, be maintained long-term, and produce lasting metabolic improvement.</li>
+<li><strong>Interpret this range as a population guide, not a personal prescription.</strong><span class="step-desc">The healthy weight range is derived from population averages. Your ideal weight depends on your muscle mass, bone density, age, and metabolic health. A 55-year-old woman with high muscle mass may have optimal health at a BMI that appears technically overweight.</span></li>
+<li><strong>Focus on metabolic health, not just weight.</strong><span class="step-desc">Blood pressure, fasting glucose, LDL/HDL cholesterol, and triglycerides are more direct measures of cardiometabolic risk than weight alone. Someone with normal weight and poor metabolic markers (sometimes called TOFI &#8212; thin outside, fat inside) may carry higher risk than someone heavier with excellent markers.</span></li>
+<li><strong>Set functional goals alongside weight goals.</strong><span class="step-desc">Strength, endurance, flexibility, and quality of sleep are health targets that are independent of weight and often more motivating. Research consistently shows that improvements in fitness produce health benefits even when weight remains unchanged.</span></li>
+<li><strong>Seek gradual, sustainable change if weight loss is a goal.</strong><span class="step-desc">The evidence strongly supports rates of 0.5&#8211;1 kg per week (achieved through a 500&#8211;750 kcal/day deficit) as most likely to preserve muscle, be maintained long-term, and produce lasting metabolic improvement.</span></li>
 </ol>
 <p class="editorial-h3">Frequently Asked Questions</p>
 <div class="faq-block">

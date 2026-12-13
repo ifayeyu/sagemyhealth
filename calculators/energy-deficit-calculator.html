@@ -61,6 +61,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--cream:#EEF4EF;--placeholder:#A3B2AA}
+
     :root {
       --sage: #5D7A66;
       --sage-dark: #3D5044;
@@ -469,13 +472,22 @@
         <div class="score-cell yellow"><div class="score-cell-label">Reduced (30–45)</div><div class="score-cell-desc">A grey zone. Short spells here are usually fine, but sustained time can start to affect hormones and recovery. Nudge intake up, especially around training.</div></div>
         <div class="score-cell red"><div class="score-cell-label">Low (&lt;30)</div><div class="score-cell-desc">Below the threshold linked to RED-S. If sustained, this risks bone, hormonal, and metabolic health. Prioritise eating more and consider professional support — especially with any warning signs.</div></div>
       </div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
       <p class="editorial-h3">If You're Under-Fuelling</p>
       <ol class="editorial-steps">
-        <li><strong>Eat more — start with carbohydrate.</strong> Most under-fuelled athletes are under on total energy and carbs specifically. Add substantial snacks around training first; it's the fastest, safest lever.</li>
-        <li><strong>Fuel around sessions.</strong> Don't train fasted repeatedly. Eat before, and get carbohydrate and protein in soon after hard sessions to aid recovery.</li>
-        <li><strong>Consider training load.</strong> If eating more isn't feasible quickly, temporarily easing volume closes the gap from the other side.</li>
-        <li><strong>Don't ignore the symptoms.</strong> Missed periods are never a normal consequence of training — they're a red flag. So are recurrent stress fractures and constant illness.</li>
-        <li><strong>Get help for low EA.</strong> RED-S affects hormones and bone, so low energy availability with symptoms warrants a sports physician and a sports dietitian, not self-management.</li>
+        <li><strong>Eat more — start with carbohydrate.</strong><span class="step-desc">Most under-fuelled athletes are under on total energy and carbs specifically. Add substantial snacks around training first; it's the fastest, safest lever.</span></li>
+        <li><strong>Fuel around sessions.</strong><span class="step-desc">Don't train fasted repeatedly. Eat before, and get carbohydrate and protein in soon after hard sessions to aid recovery.</span></li>
+        <li><strong>Consider training load.</strong><span class="step-desc">If eating more isn't feasible quickly, temporarily easing volume closes the gap from the other side.</span></li>
+        <li><strong>Don't ignore the symptoms.</strong><span class="step-desc">Missed periods are never a normal consequence of training — they're a red flag. So are recurrent stress fractures and constant illness.</span></li>
+        <li><strong>Get help for low EA.</strong><span class="step-desc">RED-S affects hormones and bone, so low energy availability with symptoms warrants a sports physician and a sports dietitian, not self-management.</span></li>
       </ol>
       <p class="editorial-h3">Frequently Asked Questions</p>
       <details class="faq-item"><summary>What is a good energy availability?</summary><div class="faq-answer">Around 45 kcal per kg of fat-free mass per day or more is considered optimal for health and performance. Below 30 is low energy availability, the threshold linked to RED-S. The 30–45 band is a grey zone that's usually fine short-term but risky if sustained.</div></details>

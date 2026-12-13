@@ -61,6 +61,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--cream:#EEF4EF}
+
     :root {
       --sage: #5D7A66;
       --sage-dark: #3D5044;
@@ -381,13 +384,22 @@
         <div class="score-cell orange"><div class="score-cell-label">Moderate</div><div class="score-cell-desc">Executive difficulties are affecting daily life across several domains. Worth building deliberate systems, and worth a professional conversation.</div></div>
         <div class="score-cell red"><div class="score-cell-label">Significant</div><div class="score-cell-desc">Substantial, wide-ranging difficulty. A clinical evaluation is a sensible next step — the right support (which may include assessment for ADHD) can change a lot.</div></div>
       </div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
       <p class="editorial-h3">Turning Insight Into Action</p>
       <ol class="editorial-steps">
-        <li><strong>Externalise everything.</strong> Executive function struggles ease dramatically when the load moves out of your head and onto paper or a screen — calendars, checklists, visible timers, and one capture spot for tasks.</li>
-        <li><strong>Shrink the first step.</strong> Task initiation is often the real barrier. Make the starting step so small it's almost silly ("open the document"), and momentum usually follows.</li>
-        <li><strong>Protect the basics.</strong> Sleep, movement, and stress load directly shape executive capacity. A tired, overloaded brain will always score worse — improving these often lifts every domain at once.</li>
-        <li><strong>Match support to your weakest domain.</strong> Use the breakdown above: if time management is the gap, lean on alarms and time-boxing; if working memory is, write things down immediately; if self-regulation is, build in pauses before responding.</li>
-        <li><strong>Consider an assessment if it's persistent.</strong> Lifelong, cross-situational executive difficulty — especially with a moderate or significant score — is worth discussing with a clinician, who can distinguish ADHD from other causes and open up options like coaching or medication.</li>
+        <li><strong>Externalise everything.</strong><span class="step-desc">Executive function struggles ease dramatically when the load moves out of your head and onto paper or a screen — calendars, checklists, visible timers, and one capture spot for tasks.</span></li>
+        <li><strong>Shrink the first step.</strong><span class="step-desc">Task initiation is often the real barrier. Make the starting step so small it's almost silly ("open the document"), and momentum usually follows.</span></li>
+        <li><strong>Protect the basics.</strong><span class="step-desc">Sleep, movement, and stress load directly shape executive capacity. A tired, overloaded brain will always score worse — improving these often lifts every domain at once.</span></li>
+        <li><strong>Match support to your weakest domain.</strong><span class="step-desc">Use the breakdown above: if time management is the gap, lean on alarms and time-boxing; if working memory is, write things down immediately; if self-regulation is, build in pauses before responding.</span></li>
+        <li><strong>Consider an assessment if it's persistent.</strong><span class="step-desc">Lifelong, cross-situational executive difficulty — especially with a moderate or significant score — is worth discussing with a clinician, who can distinguish ADHD from other causes and open up options like coaching or medication.</span></li>
       </ol>
       <p class="editorial-h3">Frequently Asked Questions</p>
       <details class="faq-item"><summary>Is a low score the same as having ADHD?</summary><div class="faq-answer">No. Executive dysfunction is central to ADHD but also appears with anxiety, depression, poor sleep, stress, and thyroid issues. This tool measures current difficulty — only a qualified clinician can diagnose ADHD, using your full history and development.</div></details>

@@ -49,6 +49,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--water:#244368;--water-pale:#E4EAF4}
+
     :root {
       --sage: #5D7A66;
       --sage-dark: #3D5044;
@@ -604,7 +607,7 @@
 
         <!-- Related -->
         <div>
-          <p class="related-title">Related calculators</p>
+          <p class="related-title">You might also like</p>
           <div class="related-grid">
             <a href="tdee.html" class="related-card">
               <div class="related-icon">🔥</div>
@@ -666,28 +669,6 @@
 .faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
 </style>
 
-        <!-- Related calculators -->
-        <div class="related-section">
-          <p class="related-title">You might also like</p>
-          <div class="related-grid">
-          <a href="tdee.html" class="related-card">
-            <div class="related-icon">🔥</div>
-            <div class="related-info"><strong>Daily Calories (TDEE)</strong><span>Your calorie target</span></div>
-          </a>
-          <a href="metabolic-syndrome.html" class="related-card">
-            <div class="related-icon">⚡</div>
-            <div class="related-info"><strong>Metabolic Syndrome</strong><span>5-factor risk check</span></div>
-          </a>
-          <a href="blood-glucose.html" class="related-card">
-            <div class="related-icon">💉</div>
-            <div class="related-info"><strong>Blood Glucose</strong><span>Is your blood sugar healthy?</span></div>
-          </a>
-          <a href="sleep-need.html" class="related-card">
-            <div class="related-icon">😴</div>
-            <div class="related-info"><strong>Sleep Need</strong><span>Hours your body needs</span></div>
-          </a>
-          </div>
-        </div>
 
 <!-- ── EDITORIAL CONTENT ── -->
 <section class="calc-editorial">
@@ -696,12 +677,21 @@
 <p class="editorial-intro">Water is the most abundant molecule in the human body &#8212; comprising approximately 60% of total body mass &#8212; and serves as the solvent, transport medium, and regulatory environment for virtually every physiological process. Unlike macronutrients, which can be stored and drawn on over days to weeks, water deficits begin to impair physiology within hours. Even mild dehydration of 1&#8211;2% of body weight produces measurable reductions in cognitive performance, mood, and physical endurance. Yet dehydration remains chronically prevalent &#8212; studies estimate that up to 75% of Americans are chronically mildly dehydrated. Your daily fluid needs are not fixed &#8212; they vary with body size, physical activity, environmental temperature, and dietary water content.</p>
 <p class="editorial-h3">What Your Score Means</p>
 <div class="score-grid"><div class="score-cell blue"><div class="score-cell-label">Baseline Need</div><div class="score-cell-range">~2.7 L/day (women) / ~3.7 L/day (men)</div><div class="score-cell-desc">The National Academy of Medicine's adequate intake values for total water from all sources (beverages plus food). These are starting points, not precise prescriptions, and include approximately 20% water from food.</div></div><div class="score-cell green"><div class="score-cell-label">With Moderate Activity</div><div class="score-cell-range">Add 0.5&#8211;1 L per hour of exercise</div><div class="score-cell-desc">Sweat rate during moderate exercise averages 0.5&#8211;1.5 L per hour depending on body size, temperature, and intensity. Replacing sweat losses maintains performance and prevents heat-related illness.</div></div><div class="score-cell orange"><div class="score-cell-label">High Heat / Heavy Exercise</div><div class="score-cell-range">Add 1&#8211;2 L+ per hour of intense exercise</div><div class="score-cell-desc">Elite endurance athletes in heat can lose 2&#8211;3 L per hour of sweat. At this level, electrolyte replacement alongside water is clinically important to prevent hyponatraemia (dangerously low sodium from over-drinking water alone).</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
 <p class="editorial-h3">What to Do Next</p>
 <ol class="editorial-steps">
-<li><strong>Use urine colour as your real-time hydration guide.</strong> Pale straw yellow (like diluted lemonade) indicates adequate hydration. Dark yellow or amber indicates dehydration. Clear urine consistently may indicate over-hydration, which can dilute electrolytes. This simple check is more practical than tracking millilitres throughout the day.</li>
-<li><strong>Distribute fluid intake throughout the day rather than consuming large amounts at once.</strong> The kidneys can process approximately 0.8&#8211;1 L per hour. Drinking large volumes rapidly increases the risk of hyponatraemia and is less effective for sustained hydration than consistent moderate intake.</li>
-<li><strong>Account for electrolyte needs during extended exercise.</strong> Plain water is appropriate for activities under 60&#8211;90 minutes. For longer or more intense activity in heat, sodium replacement is essential &#8212; without it, drinking large volumes of water dilutes serum sodium and can cause exercise-associated hyponatraemia, which is dangerous and occasionally fatal.</li>
-<li><strong>Increase intake during illness, heat exposure, high altitude, and pregnancy or breastfeeding.</strong> These all increase fluid losses or requirements significantly above baseline. Breastfeeding adds approximately 700&#8211;900 mL to daily needs; pregnancy adds approximately 300 mL; fever increases needs by approximately 10% per degree Celsius above normal body temperature.</li>
+<li><strong>Use urine colour as your real-time hydration guide.</strong><span class="step-desc">Pale straw yellow (like diluted lemonade) indicates adequate hydration. Dark yellow or amber indicates dehydration. Clear urine consistently may indicate over-hydration, which can dilute electrolytes. This simple check is more practical than tracking millilitres throughout the day.</span></li>
+<li><strong>Distribute fluid intake throughout the day rather than consuming large amounts at once.</strong><span class="step-desc">The kidneys can process approximately 0.8&#8211;1 L per hour. Drinking large volumes rapidly increases the risk of hyponatraemia and is less effective for sustained hydration than consistent moderate intake.</span></li>
+<li><strong>Account for electrolyte needs during extended exercise.</strong><span class="step-desc">Plain water is appropriate for activities under 60&#8211;90 minutes. For longer or more intense activity in heat, sodium replacement is essential &#8212; without it, drinking large volumes of water dilutes serum sodium and can cause exercise-associated hyponatraemia, which is dangerous and occasionally fatal.</span></li>
+<li><strong>Increase intake during illness, heat exposure, high altitude, and pregnancy or breastfeeding.</strong><span class="step-desc">These all increase fluid losses or requirements significantly above baseline. Breastfeeding adds approximately 700&#8211;900 mL to daily needs; pregnancy adds approximately 300 mL; fever increases needs by approximately 10% per degree Celsius above normal body temperature.</span></li>
 </ol>
 <p class="editorial-h3">Frequently Asked Questions</p>
 <div class="faq-block">
