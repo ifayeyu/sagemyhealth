@@ -33,6 +33,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sagemyhealth.com/blog/biological-age-vs-chronological-age.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sagemyhealth.com/blog/what-is-sleep-debt.html</loc>
     <lastmod>2026-07-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -246,6 +252,12 @@
   <url>
     <loc>https://sagemyhealth.com/calculators/blood-glucose.html</loc>
     <lastmod>2026-07-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sagemyhealth.com/calculators/hba1c-calculator.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

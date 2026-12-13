@@ -1,0 +1,88 @@
+{
+  "_comment": "SINGLE SOURCE OF TRUTH for SageMyHealth categorization. Edit this file, then run scripts/sync_calc_tags.py (rewrites each calculator's calc-tag + breadcrumb from this file) and scripts/generate_site.py (rebuilds category hubs, homepage grouped grid + stats, sitemap, and retired-category redirect stubs). Run scripts/check_consistency.py to verify. 'category' is the canonical (breadcrumb) category slug. 'also_in' cross-lists a calculator on extra category pages without changing its canonical home. 'group' on each category sets its homepage band. 'subgroups' optionally splits a hub page into sections. 'retired' maps an old category slug to the new slug it merged into (a redirect stub is generated).",
+  "domain": "https://sagemyhealth.com",
+  "groups": ["Body & Fitness", "Heart, Blood & Sugar", "Mind & Sleep", "Women & Screening"],
+  "retired": {
+    "respiratory-health": "heart-cardiovascular",
+    "age-longevity": "fitness-exercise",
+    "pregnancy-fertility": "womens-health",
+    "brain-cognitive-health": "mental-health"
+  },
+  "categories": [
+    { "slug": "weight-body",          "group": "Body & Fitness",       "emoji": "⚖️", "name": "Weight & Body",            "intro": "Understand your body composition with clear, evidence-based measures of weight and size." },
+    { "slug": "nutrition-diet",       "group": "Body & Fitness",       "emoji": "🥗", "name": "Nutrition & Diet",         "intro": "Dial in your daily calories, carbs, fat, and hydration with formulas built around your real life." },
+    { "slug": "fitness-exercise",     "group": "Body & Fitness",       "emoji": "🏃", "name": "Fitness & Longevity",      "intro": "Measure your training and calorie burn, and see how your lifestyle shapes how well you age." },
+    { "slug": "hair-skin-health",     "group": "Body & Fitness",       "emoji": "💆", "name": "Hair & Skin Health",       "intro": "Get to the root of hair and skin concerns with targeted screeners." },
+    { "slug": "heart-cardiovascular", "group": "Heart, Blood & Sugar", "emoji": "❤️", "name": "Heart & Lungs",            "intro": "Check your cardiovascular and respiratory health — from heart rate and blood pressure to long-term risk and lung function." },
+    { "slug": "blood-iron-health",    "group": "Heart, Blood & Sugar", "emoji": "🩸", "name": "Blood & Iron Health",      "intro": "Screen for iron, anemia, thyroid and related blood-health concerns in minutes." },
+    { "slug": "diabetes-blood-sugar", "group": "Heart, Blood & Sugar", "emoji": "💉", "name": "Diabetes & Blood Sugar",   "intro": "Understand your blood sugar and metabolic risk — most tools need no lab results." },
+    { "slug": "mental-health",        "group": "Mind & Sleep",         "emoji": "🧠", "name": "Mind & Brain",             "intro": "Check in on your mood, stress, focus, and cognitive health — the full picture of your mental and brain wellbeing.",
+      "subgroups": [
+        { "label": "Mood, Stress & ADHD",           "files": ["anxiety-score.html", "burnout-risk.html", "adhd-burnout.html", "adhd-nutrition.html", "executive-function.html"] },
+        { "label": "Focus, Memory & Brain Health",  "files": ["cognitive-health.html", "brain-age.html", "brain-fatigue.html", "brain-nutrition-score.html"] }
+      ] },
+    { "slug": "sleep-recovery",       "group": "Mind & Sleep",         "emoji": "😴", "name": "Sleep & Recovery",         "intro": "Find out how much sleep you need and how well you're really resting." },
+    { "slug": "womens-health",        "group": "Women & Screening",    "emoji": "🌸", "name": "Women's Health & Pregnancy","intro": "Tools designed around the female body — cycle tracking, fertility, pregnancy, and screening." },
+    { "slug": "cancer-risk",          "group": "Women & Screening",    "emoji": "🎗", "name": "Cancer Risk",              "intro": "Evidence-based screeners for the cancers where knowing your risk — and screening on time — changes outcomes most." }
+  ],
+  "calculators": [
+    { "file": "bmi.html",                       "title": "BMI Calculator",              "blurb": "Body Mass Index from your height and weight.",            "category": "weight-body",            "status": "live" },
+    { "file": "healthy-weight.html",            "title": "Healthy Weight Range",        "blurb": "The ideal weight range for your height.",                "category": "weight-body",            "status": "live" },
+    { "file": "waist-to-height.html",           "title": "Waist-to-Height Ratio",       "blurb": "Central body-fat risk — often sharper than BMI.",        "category": "weight-body",            "status": "live" },
+
+    { "file": "tdee.html",                      "title": "Daily Calories (TDEE)",       "blurb": "How many calories your body needs each day.",            "category": "nutrition-diet",         "status": "live" },
+    { "file": "carb-calculator.html",           "title": "Carb Calculator",             "blurb": "Your daily carbohydrate target and fibre goal.",         "category": "nutrition-diet",         "status": "live" },
+    { "file": "fat-intake-calculator.html",     "title": "Fat Intake Calculator",       "blurb": "Your daily fat target and saturated-fat limit.",         "category": "nutrition-diet",         "status": "live" },
+    { "file": "water-intake.html",              "title": "Daily Water Intake",          "blurb": "Your personalised daily hydration target.",              "category": "nutrition-diet",         "status": "live" },
+
+    { "file": "calories-burned.html",           "title": "Calories Burned",             "blurb": "Calorie burn for any activity and body weight.",         "category": "fitness-exercise",       "status": "live" },
+    { "file": "energy-deficit-calculator.html", "title": "Energy Deficit Calculator",   "blurb": "Are you eating enough to fuel your training?",           "category": "fitness-exercise",       "status": "live" },
+    { "file": "biological-age.html",            "title": "Biological Age",              "blurb": "How old your body is really functioning.",               "category": "fitness-exercise",       "status": "live" },
+
+    { "file": "hair-loss-risk.html",            "title": "Hair Loss Risk",              "blurb": "Risk from genetics, age, diet and health.",              "category": "hair-skin-health",       "status": "live" },
+    { "file": "female-hair-loss-screener.html", "title": "Female Hair Loss Screener",   "blurb": "Find the most likely cause of your shedding.",           "category": "hair-skin-health",       "status": "live" },
+    { "file": "hair-nutrition-deficiency.html", "title": "Hair Nutrition Deficiency",   "blurb": "Which nutrient gaps may drive hair loss.",               "category": "hair-skin-health",       "status": "live" },
+    { "file": "postpartum-hair-loss.html",      "title": "Postpartum Hair Loss",        "blurb": "Where you are in the shedding timeline.",                "category": "hair-skin-health",       "status": "live" },
+
+    { "file": "heart-rate.html",                "title": "Heart Rate Zones",            "blurb": "Your five training zones, from fat burn to peak.",        "category": "heart-cardiovascular",   "status": "live" },
+    { "file": "ascvd-risk.html",                "title": "ASCVD Risk & Heart Age",      "blurb": "Your 10-year heart disease and stroke risk.",            "category": "heart-cardiovascular",   "status": "live" },
+    { "file": "prevent-risk.html",              "title": "PREVENT Cardiovascular Risk", "blurb": "10- and 30-year CVD risk (2024 AHA PREVENT).",           "category": "heart-cardiovascular",   "status": "live" },
+    { "file": "blood-pressure.html",            "title": "Blood Pressure Interpreter",  "blurb": "What your blood pressure reading really means.",         "category": "heart-cardiovascular",   "status": "live" },
+    { "file": "lung-capacity.html",             "title": "Lung Capacity",               "blurb": "Estimate your predicted lung function.",                 "category": "heart-cardiovascular",   "status": "live" },
+
+    { "file": "iron-deficiency.html",           "title": "Iron Deficiency Risk",        "blurb": "Screen your risk from diet, lifestyle and symptoms.",    "category": "blood-iron-health",      "status": "live" },
+    { "file": "anemia-screener.html",           "title": "Anemia Symptom Screener",     "blurb": "Could your fatigue and dizziness be anemia?",            "category": "blood-iron-health",      "status": "live" },
+    { "file": "menstrual-iron.html",            "title": "Menstrual Iron Loss",         "blurb": "How much iron your period costs each month.",            "category": "blood-iron-health",      "status": "live" },
+    { "file": "thyroid-fatigue.html",           "title": "Thyroid Fatigue Indicator",   "blurb": "Could your tiredness be thyroid-related?",               "category": "blood-iron-health",      "status": "live" },
+
+    { "file": "blood-glucose.html",             "title": "Blood Glucose Checker",       "blurb": "Is your blood sugar reading in a healthy range?",        "category": "diabetes-blood-sugar",   "status": "live" },
+    { "file": "hba1c-calculator.html",          "title": "HbA1c to Average Blood Sugar", "blurb": "Convert your A1C to average glucose, and back.",        "category": "diabetes-blood-sugar",   "status": "live" },
+    { "file": "insulin-resistance.html",        "title": "Insulin Resistance Likelihood","blurb": "Risk assessment — no lab results required.",            "category": "diabetes-blood-sugar",   "status": "live" },
+    { "file": "insulin-sensitivity.html",       "title": "HOMA-IR Insulin Sensitivity", "blurb": "Score from fasting glucose and insulin.",                "category": "diabetes-blood-sugar",   "status": "live" },
+    { "file": "prediabetes-risk.html",          "title": "Prediabetes Risk",            "blurb": "CDC-validated test in 8 quick questions.",               "category": "diabetes-blood-sugar",   "status": "live" },
+    { "file": "metabolic-syndrome.html",        "title": "Metabolic Syndrome Risk",     "blurb": "Check the 5 clinical criteria you meet.",                "category": "diabetes-blood-sugar",   "status": "live" },
+
+    { "file": "anxiety-score.html",             "title": "Anxiety Score (GAD-7)",       "blurb": "A clinically validated anxiety self-assessment.",        "category": "mental-health",          "status": "live" },
+    { "file": "burnout-risk.html",              "title": "Burnout Risk Score",          "blurb": "Check emotional exhaustion and disengagement.",          "category": "mental-health",          "status": "live" },
+    { "file": "adhd-burnout.html",              "title": "ADHD Burnout Screener",       "blurb": "Spot burnout from masking and overcompensating.",        "category": "mental-health",          "status": "live" },
+    { "file": "adhd-nutrition.html",            "title": "ADHD Nutrition Score",        "blurb": "How well your diet supports focus and attention.",       "category": "mental-health",          "status": "live" },
+    { "file": "executive-function.html",        "title": "Executive Function Score",    "blurb": "Rate focus, planning, memory and self-regulation.",      "category": "mental-health",          "status": "live" },
+    { "file": "cognitive-health.html",          "title": "Cognitive Health Score",      "blurb": "Memory, focus, speed and mental energy.",                "category": "mental-health",          "status": "live" },
+    { "file": "brain-age.html",                 "title": "Brain Age Estimator",         "blurb": "How old is your brain, based on lifestyle?",             "category": "mental-health",          "status": "live" },
+    { "file": "brain-fatigue.html",             "title": "Brain Fatigue",               "blurb": "Measure your current mental fatigue level.",             "category": "mental-health",          "status": "live" },
+    { "file": "brain-nutrition-score.html",     "title": "Brain Nutrition Score",       "blurb": "How well your diet feeds your brain (MIND diet).",        "category": "mental-health",          "status": "live" },
+
+    { "file": "sleep-need.html",                "title": "Sleep Need",                  "blurb": "How many hours of sleep you actually need.",             "category": "sleep-recovery",         "status": "live" },
+    { "file": "sleep-debt.html",                "title": "Sleep Debt",                  "blurb": "How much sleep you're missing — and recovery.",          "category": "sleep-recovery",         "status": "live" },
+    { "file": "sleep-quality.html",             "title": "Sleep Quality Score",         "blurb": "Rate your sleep across five domains.",                    "category": "sleep-recovery",         "status": "live" },
+
+    { "file": "period-tracker.html",            "title": "Period Tracker",              "blurb": "Predict your next period and cycle rhythm.",             "category": "womens-health",          "status": "live" },
+    { "file": "due-date.html",                  "title": "Due Date Calculator",         "blurb": "Your estimated due date, week and trimester.",           "category": "womens-health",          "status": "live" },
+    { "file": "conception-window.html",         "title": "Conception Window",           "blurb": "Your fertile window and ovulation days.",                "category": "womens-health",          "status": "live" },
+    { "file": "breast-cancer-risk.html",        "title": "Breast Cancer Risk",          "blurb": "5-year and lifetime risk via the Gail model.",           "category": "womens-health",          "also_in": ["cancer-risk"], "status": "live" },
+
+    { "file": "colorectal-cancer-risk.html",    "title": "Colorectal Cancer Risk",      "blurb": "Your bowel-cancer risk and when to start screening.",    "category": "cancer-risk",            "status": "live" },
+    { "file": "lung-cancer-risk.html",          "title": "Lung Cancer Risk",            "blurb": "Risk score plus CT screening eligibility.",              "category": "cancer-risk",            "status": "live" },
+    { "file": "prostate-cancer-risk.html",      "title": "Prostate Cancer Risk",        "blurb": "Your risk and when to start the PSA conversation.",       "category": "cancer-risk",            "status": "live" }
+  ]
+}
