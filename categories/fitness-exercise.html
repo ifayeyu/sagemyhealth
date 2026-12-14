@@ -31,7 +31,8 @@
     "mainEntity": { "@type": "ItemList", "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Calories Burned", "url": "https://sagemyhealth.com/calculators/calories-burned.html" },
         { "@type": "ListItem", "position": 2, "name": "Energy Deficit Calculator", "url": "https://sagemyhealth.com/calculators/energy-deficit-calculator.html" },
-        { "@type": "ListItem", "position": 3, "name": "Biological Age", "url": "https://sagemyhealth.com/calculators/biological-age.html" }
+        { "@type": "ListItem", "position": 3, "name": "Biological Age", "url": "https://sagemyhealth.com/calculators/biological-age.html" },
+        { "@type": "ListItem", "position": 4, "name": "VO2 Max Estimator", "url": "https://sagemyhealth.com/calculators/vo2-max.html" }
     ] }
   }
   </script>
@@ -103,13 +104,22 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}i
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
 @media(max-width:660px){.nav-links,.nav-btn{display:none}.nav-hamburger{display:flex}}
 @media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* Nav bar matches footer background */
+.site-nav{background:var(--sage-dark);border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-links a,.nav-links a.active{color:#fff}
+.nav-links a:hover{color:rgba(255,255,255,.75)}
+.nav-cta{background:#fff;color:var(--sage-dark)}
+.nav-cta:hover{background:rgba(255,255,255,.88)}
+.nav-hamburger span{background:#fff}
+.nav-hamburger:hover{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="../index.html" class="nav-logo">
-      <img src="../calculators/assets/sage-logo-header.png" alt="SageMyHealth" style="height:47px;width:auto;object-fit:contain"/>
+      <img src="../calculators/assets/sage-logo-footer.png" alt="SageMyHealth" style="height:47px;width:auto;object-fit:contain"/>
     </a>
     <ul class="nav-links">
       <li><a href="../index.html#categories">Calculators</a></li>
@@ -144,7 +154,7 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}i
     <div class="cat-hero-icon">🏃</div>
     <h1>Fitness &amp; Longevity Calculators</h1>
     <p>Measure your training and calorie burn, and see how your lifestyle shapes how well you age.</p>
-    <span class="count-pill">3 calculators</span>
+    <span class="count-pill">4 calculators</span>
   </div>
 </header>
 <main class="cat-body">
@@ -162,6 +172,11 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}i
         <a href="../calculators/biological-age.html" class="calc-card">
           <div class="calc-card-name">Biological Age</div>
           <div class="calc-card-desc">How old your body is really functioning.</div>
+          <div class="calc-card-link">Open calculator <span>&#8594;</span></div>
+        </a>
+        <a href="../calculators/vo2-max.html" class="calc-card">
+          <div class="calc-card-name">VO2 Max Estimator</div>
+          <div class="calc-card-desc">Estimate your fitness and compare it with your age group.</div>
           <div class="calc-card-link">Open calculator <span>&#8594;</span></div>
         </a>
   </div>
