@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6K2H9YW2V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X6K2H9YW2V');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cholesterol Ratio Calculator (Total/HDL, LDL/HDL, Triglyceride/HDL) — SageMyHealth</title>
+  <meta name="description" content="Calculate your total cholesterol/HDL, LDL/HDL and triglyceride/HDL ratios plus non-HDL cholesterol from your lipid panel, with sex-specific targets and plain-English context." />
+  <meta name="keywords" content="cholesterol ratio calculator, total cholesterol hdl ratio, ldl hdl ratio, triglyceride hdl ratio, non-hdl cholesterol, castelli risk index" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://sagemyhealth.com/calculators/cholesterol-ratio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SageMyHealth" />
+  <meta property="og:title" content="Cholesterol Ratio Calculator" />
+  <meta property="og:description" content="Calculate your total cholesterol/HDL, LDL/HDL and triglyceride/HDL ratios plus non-HDL cholesterol from your lipid panel, with sex-specific targets and plain-English context." />
+  <meta property="og:url" content="https://sagemyhealth.com/calculators/cholesterol-ratio.html" />
+  <meta property="og:image" content="https://sagemyhealth.com/calculators/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cholesterol Ratio Calculator" />
+  <meta name="twitter:description" content="Calculate your total cholesterol/HDL, LDL/HDL and triglyceride/HDL ratios plus non-HDL cholesterol from your lipid panel, with sex-specific targets and plain-English context." />
+  <meta name="twitter:image" content="https://sagemyhealth.com/calculators/assets/logo.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "Cholesterol Ratio Calculator",
+  "description": "Calculate your total cholesterol/HDL, LDL/HDL and triglyceride/HDL ratios plus non-HDL cholesterol from your lipid panel, with sex-specific targets and plain-English context.",
+  "url": "https://sagemyhealth.com/calculators/cholesterol-ratio.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "SageMyHealth",
+    "url": "https://sagemyhealth.com/"
+  },
+  "isAccessibleForFree": true,
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sagemyhealth.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Heart & Lungs",
+        "item": "https://sagemyhealth.com/categories/heart-cardiovascular.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Cholesterol Ratio Calculator",
+        "item": "https://sagemyhealth.com/calculators/cholesterol-ratio.html"
+      }
+    ]
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--amber-soft:#FEF3C7;--amber-text:#92400E;--blue-soft:#DBEAFE;--blue-text:#1E40AF;--green-soft:#D1FAE5;--green-text:#065F46;--red-soft:#FEE2E2;--red-text:#991B1B}
+
+    :root {
+      --sage: #5D7A66;
+      --sage-dark: #3D5044;
+      --sage-mid: #86AD95;
+      --sage-light: #BED0BF;
+      --sage-pale: #E9F2EB;
+      --sage-off: #F3FFF6;
+      --data: #6F9AC5;
+      --data-dark: #244368;
+      --data-pale: #E4EAF4;
+      --warm: #B99D8B;
+      --warm-pale: #F4EFEE;
+      --violet: #A496C8;
+      --violet-pale: #EBE6F6;
+      --text-dark: #1E2A23;
+      --text-mid: #4A5C52;
+      --text-light: #7A908A;
+      --white: #FFFFFF;
+      --bg: #FAFDF9;
+      --border: #D8E8DC;
+      --border-mid: #BED0BF;
+      --shadow-xs: 0 1px 3px rgba(61,80,68,0.05);
+      --shadow-sm: 0 2px 10px rgba(61,80,68,0.08);
+      --shadow-md: 0 4px 24px rgba(61,80,68,0.12);
+      --shadow-lg: 0 8px 40px rgba(61,80,68,0.16);
+      --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 100px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark); background: #F5F7FA;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* NAV */
+    .site-nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      height: 68px; display: flex; align-items: center;
+      justify-content: space-between; gap: 32px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-logo-icon { width: 36px; height: 36px; background: var(--sage); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-text { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+    .nav-logo-text .accent { color: var(--sage); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; flex: 1; justify-content: center; }
+    .nav-links a { color: var(--text-mid); font-size: 15px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--sage); }
+        .nav-cta { background: var(--sage-dark); color: white; border: none; padding: 10px 22px; border-radius: var(--r-full); font-size: 14px; font-weight: 600; transition: background .2s, transform .15s; white-space: nowrap; display: inline-block; cursor: pointer; }
+    .nav-cta:hover { background: var(--sage); transform: translateY(-1px); }
+
+    /* PAGE */
+    .calc-page { padding: 36px 0 72px; }
+    .calc-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* BREADCRUMB */
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-light); margin-bottom: 24px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--sage); }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .bc-sep { color: var(--border-mid); }
+
+    /* PAGE HEADER */
+    .page-header { margin-bottom: 28px; }
+    .calc-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--sage); background: var(--white); padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; letter-spacing: .3px; border: 1px solid var(--border); }
+    .page-header h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: var(--text-dark); letter-spacing: -.5px; margin-bottom: 10px; line-height: 1.15; }
+    .page-header p { font-size: 15px; color: var(--text-mid); line-height: 1.7; max-width: 700px; }
+
+    /* TWO-COLUMN */
+    .calc-columns { display: grid; grid-template-columns: 480px 1fr; gap: 24px; align-items: start; }
+
+    /* FORM CARD */
+    .form-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .form-card-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px 0; }
+    .form-card-title { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .unit-toggle { display: flex; background: var(--sage-pale); border-radius: var(--r-sm); padding: 3px; }
+    .unit-toggle button { padding: 6px 14px; border: none; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-light); background: transparent; transition: all .18s; }
+    .unit-toggle button.active { background: white; color: var(--sage); font-weight: 600; box-shadow: var(--shadow-xs); }
+    .form-body { padding: 20px 28px 28px; }
+
+    .field-group { margin-bottom: 16px; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    .field-hint { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+    .field-input { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 15px; font-family: inherit; color: var(--text-dark); background: white; transition: border-color .18s, box-shadow .18s; appearance: none; -webkit-appearance: none; }
+    .field-input:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(59,106,58,.1); }
+    .field-input::placeholder { color: #AAB0B8; opacity: 1; }
+    .field-select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 15px; font-family: inherit; color: var(--text-dark); background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233D5044' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color .18s; }
+    .field-select:focus { outline: none; border-color: var(--sage); }
+    .calc-btn { width: 100%; background: var(--sage); color: white; border: none; padding: 14px; border-radius: var(--r); font-size: 16px; font-weight: 700; transition: all .18s; margin-top: 6px; }
+    .calc-btn:hover { background: var(--sage-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .calc-btn:active { transform: translateY(0); }
+
+    /* RESULTS */
+    .results-col { display: flex; flex-direction: column; gap: 20px; }
+    .result-header { display: none; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .result-header.visible { display: flex; }
+    .result-header-label { font-size: 14px; font-weight: 600; color: var(--text-mid); }
+    .result-header-value { font-size: 22px; font-weight: 800; color: var(--text-dark); letter-spacing: -.5px; }
+
+    .result-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; display: none; }
+    .result-card.visible { display: block; animation: slideUp .35s ease; }
+    @keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    .result-band { height: 5px; width: 100%; }
+    .result-band.low    { background: linear-gradient(90deg,#93C5FD,#60A5FA); }
+    .result-band.normal { background: linear-gradient(90deg,var(--sage-mid),var(--sage)); }
+    .result-band.pre    { background: linear-gradient(90deg,#FCD34D,#FBBF24); }
+    .result-band.high   { background: linear-gradient(90deg,#FCA5A5,#F87171); }
+    .result-body { padding: 24px; }
+
+    /* Score row */
+    .score-row { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .score-number { font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -2px; color: var(--text-dark); }
+    .score-unit { font-size: 15px; font-weight: 600; color: var(--text-mid); padding-bottom: 8px; }
+    .status-pill { padding: 5px 14px; border-radius: 16px; font-size: 13px; font-weight: 700; margin-left: auto; align-self: flex-start; }
+    .status-pill.low    { background: var(--blue-soft);  color: var(--blue-text); }
+    .status-pill.normal { background: var(--green-soft); color: var(--green-text); }
+    .status-pill.pre    { background: var(--amber-soft); color: var(--amber-text); }
+    .status-pill.high   { background: var(--red-soft);   color: var(--red-text); }
+
+    /* Range bar */
+    .range-bar-wrap { margin-bottom: 20px; }
+    .range-bar-track {
+      position: relative; height: 10px; border-radius: 5px;
+      background: linear-gradient(90deg, #93C5FD 0%, #86EFAC 25%, #4ADE80 50%, #FBBF24 72%, #F87171 100%);
+      margin-bottom: 8px;
+    }
+    .range-bar-marker {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 18px; height: 18px; border-radius: 50%;
+      background: white; border: 3px solid var(--text-dark);
+      box-shadow: var(--shadow-md);
+      transition: left .6s cubic-bezier(.34,1.56,.64,1);
+    }
+    .range-bar-labels {
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--text-light);
+    }
+
+    /* Reference table */
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 20px; }
+    .ref-table th { text-align: left; padding: 7px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-light); background: var(--sage-pale); border-bottom: 1px solid var(--border); }
+    .ref-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text-mid); }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table tr.hl td { background: var(--sage-light); color: var(--sage-dark); font-weight: 600; }
+    .ref-table tr.hl-amber td { background: var(--amber-soft); color: var(--amber-text); font-weight: 600; }
+    .ref-table tr.hl-red td { background: var(--red-soft); color: var(--red-text); font-weight: 600; }
+    .ref-table tr.hl-blue td { background: var(--blue-soft); color: var(--blue-text); font-weight: 600; }
+
+    /* Message & tips */
+    .msg-block { border-radius: var(--r); padding: 18px; margin-bottom: 16px; border-left: 4px solid; }
+    .msg-block.low    { background: var(--blue-soft);  border-color: #60A5FA; }
+    .msg-block.normal { background: var(--sage-pale);  border-color: var(--sage); }
+    .msg-block.pre    { background: var(--amber-soft); border-color: #FBBF24; }
+    .msg-block.high   { background: var(--red-soft);   border-color: #F87171; }
+    .msg-block h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); }
+    .msg-block p  { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+    .tips-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+    .tips-title { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+    .tips-list li::before { content: '✤'; color: var(--sage); font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+
+    /* Info / related / note */
+    .info-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-sm); padding: 22px 24px; }
+    .info-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+    .info-card p  { font-size: 13px; color: var(--text-mid); line-height: 1.75; }
+
+    .related-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .related-card { background: white; border: 1.5px solid var(--border); border-radius: var(--r); padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: all .18s; }
+    .related-card:hover { border-color: var(--sage); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .related-icon { width: 36px; height: 36px; background: var(--sage-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .related-info strong { display: block; font-size: 13px; font-weight: 600; }
+    .related-info span  { font-size: 11px; color: var(--text-light); }
+
+    .note-block { background: var(--sage-pale); border-radius: var(--r); padding: 13px 16px; font-size: 12px; color: var(--text-light); line-height: 1.7; display: flex; gap: 8px; align-items: flex-start; }
+    .note-block svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* FOOTER */
+    .site-footer { background: var(--sage-dark); color: rgba(255,255,255,.5); padding: 48px 0 0; margin-top: 48px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 40px; }
+    .footer-logo { display: flex; align-items: center; gap: 8px; color: white; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .footer-logo-icon { width: 28px; height: 28px; background: var(--sage); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; max-width: 260px; color: rgba(255,255,255,.45); }
+    .footer-col h5 { color: white; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { font-size: 14px; color: rgba(255,255,255,.45); transition: color .2s; }
+    .footer-col a:hover { color: rgba(255,255,255,.9); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; display: flex; flex-direction: column; gap: 6px; }
+    .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,.28); line-height: 1.7; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.28); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) { .calc-columns { grid-template-columns: 1fr; } }
+    @media (max-width: 900px)  { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+    @media (max-width: 660px)  { .nav-links { display: none; }
+      .nav-hamburger { display: flex !important; }
+      .nav-cta { display: none; } .related-grid { grid-template-columns: 1fr; } .score-row { flex-direction: column; align-items: flex-start; } .status-pill { margin-left: 0; } }
+    @media (max-width: 520px)  { .footer-grid { grid-template-columns: 1fr; } }
+  
+    /* ── MOBILE HAMBURGER ────────────────────────────── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      background: none; border: none; padding: 8px; margin-left: 8px;
+      border-radius: 8px; cursor: pointer; transition: background .15s; flex-shrink: 0;
+    }
+    .nav-hamburger:hover { background: var(--sage-light, #EBF2EC); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2.5px;
+      background: var(--text-dark, #1A2E1E); border-radius: 2px; transition: all .2s;
+    }
+    /* ── MOBILE DRAWER ───────────────────────────────── */
+    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; }
+    .mobile-menu.open { display: block; }
+    .mobile-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.45); backdrop-filter: blur(2px); }
+    .mobile-drawer {
+      position: absolute; top: 0; right: 0;
+      width: min(300px, 84vw); height: 100%;
+      background: #fff; display: flex; flex-direction: column;
+      box-shadow: -4px 0 40px rgba(0,0,0,.18);
+      animation: drawerIn .22s cubic-bezier(.22,.61,.36,1);
+    }
+    @keyframes drawerIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+    .mobile-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 20px 14px; border-bottom: 1px solid var(--border, #E2EBE4);
+    }
+    .mobile-drawer-logo { font-size: 15px; font-weight: 700; color: var(--text-dark, #1A2E1E); }
+    .mobile-close {
+      background: none; border: none; font-size: 20px; padding: 4px 8px;
+      cursor: pointer; color: var(--text-light, #718096); border-radius: 6px; line-height: 1;
+      transition: background .15s, color .15s;
+    }
+    .mobile-close:hover { background: var(--sage-light, #EBF2EC); color: var(--text-dark, #1A2E1E); }
+    .mobile-nav-links { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: 12px;
+      font-size: 16px; font-weight: 600; color: var(--text-dark, #1A2E1E);
+      text-decoration: none; transition: background .15s, color .15s;
+    }
+    .mobile-nav-link:hover { background: var(--sage-pale); color: var(--sage, #3B6A3A); }
+    .mobile-link-icon {
+      width: 40px; height: 40px; background: var(--sage-light, #EBF2EC);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .mobile-browse-btn {
+      display: block; margin: 0 12px 20px; padding: 14px;
+      background: var(--sage-dark); color: #fff; border-radius: var(--r-full);
+      font-size: 15px; font-weight: 700; text-align: center;
+      text-decoration: none; transition: background .15s;
+    }
+    .mobile-browse-btn:hover { background: var(--sage); }
+
+    /* Shared calculator additions (from the standard template) */
+    .mode-toggle { display: flex; background: var(--sage-pale); border-radius: var(--r-sm); padding: 3px; margin-bottom: 18px; }
+    .mode-toggle button { flex: 1; padding: 9px 10px; border: none; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-light); background: transparent; transition: all .18s; }
+    .mode-toggle button.active { background: white; color: var(--sage-dark); font-weight: 700; box-shadow: var(--shadow-xs); }
+    .input-with-unit { display: flex; gap: 8px; align-items: stretch; }
+    .input-with-unit .field-input { flex: 1; }
+    .input-with-unit .unit-toggle { align-self: center; }
+    .score-caption { font-size: 12px; color: var(--text-light); margin: -12px 0 18px; }
+    .conv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .conv-item { background: var(--sage-pale); border-radius: var(--r-sm); padding: 10px 12px; }
+    .conv-item span { display: block; font-size: 11px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: .4px; }
+    .conv-item strong { font-size: 17px; font-weight: 800; color: var(--text-dark); }
+    .field-error { display: none; font-size: 12px; color: var(--red-text); margin-top: 6px; font-weight: 600; }
+    .field-error.show { display: block; }
+    .ref-table td:first-child, .ref-table td:nth-child(2) { white-space: nowrap; }
+
+    /* Cholesterol ratio page */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .opt-tag { font-size: 10px; font-weight: 600; color: var(--text-light); background: var(--sage-pale); padding: 1px 7px; border-radius: 10px; margin-left: 6px; text-transform: uppercase; letter-spacing: .4px; vertical-align: 1px; }
+    .scale-track { position: relative; height: 10px; border-radius: 5px; margin-bottom: 8px; }
+    .scale-labels { position: relative; height: 14px; font-size: 10px; color: var(--text-light); }
+    .scale-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .scale-labels span:first-child { transform: none; }
+    .scale-labels span:last-child { transform: translateX(-100%); }
+    .scale-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--text-mid); margin-top: 6px; }
+    .scale-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+    .conv-item em { display: block; font-style: normal; font-size: 11px; font-weight: 600; margin-top: 2px; }
+    .conv-item em.ok { color: var(--green-text); } .conv-item em.warn { color: var(--amber-text); } .conv-item em.bad { color: var(--red-text); } .conv-item em.na { color: var(--text-light); font-weight: 500; }
+    @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good cholesterol ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For total cholesterol divided by HDL, targets used in primary prevention are below 4.5 for men and below 4.0 for women, with risk rising above 5.0 for men and 4.5 for women. Lower ratios generally mean a healthier balance. If you already have heart disease, your doctor will usually aim lower."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my cholesterol ratio more important than my LDL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ratios add useful context and predict risk well, but current guidelines use LDL cholesterol and your overall cardiovascular risk to decide on treatment. Think of the ratio as a complement to your LDL, not a replacement for it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are the targets different for men and women?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Women tend to have higher HDL levels, particularly before menopause, and their average ratios are lower. Sex-specific targets compare you with the risk pattern for your sex rather than a single average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the triglyceride-to-HDL ratio tell me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A high triglyceride/HDL ratio often signals insulin resistance. In a 2003 study of overweight adults, a ratio of 3.0 or higher (using mg/dL values) identified people who were likely to be insulin resistant. It is a screening clue, not a diagnosis, and works best with a fasting sample."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can medication that raises HDL lower my risk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Drugs designed mainly to raise HDL have not reduced heart attacks in large trials. Raising HDL through exercise, weight loss and not smoking is still worthwhile because those habits lower risk in many other ways too."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="assets/sage-logo-header.png" alt="SageMyHealth" style="height:47px;width: auto; object-fit: contain;"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#categories">Calculators</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../blog.html">Health Guides</a></li>
+    </ul>
+    <a href="../index.html#categories" class="nav-cta">Browse All</a>
+    <button class="nav-hamburger" id="nav-hamburger"
+            onclick="openMobileMenu()" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
+  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-head">
+      <img src="assets/sage-logo-header.png" alt="SageMyHealth" style="height:32px;width:auto;object-fit:contain;"/>
+      <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="../index.html#categories" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F9EE;</span>Calculators
+      </a>
+      <a href="../about.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F49A;</span>About
+      </a>
+      <a href="../blog.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F4D6;</span>Health Guides
+      </a>
+    </nav>
+    <a href="../index.html#categories" class="mobile-browse-btn" onclick="closeMobileMenu()">Browse All Calculators &#x2192;</a>
+  </div>
+</div>
+
+<main class="calc-page">
+  <div class="calc-wrapper">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="bc-sep">›</span>
+      <a href="../categories/heart-cardiovascular.html">Heart &amp; Lungs</a>
+      <span class="bc-sep">›</span>
+      <span>Cholesterol Ratio</span>
+    </nav>
+
+    <header class="page-header">
+      <div class="calc-tag">❤️ Heart &amp; Lungs</div>
+      <h1>Cholesterol Ratio Calculator</h1>
+      <p>Your cholesterol numbers tell a fuller story when you read them together. Enter your lipid panel to see your total cholesterol/HDL ratio, LDL/HDL ratio, triglyceride/HDL ratio and non-HDL cholesterol — each compared with evidence-based targets for your sex.</p>
+    </header>
+
+    <div class="calc-columns">
+
+      <!-- LEFT: Form -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <span class="form-card-title">Enter your lipid panel</span>
+          <div class="unit-toggle" role="group" aria-label="Unit">
+            <button class="active" onclick="setUnit('mgdl')" id="btn-mgdl">mg/dL</button>
+            <button onclick="setUnit('mmol')" id="btn-mmol">mmol/L</button>
+          </div>
+        </div>
+        <div class="form-body">
+
+          <div class="mode-toggle" role="group" aria-label="Sex">
+            <button id="sex-female" onclick="setSex('female')">Female</button>
+            <button id="sex-male" onclick="setSex('male')">Male</button>
+          </div>
+          <p class="field-error" id="sex-error" style="margin:-10px 0 14px">Please choose female or male — targets differ by sex.</p>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="tc">Total cholesterol</label>
+              <input class="field-input" type="number" id="tc" placeholder="e.g. 200" step="0.1" inputmode="decimal" />
+              <p class="field-error" id="tc-error"></p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="hdl">HDL cholesterol</label>
+              <input class="field-input" type="number" id="hdl" placeholder="e.g. 50" step="0.1" inputmode="decimal" />
+              <p class="field-error" id="hdl-error"></p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="ldl">LDL cholesterol<span class="opt-tag">Optional</span></label>
+              <input class="field-input" type="number" id="ldl" placeholder="e.g. 120" step="0.1" inputmode="decimal" />
+              <p class="field-error" id="ldl-error"></p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tg">Triglycerides<span class="opt-tag">Optional</span></label>
+              <input class="field-input" type="number" id="tg" placeholder="e.g. 150" step="0.1" inputmode="decimal" />
+              <p class="field-error" id="tg-error"></p>
+            </div>
+          </div>
+          <p class="field-hint" id="unit-hint" style="margin:-6px 0 16px">Enter values in mg/dL, exactly as shown on your lab report. Adding LDL and triglycerides unlocks two more ratios.</p>
+
+          <button class="calc-btn" onclick="calculate()">Calculate my ratios</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="results-col">
+
+        <div class="result-header" id="result-header">
+          <span class="result-header-label">Your result:</span>
+          <span class="result-header-value" id="result-header-value">—</span>
+        </div>
+
+        <div class="result-card" id="result-card">
+          <div class="result-band" id="result-band"></div>
+          <div class="result-body">
+
+            <div class="score-row">
+              <div class="score-number" id="score-number">—</div>
+              <div class="score-unit">: 1</div>
+              <div class="status-pill" id="status-pill">—</div>
+            </div>
+            <p class="score-caption">Total cholesterol ÷ HDL (Castelli risk index)</p>
+
+            <div class="range-bar-wrap">
+              <div class="range-bar-track scale-track" id="scale-track">
+                <div class="range-bar-marker" id="range-marker" style="left:30%"></div>
+              </div>
+              <div class="scale-labels" id="scale-labels"></div>
+              <div class="scale-legend">
+                <span><i style="background:#4ADE80"></i>At target</span>
+                <span><i style="background:#FBBF24"></i>Borderline</span>
+                <span><i style="background:#F87171"></i>Higher risk</span>
+              </div>
+            </div>
+
+            <div class="conv-grid">
+              <div class="conv-item"><span>LDL / HDL</span><strong id="cv-ldl">—</strong><em id="cv-ldl-s"></em></div>
+              <div class="conv-item"><span>Triglyceride / HDL</span><strong id="cv-tg">—</strong><em id="cv-tg-s"></em></div>
+              <div class="conv-item"><span>Non-HDL cholesterol</span><strong id="cv-non">—</strong><em id="cv-non-s"></em></div>
+              <div class="conv-item"><span>HDL cholesterol</span><strong id="cv-hdl">—</strong><em id="cv-hdl-s"></em></div>
+            </div>
+
+            <table class="ref-table">
+              <thead>
+                <tr><th>Measure</th><th>You</th><th id="th-target">Target</th></tr>
+              </thead>
+              <tbody id="ref-body"></tbody>
+            </table>
+
+            <div class="msg-block" id="msg-block">
+              <h3 id="msg-heading">—</h3>
+              <p id="msg-body">—</p>
+            </div>
+
+            <hr class="tips-divider" id="tips-divider" style="display:none" />
+            <p class="tips-title" id="tips-title" style="display:none">A few things worth knowing:</p>
+            <ul class="tips-list" id="tips-list"></ul>
+
+          </div>
+        </div>
+
+        <!-- What the ratios mean -->
+        <div class="info-card">
+          <h3>Why look at ratios, not just totals?</h3>
+          <p>Total cholesterol mixes harmful and protective particles together. HDL helps carry cholesterol away from artery walls, so two people with the same total cholesterol can have very different risk depending on how much of it is HDL. Ratios capture that balance in one number — and studies show they predict heart disease better than any single cholesterol value on its own.</p>
+        </div>
+
+        <!-- Related -->
+        <div>
+          <p class="related-title">You might also like</p>
+          <div class="related-grid">
+            <a href="ascvd-risk.html" class="related-card">
+              <div class="related-icon">❤️</div>
+              <div class="related-info"><strong>ASCVD Heart Risk</strong><span>10-year cardiovascular risk</span></div>
+            </a>
+            <a href="prevent-risk.html" class="related-card">
+              <div class="related-icon">🫀</div>
+              <div class="related-info"><strong>PREVENT Risk</strong><span>10- and 30-year heart risk</span></div>
+            </a>
+            <a href="metabolic-syndrome.html" class="related-card">
+              <div class="related-icon">⚡</div>
+              <div class="related-info"><strong>Metabolic Syndrome</strong><span>5-factor risk check</span></div>
+            </a>
+            <a href="insulin-resistance.html" class="related-card">
+              <div class="related-icon">🩸</div>
+              <div class="related-info"><strong>Insulin Resistance</strong><span>Early metabolic warning signs</span></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="note-block">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#9CA3AF" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span><strong>NOTE:</strong> This calculator is for education only. Cholesterol ratios add context, but treatment decisions are based mainly on LDL cholesterol and your overall cardiovascular risk. Always review your lipid results with your healthcare provider.</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+<style>
+.calc-editorial{padding:36px 0 12px;border-top:2px solid #E2EAE4;margin-top:40px}
+.calc-editorial-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.editorial-h2{font-size:21px;font-weight:700;color:#1a2e1a;margin:0 0 16px;line-height:1.3}
+.editorial-intro{font-size:15px;color:#374151;line-height:1.8;margin-bottom:20px}
+.editorial-h3{font-size:13px;font-weight:700;color:#3B6A3A;text-transform:uppercase;letter-spacing:.08em;margin:26px 0 10px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:4px}
+.score-cell{border-radius:8px;padding:12px 14px;border:1px solid #C8D9CC}
+.score-cell-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.score-cell-range{font-size:12px;color:#718096;margin-bottom:5px}
+.score-cell-desc{font-size:13px;color:#374151;line-height:1.55}
+.score-cell.green{background:#F0FDF4;border-color:#86EFAC}.score-cell.green .score-cell-label{color:#166534}
+.score-cell.yellow{background:#FFFBEB;border-color:#FCD34D}.score-cell.yellow .score-cell-label{color:#92400E}
+.score-cell.orange{background:#FFF7ED;border-color:#FDBA74}.score-cell.orange .score-cell-label{color:#9A3412}
+.score-cell.red{background:#FEF2F2;border-color:#FCA5A5}.score-cell.red .score-cell-label{color:#991B1B}
+.score-cell.blue{background:#EFF6FF;border-color:#93C5FD}.score-cell.blue .score-cell-label{color:#1E40AF}
+.score-cell.purple{background:#F5F3FF;border-color:#C4B5FD}.score-cell.purple .score-cell-label{color:#5B21B6}
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps}
+.editorial-steps li{counter-increment:steps;display:flex;gap:12px;margin-bottom:12px;font-size:14px;color:#374151;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;min-width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+.faq-block{margin:0 0 4px}
+.faq-item{border:1px solid #C8D9CC;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.faq-item summary{padding:13px 16px;font-size:14px;font-weight:600;color:#1a2e1a;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;background:#F9FCF9;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"\002B";font-size:16px;color:#3B6A3A;flex-shrink:0}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open] summary{background:#EBF2EC}
+.faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
+</style>
+
+<style>.score-grid{grid-template-columns:repeat(3,1fr)!important;gap:12px}.score-cell{border-radius:10px;padding:16px 18px}.score-cell-desc{font-size:14px}@media(max-width:900px){.score-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:560px){.score-grid{grid-template-columns:1fr!important}}</style>
+
+<!-- ── EDITORIAL CONTENT ── -->
+<section class="calc-editorial">
+<div class="calc-editorial-inner">
+<h2 class="editorial-h2">Understanding Your Cholesterol Ratios</h2>
+<p class="editorial-intro">A standard lipid panel reports total cholesterol, HDL (&#8220;good&#8221;) cholesterol, LDL (&#8220;bad&#8221;) cholesterol and triglycerides. Read alone, each number can mislead: a high total can be reassuring if much of it is HDL, and a &#8220;normal&#8221; total can hide a poor balance. The total cholesterol/HDL ratio, known as the Castelli risk index after the Framingham Heart Study cardiologist William Castelli, and the LDL/HDL ratio summarise that balance. A 2009 review in Vascular Health and Risk Management concluded that these ratios predict cardiovascular risk better than isolated cholesterol values, and set sex-specific targets that this calculator uses. Non-HDL cholesterol (total minus HDL) counts every particle that can build plaque, while the triglyceride/HDL ratio is a simple marker linked to insulin resistance.</p>
+<p class="editorial-h3">What Your Score Means</p>
+<div class="score-grid"><div class="score-cell green"><div class="score-cell-label">At Target</div><div class="score-cell-range">Total/HDL: men under 4.5 · women under 4.0</div><div class="score-cell-desc">A favourable balance between protective HDL and total cholesterol. Keep up the habits that support it and recheck as your doctor advises.</div></div><div class="score-cell yellow"><div class="score-cell-label">Borderline</div><div class="score-cell-range">Total/HDL: men 4.5&#8211;5.0 · women 4.0&#8211;4.5</div><div class="score-cell-desc">Above the recommended target but below the higher-risk threshold. Lifestyle changes that raise HDL and lower LDL can move you back into range.</div></div><div class="score-cell red"><div class="score-cell-label">Higher Risk</div><div class="score-cell-range">Total/HDL: men above 5.0 · women above 4.5</div><div class="score-cell-desc">An atherogenic balance associated with greater cardiovascular risk. Worth discussing with your doctor, together with your LDL and overall heart risk.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
+<p class="editorial-h3">What to Do Next</p>
+<ol class="editorial-steps">
+<li><strong>Start from a complete, recent lipid panel.</strong><span class="step-desc">Use results from the same lab report, ideally from the past year. A non-fasting test is fine for most cholesterol measures, but if you want to track your triglyceride/HDL ratio, a fasting sample gives a more reliable triglyceride value.</span></li>
+<li><strong>Work on both sides of the ratio.</strong><span class="step-desc">Regular aerobic exercise, stopping smoking and losing excess weight all raise HDL. Swapping saturated fats for unsaturated fats, eating more soluble fibre and limiting refined carbohydrates and alcohol lower LDL and triglycerides.</span></li>
+<li><strong>Put the ratio in context with your overall heart risk.</strong><span class="step-desc">Guidelines base treatment decisions mainly on LDL cholesterol and your 10-year cardiovascular risk, not on ratios alone. Use the ASCVD or PREVENT calculator and bring both results to your next appointment.</span></li>
+<li><strong>Recheck after about three months of changes.</strong><span class="step-desc">Lifestyle changes typically show up in a lipid panel within 6&#8211;12 weeks. Retesting with the same lab helps you see whether your ratios are moving in the right direction.</span></li>
+</ol>
+<p class="editorial-h3">Frequently Asked Questions</p>
+<div class="faq-block">
+<details class="faq-item"><summary>What is a good cholesterol ratio?</summary><div class="faq-answer"><p>For total cholesterol divided by HDL, targets used in primary prevention are below 4.5 for men and below 4.0 for women, with risk rising above 5.0 for men and 4.5 for women. Lower ratios generally mean a healthier balance. If you already have heart disease, your doctor will usually aim lower.</p></div></details>
+<details class="faq-item"><summary>Is my cholesterol ratio more important than my LDL?</summary><div class="faq-answer"><p>Ratios add useful context and predict risk well, but current guidelines use LDL cholesterol and your overall cardiovascular risk to decide on treatment. Think of the ratio as a complement to your LDL, not a replacement for it.</p></div></details>
+<details class="faq-item"><summary>Why are the targets different for men and women?</summary><div class="faq-answer"><p>Women tend to have higher HDL levels, particularly before menopause, and their average ratios are lower. Sex-specific targets compare you with the risk pattern for your sex rather than a single average.</p></div></details>
+<details class="faq-item"><summary>What does the triglyceride-to-HDL ratio tell me?</summary><div class="faq-answer"><p>A high triglyceride/HDL ratio often signals insulin resistance. In a 2003 study of overweight adults, a ratio of 3.0 or higher (using mg/dL values) identified people who were likely to be insulin resistant. It is a screening clue, not a diagnosis, and works best with a fasting sample.</p></div></details>
+<details class="faq-item"><summary>Can medication that raises HDL lower my risk?</summary><div class="faq-answer"><p>Not necessarily. Drugs designed mainly to raise HDL have not reduced heart attacks in large trials. Raising HDL through exercise, weight loss and not smoking is still worthwhile because those habits lower risk in many other ways too.</p></div></details>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  document.querySelectorAll('.faq-block').forEach(function(block){
+    block.querySelectorAll('details.faq-item').forEach(function(el){
+      el.addEventListener('toggle',function(){
+        if(this.open){
+          block.querySelectorAll('details.faq-item').forEach(function(other){
+            if(other!==el) other.removeAttribute('open');
+          });
+        }
+      });
+    });
+  });
+})();
+</script>
+
+<style>
+.eeat-section{background:#F2F7F3;border-top:1px solid #C8D9CC;margin-top:24px;padding:12px 0 6px}
+.eeat-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.eeat-refs-heading{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#3B6A3A;margin-bottom:10px}
+.eeat-refs-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.eeat-refs-list li{font-size:13px;color:#4A5568;line-height:1.6;padding-left:16px;position:relative}
+.eeat-refs-list li::before{content:"›";position:absolute;left:0;color:#3B6A3A;font-weight:700}
+.eeat-refs-list a{color:#3B6A3A;text-decoration:underline;word-break:break-word}
+.eeat-refs-list a:hover{color:#0A3D2A}
+.eeat-author{margin-top:6px;padding-top:5px;border-top:1px solid #C8D9CC;font-size:12px;color:#718096;line-height:1.6}
+.eeat-disclaimer{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #C8D9CC;border-left:4px solid #3B6A3A;border-radius:0;padding:14px 18px;margin-bottom:24px}
+.eeat-disclaimer-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.eeat-disclaimer p{font-size:13px;color:#4A5568;line-height:1.6;margin:0}
+/* Remove gap between content and footer */
+.calc-page{padding-bottom:0}
+.site-footer{margin-top:0}
+</style>
+<!-- ── E-E-A-T: ABOUT THIS CALCULATOR ── -->
+<section class="eeat-section" aria-label="About this calculator">
+  <div class="eeat-inner">
+    <div class="eeat-disclaimer">
+      <span class="eeat-disclaimer-icon">⚕</span>
+      <p><strong>Medical disclaimer:</strong> This tool is for informational and educational purposes only. It does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional regarding any health questions or concerns.</p>
+    </div>
+    <h3 class="eeat-refs-heading">Clinical References</h3>
+    <ul class="eeat-refs-list">
+          <li>Millán J, Pintó X, Muñoz A, et al. Lipoprotein ratios: physiological significance and clinical usefulness in cardiovascular prevention. <em>Vasc Health Risk Manag.</em> 2009;5:757–765. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2747394/" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>McLaughlin T, Reaven G, Abbasi F, et al. Use of metabolic markers to identify overweight individuals who are insulin resistant. <em>Ann Intern Med.</em> 2003;139(10):802–809. <a href="https://pubmed.ncbi.nlm.nih.gov/14623617/" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Jacobson TA, Ito MK, Maki KC, et al. National Lipid Association recommendations for patient-centered management of dyslipidemia: part 1—executive summary. <em>J Clin Lipidol.</em> 2014;8(5):473–488. <a href="https://doi.org/10.1016/j.jacl.2014.07.007" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Grundy SM, Stone NJ, Bailey AL, et al. 2018 AHA/ACC guideline on the management of blood cholesterol. <em>Circulation.</em> 2019;139(25):e1082–e1143. <a href="https://doi.org/10.1161/CIR.0000000000000625" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Alberti KGMM, Eckel RH, Grundy SM, et al. Harmonizing the metabolic syndrome: a joint interim statement. <em>Circulation.</em> 2009;120(16):1640–1645. <a href="https://doi.org/10.1161/CIRCULATIONAHA.109.192644" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+    </ul>
+    <p class="eeat-author">Content prepared by the <strong>SageMyHealth editorial team</strong>, drawing on peer-reviewed clinical literature and established medical guidelines. Last reviewed: <strong>December 2026</strong>.</p>
+  </div>
+</section>
+
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/sage-logo-footer.png" alt="SageMyHealth" style="height:37px;width: auto; object-fit: contain;"/>
+        </div>
+        <p>Free, trusted health calculators with warm guidance — helping you understand your numbers.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Calculators</h5>
+        <ul>
+          <li><a href="bmi.html">BMI</a></li>
+          <li><a href="tdee.html">Daily Calories</a></li>
+          <li><a href="period-tracker.html">Period Tracker</a></li>
+          <li><a href="blood-glucose.html">Blood Glucose</a></li>
+          <li><a href="heart-rate.html">Heart Rate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="../index.html#categories">Diabetes &amp; Blood Sugar</a></li>
+          <li><a href="../index.html#categories">Weight &amp; Body</a></li>
+          <li><a href="../index.html#categories">Nutrition &amp; Diet</a></li>
+          <li><a href="../index.html#categories">Heart Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 SageMyHealth.com — All rights reserved.</p>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+  var unit = 'mgdl', sex = '';
+  var CHOL = 38.67, TRIG = 88.57;                 // mmol/L -> mg/dL
+  // Millán et al. 2009, Table 1 (primary prevention): target and risk thresholds
+  var T = {
+    male:   { tcT: 4.5, tcR: 5.0, ldlT: 3.0, ldlR: 3.5, hdlLow: 40 },
+    female: { tcT: 4.0, tcR: 4.5, ldlT: 2.5, ldlR: 3.0, hdlLow: 50 }
+  };
+
+  function setUnit(u) {
+    unit = u;
+    document.getElementById('btn-mgdl').className = u === 'mgdl' ? 'active' : '';
+    document.getElementById('btn-mmol').className = u === 'mmol' ? 'active' : '';
+    var ph = u === 'mgdl' ? ['200', '50', '120', '150'] : ['5.2', '1.3', '3.1', '1.7'];
+    ['tc', 'hdl', 'ldl', 'tg'].forEach(function (id, i) { document.getElementById(id).placeholder = 'e.g. ' + ph[i]; });
+    document.getElementById('unit-hint').textContent = 'Enter values in ' + (u === 'mgdl' ? 'mg/dL' : 'mmol/L') + ', exactly as shown on your lab report. Adding LDL and triglycerides unlocks two more ratios.';
+    if (document.getElementById('result-card').classList.contains('visible')) calculate();
+  }
+  function setSex(s) {
+    sex = s;
+    document.getElementById('sex-female').className = s === 'female' ? 'active' : '';
+    document.getElementById('sex-male').className = s === 'male' ? 'active' : '';
+    document.getElementById('sex-error').classList.remove('show');
+    if (document.getElementById('result-card').classList.contains('visible')) calculate();
+  }
+  function err(id, msg) { var e = document.getElementById(id + '-error'); e.textContent = msg; e.classList.add('show'); }
+  function read(id, factor) {
+    var raw = document.getElementById(id).value.trim();
+    if (raw === '') return null;
+    var v = parseFloat(raw);
+    return isNaN(v) ? NaN : v * (unit === 'mmol' ? factor : 1);
+  }
+  function fmtC(mg) { return unit === 'mmol' ? (mg / CHOL).toFixed(1) + ' mmol/L' : Math.round(mg) + ' mg/dL'; }
+  function r1(x) { return Math.round(x * 10) / 10; }
+
+  function tier(val, target, risk) { var v = r1(val); return v < target ? 0 : (v <= risk ? 1 : 2); }
+  var CLS = ['normal', 'pre', 'high'], EM = ['ok', 'warn', 'bad'], HL = ['hl', 'hl-amber', 'hl-red'];
+
+  function calculate() {
+    ['tc', 'hdl', 'ldl', 'tg', 'sex'].forEach(function (id) { document.getElementById(id + '-error').classList.remove('show'); });
+    var ok = true;
+    if (!sex) { document.getElementById('sex-error').classList.add('show'); ok = false; }
+    var tc = read('tc', CHOL), hdl = read('hdl', CHOL), ldl = read('ldl', CHOL), tg = read('tg', TRIG);
+    var u = unit === 'mmol';
+    if (tc === null || isNaN(tc) || tc < 80 || tc > 500) { err('tc', u ? 'Enter total cholesterol (about 2–13 mmol/L).' : 'Enter total cholesterol (about 80–500 mg/dL).'); ok = false; }
+    if (hdl === null || isNaN(hdl) || hdl < 10 || hdl > 150) { err('hdl', u ? 'Enter HDL (about 0.3–3.9 mmol/L).' : 'Enter HDL (about 10–150 mg/dL).'); ok = false; }
+    if (ldl !== null && (isNaN(ldl) || ldl < 10 || ldl > 400)) { err('ldl', u ? 'LDL looks out of range (0.3–10 mmol/L).' : 'LDL looks out of range (10–400 mg/dL).'); ok = false; }
+    if (tg !== null && (isNaN(tg) || tg < 20 || tg > 2000)) { err('tg', u ? 'Triglycerides look out of range (0.2–22 mmol/L).' : 'Triglycerides look out of range (20–2000 mg/dL).'); ok = false; }
+    if (ok && hdl >= tc) { err('hdl', 'HDL must be lower than total cholesterol — please check your numbers.'); ok = false; }
+    if (ok && ldl !== null && ldl >= tc) { err('ldl', 'LDL must be lower than total cholesterol — please check your numbers.'); ok = false; }
+    if (!ok) { document.getElementById('result-card').classList.remove('visible'); document.getElementById('result-header').classList.remove('visible'); return; }
+
+    var t = T[sex], sexWord = sex === 'male' ? 'men' : 'women';
+    var tcRatio = tc / hdl, tcTier = tier(tcRatio, t.tcT, t.tcR);
+    var ldlRatio = ldl !== null ? ldl / hdl : null, ldlTier = ldlRatio !== null ? tier(ldlRatio, t.ldlT, t.ldlR) : null;
+    var tgRatio = tg !== null ? tg / hdl : null, tgHigh = tgRatio !== null && r1(tgRatio) >= 3.0;
+    var non = tc - hdl, nonTier = non < 130 ? 0 : (non < 190 ? 1 : 2);
+    var hdlLow = hdl < t.hdlLow;
+    var labels = ['At target', 'Borderline', 'Higher risk'];
+
+    document.getElementById('result-header').classList.add('visible');
+    document.getElementById('result-header-value').textContent = 'Total/HDL ' + r1(tcRatio).toFixed(1) + ' · ' + labels[tcTier];
+    var card = document.getElementById('result-card');
+    card.classList.add('visible');
+    document.getElementById('result-band').className = 'result-band ' + CLS[tcTier];
+    document.getElementById('score-number').textContent = r1(tcRatio).toFixed(1);
+    var pill = document.getElementById('status-pill'); pill.className = 'status-pill ' + CLS[tcTier]; pill.textContent = labels[tcTier];
+
+    // Sex-specific scale, 2.0 -> 8.0
+    var pos = function (x) { return (Math.max(2, Math.min(8, x)) - 2) / 6 * 100; };
+    var a = pos(t.tcT), b = pos(t.tcR);
+    document.getElementById('scale-track').style.background = 'linear-gradient(90deg,#86EFAC 0%,#4ADE80 ' + a + '%,#FBBF24 ' + a + '%,#FBBF24 ' + b + '%,#F87171 ' + b + '%,#DC2626 100%)';
+    document.getElementById('scale-labels').innerHTML = '<span style="left:0">2.0</span><span style="left:' + a + '%">' + t.tcT.toFixed(1) + '</span><span style="left:' + b + '%">' + t.tcR.toFixed(1) + '</span><span style="left:100%">8.0+</span>';
+    document.getElementById('range-marker').style.left = Math.max(1.5, Math.min(98.5, pos(tcRatio))) + '%';
+
+    function setCv(id, val, txt, cls) { document.getElementById(id).textContent = val; var e = document.getElementById(id + '-s'); e.textContent = txt; e.className = cls; }
+    if (ldlRatio !== null) setCv('cv-ldl', r1(ldlRatio).toFixed(1), labels[ldlTier], EM[ldlTier]); else setCv('cv-ldl', '—', 'Add LDL to see this', 'na');
+    if (tgRatio !== null) setCv('cv-tg', r1(tgRatio).toFixed(1), tgHigh ? 'Suggests insulin resistance' : 'Below 3.0', tgHigh ? 'warn' : 'ok'); else setCv('cv-tg', '—', 'Add triglycerides to see this', 'na');
+    setCv('cv-non', fmtC(non), non < 130 ? 'Desirable' : (non < 160 ? 'Above desirable' : (non < 190 ? 'Borderline high' : 'High')), EM[nonTier]);
+    setCv('cv-hdl', fmtC(hdl), hdlLow ? 'Low for ' + sexWord : 'Healthy level', hdlLow ? 'warn' : 'ok');
+
+    // Table
+    var rows = [
+      ['Total / HDL', r1(tcRatio).toFixed(1), 'Under ' + t.tcT.toFixed(1), tcTier],
+      ['LDL / HDL', ldlRatio !== null ? r1(ldlRatio).toFixed(1) : '—', 'Under ' + t.ldlT.toFixed(1), ldlTier],
+      ['Triglyceride / HDL', tgRatio !== null ? r1(tgRatio).toFixed(1) : '—', 'Under 3.0 (mg/dL basis)', tgRatio === null ? null : (tgHigh ? 1 : 0)],
+      ['Non-HDL cholesterol', fmtC(non), 'Under ' + fmtC(130), nonTier],
+      ['HDL cholesterol', fmtC(hdl), fmtC(t.hdlLow) + ' or higher', hdlLow ? 1 : 0]
+    ];
+    document.getElementById('th-target').textContent = 'Target (' + sexWord + ')';
+    var tb = document.getElementById('ref-body'); tb.innerHTML = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      if (r[3] !== null) tr.className = HL[r[3]];
+      tr.innerHTML = '<td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td>';
+      tb.appendChild(tr);
+    });
+
+    // Message
+    var h, m, tips;
+    if (tcTier === 0) {
+      h = 'Your cholesterol balance is at target. 🌿';
+      m = 'A total/HDL ratio of ' + r1(tcRatio).toFixed(1) + ' is below the recommended target of ' + t.tcT.toFixed(1) + ' for ' + sexWord + '. Your protective HDL is doing a good share of the work.';
+      tips = ['Keep up the habits that support this — regular activity, a fibre-rich diet and not smoking.', 'Recheck your lipid panel as your doctor advises, usually every few years if results stay healthy.'];
+    } else if (tcTier === 1) {
+      h = 'Your ratio is borderline — a good time to act.';
+      m = 'A total/HDL ratio of ' + r1(tcRatio).toFixed(1) + ' is above the target of ' + t.tcT.toFixed(1) + ' for ' + sexWord + ', but not yet in the higher-risk range above ' + t.tcR.toFixed(1) + '. Modest changes to activity and diet can often bring it back to target.';
+      tips = ['Aim for 150 minutes a week of moderate aerobic exercise — it raises HDL and lowers triglycerides.', 'Swap saturated fats (fatty meat, butter) for unsaturated fats (olive oil, nuts, oily fish).', 'Check your overall heart risk with the ASCVD or PREVENT calculator.'];
+    } else {
+      h = 'Your ratio is in the higher-risk range.';
+      m = 'A total/HDL ratio of ' + r1(tcRatio).toFixed(1) + ' is above ' + t.tcR.toFixed(1) + ', the level linked to higher cardiovascular risk for ' + sexWord + '. This is worth discussing with your doctor alongside your LDL cholesterol and overall heart risk.';
+      tips = ['Book a review to discuss your full lipid panel and 10-year heart risk.', 'Combine regular aerobic exercise with a Mediterranean-style diet — both improve the ratio from each side.', 'If you smoke, stopping is one of the fastest ways to raise HDL.'];
+    }
+    if (hdlLow) m += ' Your HDL is also below ' + fmtC(t.hdlLow) + ', the level considered low for ' + sexWord + '.';
+    if (tgHigh) tips.push('Your triglyceride/HDL ratio is 3.0 or higher, which often points to insulin resistance — the Insulin Resistance calculator can help you explore this.');
+    if (ldlRatio === null || tgRatio === null) tips.push('Add your LDL and triglyceride results to see the full set of ratios.');
+    document.getElementById('msg-block').className = 'msg-block ' + CLS[tcTier];
+    document.getElementById('msg-heading').textContent = h;
+    document.getElementById('msg-body').textContent = m;
+    var tl = document.getElementById('tips-list'); tl.innerHTML = '';
+    tips.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; tl.appendChild(li); });
+    document.getElementById('tips-divider').style.display = 'block';
+    document.getElementById('tips-title').style.display = 'block';
+    if (window.innerWidth < 1000) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  ['tc', 'hdl', 'ldl', 'tg'].forEach(function (id) {
+    document.getElementById(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') calculate(); });
+  });
+</script>
+
+
+<script>
+  /* Mobile menu */
+  function openMobileMenu() {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMobileMenu(); });
+</script>
+
+</body>
+</html>

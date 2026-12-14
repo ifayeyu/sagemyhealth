@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6K2H9YW2V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X6K2H9YW2V');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VO2 Max Calculator: Estimate Your VO2 Max by Age and Sex — SageMyHealth</title>
+  <meta name="description" content="Estimate your VO2 max from your resting heart rate or a 12-minute run, then see how your cardiorespiratory fitness compares with others your age and sex." />
+  <meta name="keywords" content="vo2 max calculator, vo2 max estimator, vo2 max by age, cooper test calculator, cardiorespiratory fitness, good vo2 max for my age" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://sagemyhealth.com/calculators/vo2-max.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SageMyHealth" />
+  <meta property="og:title" content="VO2 Max Estimator" />
+  <meta property="og:description" content="Estimate your VO2 max from your resting heart rate or a 12-minute run, then see how your cardiorespiratory fitness compares with others your age and sex." />
+  <meta property="og:url" content="https://sagemyhealth.com/calculators/vo2-max.html" />
+  <meta property="og:image" content="https://sagemyhealth.com/calculators/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VO2 Max Estimator" />
+  <meta name="twitter:description" content="Estimate your VO2 max from your resting heart rate or a 12-minute run, then see how your cardiorespiratory fitness compares with others your age and sex." />
+  <meta name="twitter:image" content="https://sagemyhealth.com/calculators/assets/logo.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "VO2 Max Estimator",
+  "description": "Estimate your VO2 max from your resting heart rate or a 12-minute run, then see how your cardiorespiratory fitness compares with others your age and sex.",
+  "url": "https://sagemyhealth.com/calculators/vo2-max.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "SageMyHealth",
+    "url": "https://sagemyhealth.com/"
+  },
+  "isAccessibleForFree": true,
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sagemyhealth.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Fitness & Longevity",
+        "item": "https://sagemyhealth.com/categories/fitness-exercise.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "VO2 Max Estimator",
+        "item": "https://sagemyhealth.com/calculators/vo2-max.html"
+      }
+    ]
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--amber-soft:#FEF3C7;--amber-text:#92400E;--blue-soft:#DBEAFE;--blue-text:#1E40AF;--green-soft:#D1FAE5;--green-text:#065F46;--red-soft:#FEE2E2;--red-text:#991B1B}
+
+    :root {
+      --sage: #5D7A66;
+      --sage-dark: #3D5044;
+      --sage-mid: #86AD95;
+      --sage-light: #BED0BF;
+      --sage-pale: #E9F2EB;
+      --sage-off: #F3FFF6;
+      --data: #6F9AC5;
+      --data-dark: #244368;
+      --data-pale: #E4EAF4;
+      --warm: #B99D8B;
+      --warm-pale: #F4EFEE;
+      --violet: #A496C8;
+      --violet-pale: #EBE6F6;
+      --text-dark: #1E2A23;
+      --text-mid: #4A5C52;
+      --text-light: #7A908A;
+      --white: #FFFFFF;
+      --bg: #FAFDF9;
+      --border: #D8E8DC;
+      --border-mid: #BED0BF;
+      --shadow-xs: 0 1px 3px rgba(61,80,68,0.05);
+      --shadow-sm: 0 2px 10px rgba(61,80,68,0.08);
+      --shadow-md: 0 4px 24px rgba(61,80,68,0.12);
+      --shadow-lg: 0 8px 40px rgba(61,80,68,0.16);
+      --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 100px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark); background: #F5F7FA;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* NAV */
+    .site-nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      height: 68px; display: flex; align-items: center;
+      justify-content: space-between; gap: 32px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-logo-icon { width: 36px; height: 36px; background: var(--sage); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-text { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+    .nav-logo-text .accent { color: var(--sage); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; flex: 1; justify-content: center; }
+    .nav-links a { color: var(--text-mid); font-size: 15px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--sage); }
+        .nav-cta { background: var(--sage-dark); color: white; border: none; padding: 10px 22px; border-radius: var(--r-full); font-size: 14px; font-weight: 600; transition: background .2s, transform .15s; white-space: nowrap; display: inline-block; cursor: pointer; }
+    .nav-cta:hover { background: var(--sage); transform: translateY(-1px); }
+
+    /* PAGE */
+    .calc-page { padding: 36px 0 72px; }
+    .calc-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* BREADCRUMB */
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-light); margin-bottom: 24px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--sage); }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .bc-sep { color: var(--border-mid); }
+
+    /* PAGE HEADER */
+    .page-header { margin-bottom: 28px; }
+    .calc-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--sage); background: var(--white); padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; letter-spacing: .3px; border: 1px solid var(--border); }
+    .page-header h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: var(--text-dark); letter-spacing: -.5px; margin-bottom: 10px; line-height: 1.15; }
+    .page-header p { font-size: 15px; color: var(--text-mid); line-height: 1.7; max-width: 700px; }
+
+    /* TWO-COLUMN */
+    .calc-columns { display: grid; grid-template-columns: 480px 1fr; gap: 24px; align-items: start; }
+
+    /* FORM CARD */
+    .form-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .form-card-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px 0; }
+    .form-card-title { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .unit-toggle { display: flex; background: var(--sage-pale); border-radius: var(--r-sm); padding: 3px; }
+    .unit-toggle button { padding: 6px 14px; border: none; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-light); background: transparent; transition: all .18s; }
+    .unit-toggle button.active { background: white; color: var(--sage); font-weight: 600; box-shadow: var(--shadow-xs); }
+    .form-body { padding: 20px 28px 28px; }
+
+    .field-group { margin-bottom: 16px; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    .field-hint { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+    .field-input { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 15px; font-family: inherit; color: var(--text-dark); background: white; transition: border-color .18s, box-shadow .18s; appearance: none; -webkit-appearance: none; }
+    .field-input:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(59,106,58,.1); }
+    .field-input::placeholder { color: #AAB0B8; opacity: 1; }
+    .field-select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 15px; font-family: inherit; color: var(--text-dark); background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233D5044' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color .18s; }
+    .field-select:focus { outline: none; border-color: var(--sage); }
+    .calc-btn { width: 100%; background: var(--sage); color: white; border: none; padding: 14px; border-radius: var(--r); font-size: 16px; font-weight: 700; transition: all .18s; margin-top: 6px; }
+    .calc-btn:hover { background: var(--sage-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .calc-btn:active { transform: translateY(0); }
+
+    /* RESULTS */
+    .results-col { display: flex; flex-direction: column; gap: 20px; }
+    .result-header { display: none; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .result-header.visible { display: flex; }
+    .result-header-label { font-size: 14px; font-weight: 600; color: var(--text-mid); }
+    .result-header-value { font-size: 22px; font-weight: 800; color: var(--text-dark); letter-spacing: -.5px; }
+
+    .result-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; display: none; }
+    .result-card.visible { display: block; animation: slideUp .35s ease; }
+    @keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    .result-band { height: 5px; width: 100%; }
+    .result-band.low    { background: linear-gradient(90deg,#93C5FD,#60A5FA); }
+    .result-band.normal { background: linear-gradient(90deg,var(--sage-mid),var(--sage)); }
+    .result-band.pre    { background: linear-gradient(90deg,#FCD34D,#FBBF24); }
+    .result-band.high   { background: linear-gradient(90deg,#FCA5A5,#F87171); }
+    .result-body { padding: 24px; }
+
+    /* Score row */
+    .score-row { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .score-number { font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -2px; color: var(--text-dark); }
+    .score-unit { font-size: 15px; font-weight: 600; color: var(--text-mid); padding-bottom: 8px; }
+    .status-pill { padding: 5px 14px; border-radius: 16px; font-size: 13px; font-weight: 700; margin-left: auto; align-self: flex-start; }
+    .status-pill.low    { background: var(--blue-soft);  color: var(--blue-text); }
+    .status-pill.normal { background: var(--green-soft); color: var(--green-text); }
+    .status-pill.pre    { background: var(--amber-soft); color: var(--amber-text); }
+    .status-pill.high   { background: var(--red-soft);   color: var(--red-text); }
+
+    /* Range bar */
+    .range-bar-wrap { margin-bottom: 20px; }
+    .range-bar-track {
+      position: relative; height: 10px; border-radius: 5px;
+      background: linear-gradient(90deg, #93C5FD 0%, #86EFAC 25%, #4ADE80 50%, #FBBF24 72%, #F87171 100%);
+      margin-bottom: 8px;
+    }
+    .range-bar-marker {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 18px; height: 18px; border-radius: 50%;
+      background: white; border: 3px solid var(--text-dark);
+      box-shadow: var(--shadow-md);
+      transition: left .6s cubic-bezier(.34,1.56,.64,1);
+    }
+    .range-bar-labels {
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--text-light);
+    }
+
+    /* Reference table */
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 20px; }
+    .ref-table th { text-align: left; padding: 7px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-light); background: var(--sage-pale); border-bottom: 1px solid var(--border); }
+    .ref-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text-mid); }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table tr.hl td { background: var(--sage-light); color: var(--sage-dark); font-weight: 600; }
+    .ref-table tr.hl-amber td { background: var(--amber-soft); color: var(--amber-text); font-weight: 600; }
+    .ref-table tr.hl-red td { background: var(--red-soft); color: var(--red-text); font-weight: 600; }
+    .ref-table tr.hl-blue td { background: var(--blue-soft); color: var(--blue-text); font-weight: 600; }
+
+    /* Message & tips */
+    .msg-block { border-radius: var(--r); padding: 18px; margin-bottom: 16px; border-left: 4px solid; }
+    .msg-block.low    { background: var(--blue-soft);  border-color: #60A5FA; }
+    .msg-block.normal { background: var(--sage-pale);  border-color: var(--sage); }
+    .msg-block.pre    { background: var(--amber-soft); border-color: #FBBF24; }
+    .msg-block.high   { background: var(--red-soft);   border-color: #F87171; }
+    .msg-block h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); }
+    .msg-block p  { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+    .tips-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+    .tips-title { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+    .tips-list li::before { content: '✤'; color: var(--sage); font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+
+    /* Info / related / note */
+    .info-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-sm); padding: 22px 24px; }
+    .info-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+    .info-card p  { font-size: 13px; color: var(--text-mid); line-height: 1.75; }
+
+    .related-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .related-card { background: white; border: 1.5px solid var(--border); border-radius: var(--r); padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: all .18s; }
+    .related-card:hover { border-color: var(--sage); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .related-icon { width: 36px; height: 36px; background: var(--sage-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .related-info strong { display: block; font-size: 13px; font-weight: 600; }
+    .related-info span  { font-size: 11px; color: var(--text-light); }
+
+    .note-block { background: var(--sage-pale); border-radius: var(--r); padding: 13px 16px; font-size: 12px; color: var(--text-light); line-height: 1.7; display: flex; gap: 8px; align-items: flex-start; }
+    .note-block svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* FOOTER */
+    .site-footer { background: var(--sage-dark); color: rgba(255,255,255,.5); padding: 48px 0 0; margin-top: 48px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 40px; }
+    .footer-logo { display: flex; align-items: center; gap: 8px; color: white; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .footer-logo-icon { width: 28px; height: 28px; background: var(--sage); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; max-width: 260px; color: rgba(255,255,255,.45); }
+    .footer-col h5 { color: white; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { font-size: 14px; color: rgba(255,255,255,.45); transition: color .2s; }
+    .footer-col a:hover { color: rgba(255,255,255,.9); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; display: flex; flex-direction: column; gap: 6px; }
+    .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,.28); line-height: 1.7; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.28); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) { .calc-columns { grid-template-columns: 1fr; } }
+    @media (max-width: 900px)  { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+    @media (max-width: 660px)  { .nav-links { display: none; }
+      .nav-hamburger { display: flex !important; }
+      .nav-cta { display: none; } .related-grid { grid-template-columns: 1fr; } .score-row { flex-direction: column; align-items: flex-start; } .status-pill { margin-left: 0; } }
+    @media (max-width: 520px)  { .footer-grid { grid-template-columns: 1fr; } }
+  
+    /* ── MOBILE HAMBURGER ────────────────────────────── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      background: none; border: none; padding: 8px; margin-left: 8px;
+      border-radius: 8px; cursor: pointer; transition: background .15s; flex-shrink: 0;
+    }
+    .nav-hamburger:hover { background: var(--sage-light, #EBF2EC); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2.5px;
+      background: var(--text-dark, #1A2E1E); border-radius: 2px; transition: all .2s;
+    }
+    /* ── MOBILE DRAWER ───────────────────────────────── */
+    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; }
+    .mobile-menu.open { display: block; }
+    .mobile-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.45); backdrop-filter: blur(2px); }
+    .mobile-drawer {
+      position: absolute; top: 0; right: 0;
+      width: min(300px, 84vw); height: 100%;
+      background: #fff; display: flex; flex-direction: column;
+      box-shadow: -4px 0 40px rgba(0,0,0,.18);
+      animation: drawerIn .22s cubic-bezier(.22,.61,.36,1);
+    }
+    @keyframes drawerIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+    .mobile-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 20px 14px; border-bottom: 1px solid var(--border, #E2EBE4);
+    }
+    .mobile-drawer-logo { font-size: 15px; font-weight: 700; color: var(--text-dark, #1A2E1E); }
+    .mobile-close {
+      background: none; border: none; font-size: 20px; padding: 4px 8px;
+      cursor: pointer; color: var(--text-light, #718096); border-radius: 6px; line-height: 1;
+      transition: background .15s, color .15s;
+    }
+    .mobile-close:hover { background: var(--sage-light, #EBF2EC); color: var(--text-dark, #1A2E1E); }
+    .mobile-nav-links { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: 12px;
+      font-size: 16px; font-weight: 600; color: var(--text-dark, #1A2E1E);
+      text-decoration: none; transition: background .15s, color .15s;
+    }
+    .mobile-nav-link:hover { background: var(--sage-pale); color: var(--sage, #3B6A3A); }
+    .mobile-link-icon {
+      width: 40px; height: 40px; background: var(--sage-light, #EBF2EC);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .mobile-browse-btn {
+      display: block; margin: 0 12px 20px; padding: 14px;
+      background: var(--sage-dark); color: #fff; border-radius: var(--r-full);
+      font-size: 15px; font-weight: 700; text-align: center;
+      text-decoration: none; transition: background .15s;
+    }
+    .mobile-browse-btn:hover { background: var(--sage); }
+
+    /* Shared calculator additions (from the standard template) */
+    .mode-toggle { display: flex; background: var(--sage-pale); border-radius: var(--r-sm); padding: 3px; margin-bottom: 18px; }
+    .mode-toggle button { flex: 1; padding: 9px 10px; border: none; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-light); background: transparent; transition: all .18s; }
+    .mode-toggle button.active { background: white; color: var(--sage-dark); font-weight: 700; box-shadow: var(--shadow-xs); }
+    .input-with-unit { display: flex; gap: 8px; align-items: stretch; }
+    .input-with-unit .field-input { flex: 1; }
+    .input-with-unit .unit-toggle { align-self: center; }
+    .score-caption { font-size: 12px; color: var(--text-light); margin: -12px 0 18px; }
+    .conv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .conv-item { background: var(--sage-pale); border-radius: var(--r-sm); padding: 10px 12px; }
+    .conv-item span { display: block; font-size: 11px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: .4px; }
+    .conv-item strong { font-size: 17px; font-weight: 800; color: var(--text-dark); }
+    .field-error { display: none; font-size: 12px; color: var(--red-text); margin-top: 6px; font-weight: 600; }
+    .field-error.show { display: block; }
+    .ref-table td:first-child, .ref-table td:nth-child(2) { white-space: nowrap; }
+
+    /* VO2 max page */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .opt-tag { font-size: 10px; font-weight: 600; color: var(--text-light); background: var(--sage-pale); padding: 1px 7px; border-radius: 10px; margin-left: 6px; text-transform: uppercase; letter-spacing: .4px; vertical-align: 1px; }
+    .seg { display: flex; background: var(--sage-pale); border-radius: var(--r-sm); padding: 3px; margin-bottom: 16px; }
+    .seg button { flex: 1; padding: 8px 10px; border: none; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-light); background: transparent; transition: all .18s; }
+    .seg button.active { background: white; color: var(--sage-dark); font-weight: 700; box-shadow: var(--shadow-xs); }
+    .scale-track { position: relative; height: 10px; border-radius: 5px; margin-bottom: 8px; background: linear-gradient(90deg, #F87171 0%, #FBBF24 25%, #4ADE80 50%, #22C55E 75%, #3B82F6 100%); }
+    .scale-labels { position: relative; height: 14px; font-size: 10px; color: var(--text-light); }
+    .scale-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .scale-caption { font-size: 11px; color: var(--text-mid); margin-top: 6px; }
+    .status-pill.top { background: var(--blue-soft); color: var(--blue-text); }
+    .result-band.top { background: linear-gradient(90deg, #93C5FD, #3B82F6); }
+    .msg-block.top { background: var(--blue-soft); border-color: #60A5FA; }
+    @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good VO2 max for my age?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your age and sex, because VO2 max naturally declines over time. In the 2022 FRIEND registry, the median for people in their 40s was about 35 mL/kg/min for men and 26 for women. Being above the 75th percentile for your group is considered excellent; below the 25th percentile is below average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is this estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both methods are reasonable estimates, not lab measurements. The heart-rate ratio method was developed in well-trained men and works best when you know your true maximum heart rate. The 12-minute run correlated closely with treadmill tests in Cooper's original study but depends on pacing and effort. Expect your true value to differ by several points."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I improve my VO2 max?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. VO2 max responds well to training at any age. Regular aerobic exercise raises it, and higher-intensity intervals tend to raise it fastest. Losing excess body fat also increases VO2 max per kilogram, because the measure is expressed relative to body weight."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does VO2 max matter for longevity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cardiorespiratory fitness is one of the strongest predictors of how long people live. In a JAMA meta-analysis, each 1-MET higher fitness level was linked to a 13% lower risk of death from any cause. Moving from the lowest fitness group to even an average level is associated with substantial benefit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find my resting and maximum heart rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Measure resting heart rate first thing in the morning before getting out of bed, counting for a full minute, and average three days. Maximum heart rate is best measured during a supervised exercise test; otherwise this calculator estimates it as 208 minus 0.7 times your age, a formula validated in a large meta-analysis."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="assets/sage-logo-header.png" alt="SageMyHealth" style="height:47px;width: auto; object-fit: contain;"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#categories">Calculators</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../blog.html">Health Guides</a></li>
+    </ul>
+    <a href="../index.html#categories" class="nav-cta">Browse All</a>
+    <button class="nav-hamburger" id="nav-hamburger"
+            onclick="openMobileMenu()" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
+  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-head">
+      <img src="assets/sage-logo-header.png" alt="SageMyHealth" style="height:32px;width:auto;object-fit:contain;"/>
+      <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="../index.html#categories" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F9EE;</span>Calculators
+      </a>
+      <a href="../about.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F49A;</span>About
+      </a>
+      <a href="../blog.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F4D6;</span>Health Guides
+      </a>
+    </nav>
+    <a href="../index.html#categories" class="mobile-browse-btn" onclick="closeMobileMenu()">Browse All Calculators &#x2192;</a>
+  </div>
+</div>
+
+<main class="calc-page">
+  <div class="calc-wrapper">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="bc-sep">›</span>
+      <a href="../categories/fitness-exercise.html">Fitness &amp; Longevity</a>
+      <span class="bc-sep">›</span>
+      <span>VO2 Max Estimator</span>
+    </nav>
+
+    <header class="page-header">
+      <div class="calc-tag">🏃 Fitness &amp; Longevity</div>
+      <h1>VO2 Max Estimator</h1>
+      <p>VO2 max is the most oxygen your body can use during all-out exercise — and one of the strongest predictors of how long and how well you will live. Estimate yours from your heart rate or a 12-minute run, and see how it compares with people your age.</p>
+    </header>
+
+    <div class="calc-columns">
+
+      <!-- LEFT: Form -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <span class="form-card-title">Estimate your VO2 max</span>
+        </div>
+        <div class="form-body">
+
+          <div class="mode-toggle" role="group" aria-label="Method">
+            <button class="active" id="mode-hr" onclick="setMode('hr')">Heart rate method</button>
+            <button id="mode-run" onclick="setMode('run')">12-minute run</button>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Sex</span>
+            <div class="seg" role="group" aria-label="Sex">
+              <button id="sex-female" onclick="setSex('female')">Female</button>
+              <button id="sex-male" onclick="setSex('male')">Male</button>
+            </div>
+            <p class="field-error" id="sex-error" style="margin-top:-10px">Please choose female or male.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="age">Age</label>
+            <input class="field-input" type="number" id="age" placeholder="e.g. 42" min="20" max="89" step="1" inputmode="numeric" />
+            <p class="field-hint">Comparisons cover adults aged 20–89.</p>
+            <p class="field-error" id="age-error"></p>
+          </div>
+
+          <!-- Heart rate method -->
+          <div id="grp-hr">
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="rhr">Resting heart rate</label>
+                <input class="field-input" type="number" id="rhr" placeholder="e.g. 62" step="1" inputmode="numeric" />
+                <p class="field-error" id="rhr-error"></p>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mhr">Max heart rate<span class="opt-tag">Optional</span></label>
+                <input class="field-input" type="number" id="mhr" placeholder="We'll estimate" step="1" inputmode="numeric" />
+                <p class="field-error" id="mhr-error"></p>
+              </div>
+            </div>
+            <p class="field-hint" style="margin:-6px 0 16px">Resting heart rate: count your pulse for 60 seconds after waking, before getting up — average 3 mornings. Leave max heart rate blank to estimate it from your age.</p>
+          </div>
+
+          <!-- 12-minute run -->
+          <div id="grp-run" style="display:none">
+            <div class="field-group">
+              <label class="field-label" for="dist">Distance covered in 12 minutes</label>
+              <div class="input-with-unit">
+                <input class="field-input" type="number" id="dist" placeholder="e.g. 2400" step="1" inputmode="decimal" />
+                <div class="unit-toggle" role="group" aria-label="Distance unit">
+                  <button class="active" id="btn-m" onclick="setDUnit('m')">metres</button>
+                  <button id="btn-mi" onclick="setDUnit('mi')">miles</button>
+                </div>
+              </div>
+              <p class="field-hint">Run or walk as far as you can in 12 minutes on a flat track, at a steady hard effort. Warm up first.</p>
+              <p class="field-error" id="dist-error"></p>
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calculate()">Estimate my VO2 max</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="results-col">
+
+        <div class="result-header" id="result-header">
+          <span class="result-header-label">Your result:</span>
+          <span class="result-header-value" id="result-header-value">—</span>
+        </div>
+
+        <div class="result-card" id="result-card">
+          <div class="result-band" id="result-band"></div>
+          <div class="result-body">
+
+            <div class="score-row">
+              <div class="score-number" id="score-number">—</div>
+              <div class="score-unit">mL/kg/min</div>
+              <div class="status-pill" id="status-pill">—</div>
+            </div>
+            <p class="score-caption" id="score-caption">—</p>
+
+            <div class="range-bar-wrap">
+              <div class="range-bar-track scale-track">
+                <div class="range-bar-marker" id="range-marker" style="left:50%"></div>
+              </div>
+              <div class="scale-labels">
+                <span style="left:0;transform:none">5th</span>
+                <span style="left:25%">25th</span>
+                <span style="left:50%">50th</span>
+                <span style="left:75%">75th</span>
+                <span style="left:100%;transform:translateX(-100%)">95th</span>
+              </div>
+              <p class="scale-caption" id="scale-caption">Percentile among people of your age and sex</p>
+            </div>
+
+            <div class="conv-grid">
+              <div class="conv-item"><span>Your percentile</span><strong id="cv-pct">—</strong></div>
+              <div class="conv-item"><span>Median for your group</span><strong id="cv-med">—</strong></div>
+              <div class="conv-item"><span>Fitness in METs</span><strong id="cv-met">—</strong></div>
+              <div class="conv-item"><span id="cv-x-label">Max heart rate used</span><strong id="cv-x">—</strong></div>
+            </div>
+
+            <table class="ref-table">
+              <thead>
+                <tr><th>Percentile</th><th id="th-group">VO2 max (mL/kg/min)</th><th>Fitness level</th></tr>
+              </thead>
+              <tbody id="ref-body"></tbody>
+            </table>
+
+            <div class="msg-block" id="msg-block">
+              <h3 id="msg-heading">—</h3>
+              <p id="msg-body">—</p>
+            </div>
+
+            <hr class="tips-divider" id="tips-divider" style="display:none" />
+            <p class="tips-title" id="tips-title" style="display:none">A few things worth knowing:</p>
+            <ul class="tips-list" id="tips-list"></ul>
+
+          </div>
+        </div>
+
+        <!-- What is VO2 max -->
+        <div class="info-card">
+          <h3>What does VO2 max measure?</h3>
+          <p>VO2 max is the maximum rate at which your heart, lungs and muscles can take in and use oxygen, measured in millilitres of oxygen per kilogram of body weight per minute. It reflects your whole cardiovascular system working together. It is measured most accurately in a lab with a mask during a treadmill test; the methods here give a practical estimate without equipment.</p>
+        </div>
+
+        <!-- Related -->
+        <div>
+          <p class="related-title">You might also like</p>
+          <div class="related-grid">
+            <a href="heart-rate.html" class="related-card">
+              <div class="related-icon">❤️</div>
+              <div class="related-info"><strong>Heart Rate Zones</strong><span>Train at the right intensity</span></div>
+            </a>
+            <a href="biological-age.html" class="related-card">
+              <div class="related-icon">🧬</div>
+              <div class="related-info"><strong>Biological Age</strong><span>Lifestyle &amp; longevity factors</span></div>
+            </a>
+            <a href="calories-burned.html" class="related-card">
+              <div class="related-icon">🔥</div>
+              <div class="related-info"><strong>Calories Burned</strong><span>By activity and duration</span></div>
+            </a>
+            <a href="lung-capacity.html" class="related-card">
+              <div class="related-icon">🫁</div>
+              <div class="related-info"><strong>Lung Capacity</strong><span>How your lungs compare</span></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="note-block">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#9CA3AF" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span><strong>NOTE:</strong> These are estimates, not a laboratory measurement, and individual results can differ from a lab test by several points. If you have heart or lung disease, chest pain, dizziness on exertion, or have been inactive, speak with your doctor before attempting a maximal-effort test such as the 12-minute run.</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+<style>
+.calc-editorial{padding:36px 0 12px;border-top:2px solid #E2EAE4;margin-top:40px}
+.calc-editorial-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.editorial-h2{font-size:21px;font-weight:700;color:#1a2e1a;margin:0 0 16px;line-height:1.3}
+.editorial-intro{font-size:15px;color:#374151;line-height:1.8;margin-bottom:20px}
+.editorial-h3{font-size:13px;font-weight:700;color:#3B6A3A;text-transform:uppercase;letter-spacing:.08em;margin:26px 0 10px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:4px}
+.score-cell{border-radius:8px;padding:12px 14px;border:1px solid #C8D9CC}
+.score-cell-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.score-cell-range{font-size:12px;color:#718096;margin-bottom:5px}
+.score-cell-desc{font-size:13px;color:#374151;line-height:1.55}
+.score-cell.green{background:#F0FDF4;border-color:#86EFAC}.score-cell.green .score-cell-label{color:#166534}
+.score-cell.yellow{background:#FFFBEB;border-color:#FCD34D}.score-cell.yellow .score-cell-label{color:#92400E}
+.score-cell.orange{background:#FFF7ED;border-color:#FDBA74}.score-cell.orange .score-cell-label{color:#9A3412}
+.score-cell.red{background:#FEF2F2;border-color:#FCA5A5}.score-cell.red .score-cell-label{color:#991B1B}
+.score-cell.blue{background:#EFF6FF;border-color:#93C5FD}.score-cell.blue .score-cell-label{color:#1E40AF}
+.score-cell.purple{background:#F5F3FF;border-color:#C4B5FD}.score-cell.purple .score-cell-label{color:#5B21B6}
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps}
+.editorial-steps li{counter-increment:steps;display:flex;gap:12px;margin-bottom:12px;font-size:14px;color:#374151;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;min-width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+.faq-block{margin:0 0 4px}
+.faq-item{border:1px solid #C8D9CC;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.faq-item summary{padding:13px 16px;font-size:14px;font-weight:600;color:#1a2e1a;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;background:#F9FCF9;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"\002B";font-size:16px;color:#3B6A3A;flex-shrink:0}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open] summary{background:#EBF2EC}
+.faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
+</style>
+
+<style>.score-grid{grid-template-columns:repeat(3,1fr)!important;gap:12px}.score-cell{border-radius:10px;padding:16px 18px}.score-cell-desc{font-size:14px}@media(max-width:900px){.score-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:560px){.score-grid{grid-template-columns:1fr!important}}</style>
+
+<!-- ── EDITORIAL CONTENT ── -->
+<section class="calc-editorial">
+<div class="calc-editorial-inner">
+<h2 class="editorial-h2">Understanding Your VO2 Max</h2>
+<p class="editorial-intro">VO2 max &#8212; maximal oxygen uptake &#8212; is the gold-standard measure of cardiorespiratory fitness: how well your heart pumps blood, your lungs load it with oxygen and your muscles put that oxygen to work. It matters far beyond sport. A 2009 meta-analysis in JAMA of 33 studies found that every 1-MET increase in fitness (3.5 mL/kg/min of VO2 max) was associated with a 13% lower risk of death from any cause and a 15% lower risk of heart disease and cardiovascular events. VO2 max falls steadily with age, but it is highly trainable at every age. This calculator offers two validated field methods &#8212; the heart-rate ratio method (Uth&#8211;Sørensen, 2004) and the Cooper 12-minute run (1968) &#8212; and compares your result with the 2022 FRIEND registry, which measured VO2 directly in thousands of healthy US adults.</p>
+<p class="editorial-h3">What Your Score Means</p>
+<div class="score-grid"><div class="score-cell orange"><div class="score-cell-label">Below Average</div><div class="score-cell-range">Under the 25th percentile for your age and sex</div><div class="score-cell-desc">Lower fitness is one of the most modifiable risk factors for early death. The good news: people starting here gain the most from regular aerobic exercise.</div></div><div class="score-cell green"><div class="score-cell-label">Average</div><div class="score-cell-range">25th to 75th percentile</div><div class="score-cell-desc">Typical fitness for your age group. Adding structured aerobic training &#8212; including some harder intervals &#8212; can move you into the top quarter.</div></div><div class="score-cell blue"><div class="score-cell-label">Above Average</div><div class="score-cell-range">75th percentile and higher</div><div class="score-cell-desc">Excellent cardiorespiratory fitness, associated with the lowest risk of heart disease and death. Keep training consistently to protect it as you age.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
+<p class="editorial-h3">What to Do Next</p>
+<ol class="editorial-steps">
+<li><strong>Build a regular aerobic base.</strong><span class="step-desc">The Physical Activity Guidelines for Americans recommend 150&#8211;300 minutes a week of moderate activity, or 75&#8211;150 minutes of vigorous activity. Brisk walking, cycling, swimming and running all count &#8212; consistency matters more than the type.</span></li>
+<li><strong>Add one or two harder sessions a week.</strong><span class="step-desc">Interval training &#8212; for example, 4 rounds of 4 minutes at a hard effort with easy recovery between &#8212; is one of the most effective ways to raise VO2 max. Build up gradually if you are new to vigorous exercise.</span></li>
+<li><strong>Re-test the same way every 8&#8211;12 weeks.</strong><span class="step-desc">Use the same method, time of day and conditions each time so changes reflect real fitness gains. Previously inactive adults often see meaningful improvement within a few months.</span></li>
+<li><strong>Check in with your doctor before maximal efforts if needed.</strong><span class="step-desc">If you have heart disease, diabetes, chest pain, unexplained breathlessness or dizziness with exercise, or have been inactive for a long time, get medical advice before an all-out test like the 12-minute run.</span></li>
+</ol>
+<p class="editorial-h3">Frequently Asked Questions</p>
+<div class="faq-block">
+<details class="faq-item"><summary>What is a good VO2 max for my age?</summary><div class="faq-answer"><p>It depends on your age and sex, because VO2 max naturally declines over time. In the 2022 FRIEND registry, the median for people in their 40s was about 35 mL/kg/min for men and 26 for women. Being above the 75th percentile for your group is considered excellent; below the 25th percentile is below average.</p></div></details>
+<details class="faq-item"><summary>How accurate is this estimate?</summary><div class="faq-answer"><p>Both methods are reasonable estimates, not lab measurements. The heart-rate ratio method was developed in well-trained men and works best when you know your true maximum heart rate. The 12-minute run correlated closely with treadmill tests in Cooper's original study but depends on pacing and effort. Expect your true value to differ by several points.</p></div></details>
+<details class="faq-item"><summary>Can I improve my VO2 max?</summary><div class="faq-answer"><p>Yes. VO2 max responds well to training at any age. Regular aerobic exercise raises it, and higher-intensity intervals tend to raise it fastest. Losing excess body fat also increases VO2 max per kilogram, because the measure is expressed relative to body weight.</p></div></details>
+<details class="faq-item"><summary>Why does VO2 max matter for longevity?</summary><div class="faq-answer"><p>Cardiorespiratory fitness is one of the strongest predictors of how long people live. In a JAMA meta-analysis, each 1-MET higher fitness level was linked to a 13% lower risk of death from any cause. Moving from the lowest fitness group to even an average level is associated with substantial benefit.</p></div></details>
+<details class="faq-item"><summary>How do I find my resting and maximum heart rate?</summary><div class="faq-answer"><p>Measure resting heart rate first thing in the morning before getting out of bed, counting for a full minute, and average three days. Maximum heart rate is best measured during a supervised exercise test; otherwise this calculator estimates it as 208 minus 0.7 times your age, a formula validated in a large meta-analysis.</p></div></details>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  document.querySelectorAll('.faq-block').forEach(function(block){
+    block.querySelectorAll('details.faq-item').forEach(function(el){
+      el.addEventListener('toggle',function(){
+        if(this.open){
+          block.querySelectorAll('details.faq-item').forEach(function(other){
+            if(other!==el) other.removeAttribute('open');
+          });
+        }
+      });
+    });
+  });
+})();
+</script>
+
+<style>
+.eeat-section{background:#F2F7F3;border-top:1px solid #C8D9CC;margin-top:24px;padding:12px 0 6px}
+.eeat-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.eeat-refs-heading{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#3B6A3A;margin-bottom:10px}
+.eeat-refs-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.eeat-refs-list li{font-size:13px;color:#4A5568;line-height:1.6;padding-left:16px;position:relative}
+.eeat-refs-list li::before{content:"›";position:absolute;left:0;color:#3B6A3A;font-weight:700}
+.eeat-refs-list a{color:#3B6A3A;text-decoration:underline;word-break:break-word}
+.eeat-refs-list a:hover{color:#0A3D2A}
+.eeat-author{margin-top:6px;padding-top:5px;border-top:1px solid #C8D9CC;font-size:12px;color:#718096;line-height:1.6}
+.eeat-disclaimer{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #C8D9CC;border-left:4px solid #3B6A3A;border-radius:0;padding:14px 18px;margin-bottom:24px}
+.eeat-disclaimer-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.eeat-disclaimer p{font-size:13px;color:#4A5568;line-height:1.6;margin:0}
+/* Remove gap between content and footer */
+.calc-page{padding-bottom:0}
+.site-footer{margin-top:0}
+</style>
+<!-- ── E-E-A-T: ABOUT THIS CALCULATOR ── -->
+<section class="eeat-section" aria-label="About this calculator">
+  <div class="eeat-inner">
+    <div class="eeat-disclaimer">
+      <span class="eeat-disclaimer-icon">⚕</span>
+      <p><strong>Medical disclaimer:</strong> This tool is for informational and educational purposes only. It does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional regarding any health questions or concerns.</p>
+    </div>
+    <h3 class="eeat-refs-heading">Clinical References</h3>
+    <ul class="eeat-refs-list">
+          <li>Uth N, Sørensen H, Overgaard K, Pedersen PK. Estimation of VO2max from the ratio between HRmax and HRrest — the heart rate ratio method. <em>Eur J Appl Physiol.</em> 2004;91(1):111–115. <a href="https://doi.org/10.1007/s00421-003-0988-y" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Cooper KH. A means of assessing maximal oxygen intake: correlation between field and treadmill testing. <em>JAMA.</em> 1968;203(3):201–204. <a href="https://www.cooperinstitute.org/blog/50-years-of-the-cooper-12-minute-run" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Kaminsky LA, Arena R, Myers J, et al. Updated reference standards for cardiorespiratory fitness measured with cardiopulmonary exercise testing: data from the Fitness Registry and the Importance of Exercise National Database (FRIEND). <em>Mayo Clin Proc.</em> 2022;97(2):285–293. <a href="https://doi.org/10.1016/j.mayocp.2021.08.020" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Kodama S, Saito K, Tanaka S, et al. Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events in healthy men and women: a meta-analysis. <em>JAMA.</em> 2009;301(19):2024–2035. <a href="https://doi.org/10.1001/jama.2009.681" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. <em>J Am Coll Cardiol.</em> 2001;37(1):153–156. <a href="https://doi.org/10.1016/S0735-1097(00)01054-8" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+    </ul>
+    <p class="eeat-author">Content prepared by the <strong>SageMyHealth editorial team</strong>, drawing on peer-reviewed clinical literature and established medical guidelines. Last reviewed: <strong>December 2026</strong>.</p>
+  </div>
+</section>
+
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/sage-logo-footer.png" alt="SageMyHealth" style="height:37px;width: auto; object-fit: contain;"/>
+        </div>
+        <p>Free, trusted health calculators with warm guidance — helping you understand your numbers.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Calculators</h5>
+        <ul>
+          <li><a href="bmi.html">BMI</a></li>
+          <li><a href="tdee.html">Daily Calories</a></li>
+          <li><a href="period-tracker.html">Period Tracker</a></li>
+          <li><a href="blood-glucose.html">Blood Glucose</a></li>
+          <li><a href="heart-rate.html">Heart Rate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="../index.html#categories">Diabetes &amp; Blood Sugar</a></li>
+          <li><a href="../index.html#categories">Weight &amp; Body</a></li>
+          <li><a href="../index.html#categories">Nutrition &amp; Diet</a></li>
+          <li><a href="../index.html#categories">Heart Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 SageMyHealth.com — All rights reserved.</p>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+  var mode = 'hr', sex = '', dUnit = 'm';
+  // FRIEND 2022 treadmill reference standards (peak RER >= 1.10): P5, P25, P50, P75, P95 in mL/kg/min
+  var FRIEND = {
+    male: {
+      20: [24.8, 37.3, 45.4, 52.6, 62.1], 30: [20.6, 31.3, 38.6, 46.5, 57.9], 40: [19.7, 28.4, 34.8, 41.8, 53.2],
+      50: [16.5, 23.9, 29.4, 35.5, 46.8], 60: [13.8, 19.7, 24.4, 29.9, 40.2], 70: [11.6, 16.8, 20.6, 25.0, 35.2], 80: [12.2, 15.9, 17.7, 20.9, 25.6]
+    },
+    female: {
+      20: [19.3, 28.6, 35.6, 42.2, 50.1], 30: [16.6, 23.1, 28.3, 34.5, 45.5], 40: [15.3, 21.3, 25.9, 30.9, 40.7],
+      50: [14.5, 19.5, 23.1, 27.3, 35.3], 60: [12.0, 16.4, 19.4, 23.1, 29.7], 70: [11.3, 14.8, 17.1, 20.0, 24.2], 80: [10.7, 12.8, 15.1, 17.2, 20.7]
+    }
+  };
+  var PCTS = [5, 25, 50, 75, 95];
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('mode-hr').className = m === 'hr' ? 'active' : '';
+    document.getElementById('mode-run').className = m === 'run' ? 'active' : '';
+    document.getElementById('grp-hr').style.display = m === 'hr' ? '' : 'none';
+    document.getElementById('grp-run').style.display = m === 'run' ? '' : 'none';
+    clearErrors();
+  }
+  function setSex(s) {
+    sex = s;
+    document.getElementById('sex-female').className = s === 'female' ? 'active' : '';
+    document.getElementById('sex-male').className = s === 'male' ? 'active' : '';
+    document.getElementById('sex-error').classList.remove('show');
+  }
+  function setDUnit(u) {
+    var el = document.getElementById('dist'), v = parseFloat(el.value);
+    if (!isNaN(v) && u !== dUnit) el.value = u === 'mi' ? (v / 1609.34).toFixed(2) : Math.round(v * 1609.34);
+    dUnit = u;
+    document.getElementById('btn-m').className = u === 'm' ? 'active' : '';
+    document.getElementById('btn-mi').className = u === 'mi' ? 'active' : '';
+    el.placeholder = u === 'm' ? 'e.g. 2400' : 'e.g. 1.5';
+  }
+  function clearErrors() {
+    ['sex', 'age', 'rhr', 'mhr', 'dist'].forEach(function (id) { var e = document.getElementById(id + '-error'); e.classList.remove('show'); if (id !== 'sex') e.textContent = ''; });
+  }
+  function err(id, msg) { var e = document.getElementById(id + '-error'); if (msg) e.textContent = msg; e.classList.add('show'); }
+  function num(id) { var raw = String(document.getElementById(id).value).trim(); return raw === '' ? null : parseFloat(raw); }
+
+  // Approximate percentile by linear interpolation between published percentile points
+  function percentile(v, p) {
+    if (v <= p[0]) return Math.max(1, 5 * v / p[0]);
+    if (v >= p[4]) return Math.min(99, 95 + 4 * (v - p[4]) / (p[4] - p[3]));
+    for (var i = 0; i < 4; i++) if (v <= p[i + 1]) return PCTS[i] + (PCTS[i + 1] - PCTS[i]) * (v - p[i]) / (p[i + 1] - p[i]);
+  }
+  function ordinal(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+  var LEVELS = [
+    { key: 'pre', label: 'Below average' },
+    { key: 'normal', label: 'Average' },
+    { key: 'top', label: 'Above average' }
+  ];
+
+  function calculate() {
+    clearErrors();
+    var ok = true;
+    if (!sex) { err('sex'); ok = false; }
+    var age = num('age');
+    if (age === null || isNaN(age) || age < 20 || age > 89) { err('age', 'Enter an age between 20 and 89.'); ok = false; }
+    var vo2, caption, xLabel, xVal;
+    if (mode === 'hr') {
+      var rhr = num('rhr'), mhr = num('mhr');
+      if (rhr === null || isNaN(rhr) || rhr < 35 || rhr > 110) { err('rhr', 'Enter a resting heart rate between 35 and 110 bpm.'); ok = false; }
+      if (mhr !== null && (isNaN(mhr) || mhr < 120 || mhr > 220)) { err('mhr', 'Max heart rate should be between 120 and 220 bpm.'); ok = false; }
+      if (ok) {
+        var estimated = mhr === null;
+        var hrmax = estimated ? 208 - 0.7 * age : mhr;
+        if (hrmax <= rhr * 1.5) { err('mhr', 'Max heart rate looks too close to your resting rate — please check both.'); ok = false; }
+        vo2 = 15.3 * hrmax / rhr;
+        caption = 'Estimated with the heart-rate ratio method (15.3 × max HR ÷ resting HR)';
+        xLabel = 'Max heart rate used'; xVal = Math.round(hrmax) + ' bpm' + (estimated ? ' (est.)' : '');
+      }
+    } else {
+      var d = num('dist');
+      var metres = d === null || isNaN(d) ? NaN : (dUnit === 'mi' ? d * 1609.34 : d);
+      if (isNaN(metres) || metres < 800 || metres > 5000) { err('dist', dUnit === 'mi' ? 'Enter a distance between 0.5 and 3.1 miles.' : 'Enter a distance between 800 and 5,000 metres.'); ok = false; }
+      if (ok) {
+        vo2 = (metres - 504.9) / 44.73;
+        caption = 'Estimated from your 12-minute run (Cooper test)';
+        xLabel = 'Distance in 12 minutes'; xVal = dUnit === 'mi' ? (metres / 1609.34).toFixed(2) + ' mi' : Math.round(metres).toLocaleString() + ' m';
+      }
+    }
+    if (!ok) { document.getElementById('result-card').classList.remove('visible'); document.getElementById('result-header').classList.remove('visible'); return; }
+
+    var decade = Math.min(80, Math.floor(age / 10) * 10);
+    var p = FRIEND[sex][decade];
+    var pct = percentile(vo2, p);
+    var lvl = vo2 < p[1] ? 0 : (vo2 < p[3] ? 1 : 2);
+    var L = LEVELS[lvl];
+    var group = (sex === 'male' ? 'men' : 'women') + ' aged ' + decade + '–' + (decade + 9);
+    var v1 = vo2.toFixed(1);
+
+    document.getElementById('result-header').classList.add('visible');
+    document.getElementById('result-header-value').textContent = v1 + ' mL/kg/min · ' + L.label;
+    var card = document.getElementById('result-card');
+    card.classList.add('visible');
+    document.getElementById('result-band').className = 'result-band ' + L.key;
+    document.getElementById('score-number').textContent = v1;
+    var pill = document.getElementById('status-pill'); pill.className = 'status-pill ' + L.key; pill.textContent = L.label;
+    document.getElementById('score-caption').textContent = caption;
+
+    // Percentile scale: 5th..95th mapped across the bar
+    var pos = (Math.max(5, Math.min(95, pct)) - 5) / 90 * 100;
+    document.getElementById('range-marker').style.left = Math.max(1.5, Math.min(98.5, pos)) + '%';
+    document.getElementById('scale-caption').textContent = 'Percentile among ' + group + ' (FRIEND 2022)';
+
+    document.getElementById('cv-pct').textContent = '≈ ' + ordinal(Math.round(pct));
+    document.getElementById('cv-med').textContent = p[2].toFixed(1);
+    document.getElementById('cv-met').textContent = (vo2 / 3.5).toFixed(1) + ' METs';
+    document.getElementById('cv-x-label').textContent = xLabel;
+    document.getElementById('cv-x').textContent = xVal;
+
+    document.getElementById('th-group').textContent = 'VO2 max, ' + group;
+    var names = ['Below average', 'Average', 'Average', 'Above average', 'Above average'];   // each row = lower edge of its band
+    var tb = document.getElementById('ref-body'); tb.innerHTML = '';
+    var hlRow = vo2 >= p[4] ? 4 : (vo2 >= p[3] ? 3 : (vo2 >= p[2] ? 2 : (vo2 >= p[1] ? 1 : 0)));
+    var hlCls = ['hl-amber', 'hl', 'hl-blue'][lvl];
+    for (var i = 4; i >= 0; i--) {
+      var tr = document.createElement('tr');
+      if (i === hlRow) tr.className = hlCls;
+      tr.innerHTML = '<td>' + ordinal(PCTS[i]) + '</td><td>' + p[i].toFixed(1) + '</td><td>' + names[i] + '</td>';
+      tb.appendChild(tr);
+    }
+
+    var h, m, tips;
+    if (lvl === 0) {
+      h = 'Your fitness is below average for your age — and very improvable.';
+      m = 'An estimated VO2 max of ' + v1 + ' places you around the ' + ordinal(Math.round(pct)) + ' percentile for ' + group + '. Lower fitness is one of the most powerful — and most changeable — risk factors for heart disease and early death. People starting here see the biggest health returns from regular activity.';
+      tips = ['Start with 20–30 minutes of brisk walking most days, then build gradually towards 150 minutes a week.', 'Each 1-MET gain (3.5 mL/kg/min) is linked to about a 13% lower risk of death from any cause.'];
+    } else if (lvl === 1) {
+      h = 'Your fitness is in the average range for your age.';
+      m = 'An estimated VO2 max of ' + v1 + ' places you around the ' + ordinal(Math.round(pct)) + ' percentile for ' + group + '. That is typical — and there is real benefit in moving higher. Adding one or two harder sessions a week is the most efficient way to get there.';
+      tips = ['Try intervals once or twice a week, such as 4 × 4 minutes hard with 3 minutes easy between.', 'Keep most of your weekly training at a comfortable, conversational pace.'];
+    } else {
+      h = 'Your fitness is above average for your age. 🌿';
+      m = 'An estimated VO2 max of ' + v1 + ' places you around the ' + ordinal(Math.round(pct)) + ' percentile for ' + group + '. High cardiorespiratory fitness is associated with the lowest risk of heart disease and death. Consistent training is the best way to protect it as you age.';
+      tips = ['Mix steady aerobic work with occasional high-intensity sessions to maintain your level.', 'Add strength training twice a week to protect muscle, which also supports VO2 max with age.'];
+    }
+    tips.push(mode === 'hr'
+      ? 'The heart-rate method was developed in well-trained men and can overestimate VO2 max in less active people. It is most accurate when you know your true maximum heart rate' + (num('mhr') === null ? ' — we estimated yours as ' + Math.round(208 - 0.7 * age) + ' bpm from your age.' : '.')
+      : 'The 12-minute run depends on pacing and effort — results are most reliable after a practice attempt.');
+    tips.push('Watch and field-test estimates are not identical to a lab test. Compare your results over time using the same method.');
+    document.getElementById('msg-block').className = 'msg-block ' + L.key;
+    document.getElementById('msg-heading').textContent = h;
+    document.getElementById('msg-body').textContent = m;
+    var tl = document.getElementById('tips-list'); tl.innerHTML = '';
+    tips.forEach(function (x) { var li = document.createElement('li'); li.textContent = x.trim(); tl.appendChild(li); });
+    document.getElementById('tips-divider').style.display = 'block';
+    document.getElementById('tips-title').style.display = 'block';
+    if (window.innerWidth < 1000) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  ['age', 'rhr', 'mhr', 'dist'].forEach(function (id) {
+    document.getElementById(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') calculate(); });
+  });
+</script>
+
+
+<script>
+  /* Mobile menu */
+  function openMobileMenu() {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMobileMenu(); });
+</script>
+
+</body>
+</html>
