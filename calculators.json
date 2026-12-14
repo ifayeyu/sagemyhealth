@@ -29,6 +29,7 @@
     { "file": "bmi.html",                       "title": "BMI Calculator",              "blurb": "Body Mass Index from your height and weight.",            "category": "weight-body",            "status": "live" },
     { "file": "healthy-weight.html",            "title": "Healthy Weight Range",        "blurb": "The ideal weight range for your height.",                "category": "weight-body",            "status": "live" },
     { "file": "waist-to-height.html",           "title": "Waist-to-Height Ratio",       "blurb": "Central body-fat risk — often sharper than BMI.",        "category": "weight-body",            "status": "live" },
+    { "file": "waist-to-hip.html",              "title": "Waist-to-Hip Ratio",          "blurb": "Apple or pear? Your fat pattern vs WHO cut-offs.",       "category": "weight-body",            "status": "live" },
 
     { "file": "tdee.html",                      "title": "Daily Calories (TDEE)",       "blurb": "How many calories your body needs each day.",            "category": "nutrition-diet",         "status": "live" },
     { "file": "carb-calculator.html",           "title": "Carb Calculator",             "blurb": "Your daily carbohydrate target and fibre goal.",         "category": "nutrition-diet",         "status": "live" },
@@ -38,6 +39,7 @@
     { "file": "calories-burned.html",           "title": "Calories Burned",             "blurb": "Calorie burn for any activity and body weight.",         "category": "fitness-exercise",       "status": "live" },
     { "file": "energy-deficit-calculator.html", "title": "Energy Deficit Calculator",   "blurb": "Are you eating enough to fuel your training?",           "category": "fitness-exercise",       "status": "live" },
     { "file": "biological-age.html",            "title": "Biological Age",              "blurb": "How old your body is really functioning.",               "category": "fitness-exercise",       "status": "live" },
+    { "file": "vo2-max.html",                   "title": "VO2 Max Estimator",           "blurb": "Estimate your fitness and compare it with your age group.", "category": "fitness-exercise",       "status": "live" },
 
     { "file": "hair-loss-risk.html",            "title": "Hair Loss Risk",              "blurb": "Risk from genetics, age, diet and health.",              "category": "hair-skin-health",       "status": "live" },
     { "file": "female-hair-loss-screener.html", "title": "Female Hair Loss Screener",   "blurb": "Find the most likely cause of your shedding.",           "category": "hair-skin-health",       "status": "live" },
@@ -49,6 +51,7 @@
     { "file": "prevent-risk.html",              "title": "PREVENT Cardiovascular Risk", "blurb": "10- and 30-year CVD risk (2024 AHA PREVENT).",           "category": "heart-cardiovascular",   "status": "live" },
     { "file": "blood-pressure.html",            "title": "Blood Pressure Interpreter",  "blurb": "What your blood pressure reading really means.",         "category": "heart-cardiovascular",   "status": "live" },
     { "file": "lung-capacity.html",             "title": "Lung Capacity",               "blurb": "Estimate your predicted lung function.",                 "category": "heart-cardiovascular",   "status": "live" },
+    { "file": "cholesterol-ratio.html",         "title": "Cholesterol Ratio",           "blurb": "Total/HDL, LDL/HDL and triglyceride/HDL ratios.",       "category": "heart-cardiovascular",   "status": "live" },
 
     { "file": "iron-deficiency.html",           "title": "Iron Deficiency Risk",        "blurb": "Screen your risk from diet, lifestyle and symptoms.",    "category": "blood-iron-health",      "status": "live" },
     { "file": "anemia-screener.html",           "title": "Anemia Symptom Screener",     "blurb": "Could your fatigue and dizziness be anemia?",            "category": "blood-iron-health",      "status": "live" },
