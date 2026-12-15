@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6K2H9YW2V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X6K2H9YW2V');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type 2 Diabetes Risk Calculator (FINDRISC) — 10-Year Risk Score — SageMyHealth</title>
+  <meta name="description" content="Estimate your 10-year risk of type 2 diabetes with the Finnish Diabetes Risk Score (FINDRISC) — 8 questions, no blood test needed — and see which of your risk points you can change." />
+  <meta name="keywords" content="diabetes risk calculator, FINDRISC, Finnish diabetes risk score, type 2 diabetes risk test, 10 year diabetes risk, diabetes risk score" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://sagemyhealth.com/calculators/diabetes-risk.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SageMyHealth" />
+  <meta property="og:title" content="Diabetes Risk Calculator (FINDRISC)" />
+  <meta property="og:description" content="Estimate your 10-year risk of type 2 diabetes with the Finnish Diabetes Risk Score (FINDRISC) — 8 questions, no blood test needed — and see which of your risk points you can change." />
+  <meta property="og:url" content="https://sagemyhealth.com/calculators/diabetes-risk.html" />
+  <meta property="og:image" content="https://sagemyhealth.com/calculators/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Diabetes Risk Calculator (FINDRISC)" />
+  <meta name="twitter:description" content="Estimate your 10-year risk of type 2 diabetes with the Finnish Diabetes Risk Score (FINDRISC) — 8 questions, no blood test needed — and see which of your risk points you can change." />
+  <meta name="twitter:image" content="https://sagemyhealth.com/calculators/assets/logo.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "Diabetes Risk Calculator (FINDRISC)",
+  "description": "Estimate your 10-year risk of type 2 diabetes with the Finnish Diabetes Risk Score (FINDRISC) — 8 questions, no blood test needed — and see which of your risk points you can change.",
+  "url": "https://sagemyhealth.com/calculators/diabetes-risk.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "SageMyHealth",
+    "url": "https://sagemyhealth.com/"
+  },
+  "isAccessibleForFree": true,
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sagemyhealth.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Diabetes & Blood Sugar",
+        "item": "https://sagemyhealth.com/categories/diabetes-blood-sugar.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Diabetes Risk Calculator (FINDRISC)",
+        "item": "https://sagemyhealth.com/calculators/diabetes-risk.html"
+      }
+    ]
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--amber-soft:#FEF3C7;--amber-text:#92400E;--blue-soft:#DBEAFE;--blue-text:#1E40AF;--green-soft:#D1FAE5;--green-text:#065F46;--red-soft:#FEE2E2;--red-text:#991B1B}
+
+    :root {
+      --sage: #5D7A66;
+      --sage-dark: #3D5044;
+      --sage-mid: #86AD95;
+      --sage-light: #BED0BF;
+      --sage-pale: #E9F2EB;
+      --sage-off: #F3FFF6;
+      --data: #6F9AC5;
+      --data-dark: #244368;
+      --data-pale: #E4EAF4;
+      --warm: #B99D8B;
+      --warm-pale: #F4EFEE;
+      --violet: #A496C8;
+      --violet-pale: #EBE6F6;
+      --text-dark: #1E2A23;
+      --text-mid: #4A5C52;
+      --text-light: #7A908A;
+      --white: #FFFFFF;
+      --bg: #FAFDF9;
+      --border: #D8E8DC;
+      --border-mid: #BED0BF;
+      --shadow-xs: 0 1px 3px rgba(61,80,68,0.05);
+      --shadow-sm: 0 2px 10px rgba(61,80,68,0.08);
+      --shadow-md: 0 4px 24px rgba(61,80,68,0.12);
+      --shadow-lg: 0 8px 40px rgba(61,80,68,0.16);
+      --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 100px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark); background: #F5F7FA;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* NAV */
+    .site-nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      height: 68px; display: flex; align-items: center;
+      justify-content: space-between; gap: 32px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-logo-icon { width: 36px; height: 36px; background: var(--sage); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-text { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+    .nav-logo-text .accent { color: var(--sage); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; flex: 1; justify-content: center; }
+    .nav-links a { color: var(--text-mid); font-size: 15px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--sage); }
+        .nav-cta { background: var(--sage-dark); color: white; border: none; padding: 10px 22px; border-radius: var(--r-full); font-size: 14px; font-weight: 600; transition: background .2s, transform .15s; white-space: nowrap; display: inline-block; cursor: pointer; }
+    .nav-cta:hover { background: var(--sage); transform: translateY(-1px); }
+
+    /* PAGE */
+    .calc-page { padding: 36px 0 72px; }
+    .calc-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* BREADCRUMB */
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-light); margin-bottom: 24px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--sage); }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .bc-sep { color: var(--border-mid); }
+
+    /* PAGE HEADER */
+    .page-header { margin-bottom: 28px; }
+    .calc-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--sage); background: var(--white); padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; letter-spacing: .3px; border: 1px solid var(--border); }
+    .page-header h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: var(--text-dark); letter-spacing: -.5px; margin-bottom: 10px; line-height: 1.15; }
+    .page-header p { font-size: 15px; color: var(--text-mid); line-height: 1.7; max-width: 700px; }
+
+    /* TWO-COLUMN */
+    .calc-columns { display: grid; grid-template-columns: 480px 1fr; gap: 24px; align-items: start; }
+
+    /* FORM CARD */
+    .form-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .form-card-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px 0; }
+    .form-card-title { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .unit-toggle { display: flex; background: var(--sage-pale); border-radius: var(--r-sm); padding: 3px; }
+    .unit-toggle button { padding: 6px 14px; border: none; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-light); background: transparent; transition: all .18s; }
+    .unit-toggle button.active { background: white; color: var(--sage); font-weight: 600; box-shadow: var(--shadow-xs); }
+    .form-body { padding: 20px 28px 28px; }
+
+    .field-group { margin-bottom: 16px; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    .field-hint { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+    .field-input { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 15px; font-family: inherit; color: var(--text-dark); background: white; transition: border-color .18s, box-shadow .18s; appearance: none; -webkit-appearance: none; }
+    .field-input:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(59,106,58,.1); }
+    .field-input::placeholder { color: #AAB0B8; opacity: 1; }
+    .field-select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 15px; font-family: inherit; color: var(--text-dark); background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233D5044' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color .18s; }
+    .field-select:focus { outline: none; border-color: var(--sage); }
+    .calc-btn { width: 100%; background: var(--sage); color: white; border: none; padding: 14px; border-radius: var(--r); font-size: 16px; font-weight: 700; transition: all .18s; margin-top: 6px; }
+    .calc-btn:hover { background: var(--sage-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .calc-btn:active { transform: translateY(0); }
+
+    /* RESULTS */
+    .results-col { display: flex; flex-direction: column; gap: 20px; }
+    .result-header { display: none; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .result-header.visible { display: flex; }
+    .result-header-label { font-size: 14px; font-weight: 600; color: var(--text-mid); }
+    .result-header-value { font-size: 22px; font-weight: 800; color: var(--text-dark); letter-spacing: -.5px; }
+
+    .result-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; display: none; }
+    .result-card.visible { display: block; animation: slideUp .35s ease; }
+    @keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    .result-band { height: 5px; width: 100%; }
+    .result-band.low    { background: linear-gradient(90deg,#93C5FD,#60A5FA); }
+    .result-band.normal { background: linear-gradient(90deg,var(--sage-mid),var(--sage)); }
+    .result-band.pre    { background: linear-gradient(90deg,#FCD34D,#FBBF24); }
+    .result-band.high   { background: linear-gradient(90deg,#FCA5A5,#F87171); }
+    .result-body { padding: 24px; }
+
+    /* Score row */
+    .score-row { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .score-number { font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -2px; color: var(--text-dark); }
+    .score-unit { font-size: 15px; font-weight: 600; color: var(--text-mid); padding-bottom: 8px; }
+    .status-pill { padding: 5px 14px; border-radius: 16px; font-size: 13px; font-weight: 700; margin-left: auto; align-self: flex-start; }
+    .status-pill.low    { background: var(--blue-soft);  color: var(--blue-text); }
+    .status-pill.normal { background: var(--green-soft); color: var(--green-text); }
+    .status-pill.pre    { background: var(--amber-soft); color: var(--amber-text); }
+    .status-pill.high   { background: var(--red-soft);   color: var(--red-text); }
+
+    /* Range bar */
+    .range-bar-wrap { margin-bottom: 20px; }
+    .range-bar-track {
+      position: relative; height: 10px; border-radius: 5px;
+      background: linear-gradient(90deg, #93C5FD 0%, #86EFAC 25%, #4ADE80 50%, #FBBF24 72%, #F87171 100%);
+      margin-bottom: 8px;
+    }
+    .range-bar-marker {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 18px; height: 18px; border-radius: 50%;
+      background: white; border: 3px solid var(--text-dark);
+      box-shadow: var(--shadow-md);
+      transition: left .6s cubic-bezier(.34,1.56,.64,1);
+    }
+    .range-bar-labels {
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--text-light);
+    }
+
+    /* Reference table */
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 20px; }
+    .ref-table th { text-align: left; padding: 7px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-light); background: var(--sage-pale); border-bottom: 1px solid var(--border); }
+    .ref-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text-mid); }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table tr.hl td { background: var(--sage-light); color: var(--sage-dark); font-weight: 600; }
+    .ref-table tr.hl-amber td { background: var(--amber-soft); color: var(--amber-text); font-weight: 600; }
+    .ref-table tr.hl-red td { background: var(--red-soft); color: var(--red-text); font-weight: 600; }
+    .ref-table tr.hl-blue td { background: var(--blue-soft); color: var(--blue-text); font-weight: 600; }
+
+    /* Message & tips */
+    .msg-block { border-radius: var(--r); padding: 18px; margin-bottom: 16px; border-left: 4px solid; }
+    .msg-block.low    { background: var(--blue-soft);  border-color: #60A5FA; }
+    .msg-block.normal { background: var(--sage-pale);  border-color: var(--sage); }
+    .msg-block.pre    { background: var(--amber-soft); border-color: #FBBF24; }
+    .msg-block.high   { background: var(--red-soft);   border-color: #F87171; }
+    .msg-block h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); }
+    .msg-block p  { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+    .tips-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+    .tips-title { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+    .tips-list li::before { content: '✤'; color: var(--sage); font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+
+    /* Info / related / note */
+    .info-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-sm); padding: 22px 24px; }
+    .info-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+    .info-card p  { font-size: 13px; color: var(--text-mid); line-height: 1.75; }
+
+    .related-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .related-card { background: white; border: 1.5px solid var(--border); border-radius: var(--r); padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: all .18s; }
+    .related-card:hover { border-color: var(--sage); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .related-icon { width: 36px; height: 36px; background: var(--sage-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .related-info strong { display: block; font-size: 13px; font-weight: 600; }
+    .related-info span  { font-size: 11px; color: var(--text-light); }
+
+    .note-block { background: var(--sage-pale); border-radius: var(--r); padding: 13px 16px; font-size: 12px; color: var(--text-light); line-height: 1.7; display: flex; gap: 8px; align-items: flex-start; }
+    .note-block svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* FOOTER */
+    .site-footer { background: var(--sage-dark); color: rgba(255,255,255,.5); padding: 48px 0 0; margin-top: 48px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 40px; }
+    .footer-logo { display: flex; align-items: center; gap: 8px; color: white; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .footer-logo-icon { width: 28px; height: 28px; background: var(--sage); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; max-width: 260px; color: rgba(255,255,255,.45); }
+    .footer-col h5 { color: white; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { font-size: 14px; color: rgba(255,255,255,.45); transition: color .2s; }
+    .footer-col a:hover { color: rgba(255,255,255,.9); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; display: flex; flex-direction: column; gap: 6px; }
+    .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,.28); line-height: 1.7; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.28); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) { .calc-columns { grid-template-columns: 1fr; } }
+    @media (max-width: 900px)  { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+    @media (max-width: 660px)  { .nav-links { display: none; }
+      .nav-hamburger { display: flex !important; }
+      .nav-cta { display: none; } .related-grid { grid-template-columns: 1fr; } .score-row { flex-direction: column; align-items: flex-start; } .status-pill { margin-left: 0; } }
+    @media (max-width: 520px)  { .footer-grid { grid-template-columns: 1fr; } }
+  
+    /* ── MOBILE HAMBURGER ────────────────────────────── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      background: none; border: none; padding: 8px; margin-left: 8px;
+      border-radius: 8px; cursor: pointer; transition: background .15s; flex-shrink: 0;
+    }
+    .nav-hamburger:hover { background: var(--sage-light, #EBF2EC); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2.5px;
+      background: var(--text-dark, #1A2E1E); border-radius: 2px; transition: all .2s;
+    }
+    /* ── MOBILE DRAWER ───────────────────────────────── */
+    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; }
+    .mobile-menu.open { display: block; }
+    .mobile-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.45); backdrop-filter: blur(2px); }
+    .mobile-drawer {
+      position: absolute; top: 0; right: 0;
+      width: min(300px, 84vw); height: 100%;
+      background: #fff; display: flex; flex-direction: column;
+      box-shadow: -4px 0 40px rgba(0,0,0,.18);
+      animation: drawerIn .22s cubic-bezier(.22,.61,.36,1);
+    }
+    @keyframes drawerIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+    .mobile-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 20px 14px; border-bottom: 1px solid var(--border, #E2EBE4);
+    }
+    .mobile-drawer-logo { font-size: 15px; font-weight: 700; color: var(--text-dark, #1A2E1E); }
+    .mobile-close {
+      background: none; border: none; font-size: 20px; padding: 4px 8px;
+      cursor: pointer; color: var(--text-light, #718096); border-radius: 6px; line-height: 1;
+      transition: background .15s, color .15s;
+    }
+    .mobile-close:hover { background: var(--sage-light, #EBF2EC); color: var(--text-dark, #1A2E1E); }
+    .mobile-nav-links { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: 12px;
+      font-size: 16px; font-weight: 600; color: var(--text-dark, #1A2E1E);
+      text-decoration: none; transition: background .15s, color .15s;
+    }
+    .mobile-nav-link:hover { background: var(--sage-pale); color: var(--sage, #3B6A3A); }
+    .mobile-link-icon {
+      width: 40px; height: 40px; background: var(--sage-light, #EBF2EC);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .mobile-browse-btn {
+      display: block; margin: 0 12px 20px; padding: 14px;
+      background: var(--sage-dark); color: #fff; border-radius: var(--r-full);
+      font-size: 15px; font-weight: 700; text-align: center;
+      text-decoration: none; transition: background .15s;
+    }
+    .mobile-browse-btn:hover { background: var(--sage); }
+
+    /* Shared calculator additions (from the standard template) */
+    .mode-toggle { display: flex; background: var(--sage-pale); border-radius: var(--r-sm); padding: 3px; margin-bottom: 18px; }
+    .mode-toggle button { flex: 1; padding: 9px 10px; border: none; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-light); background: transparent; transition: all .18s; }
+    .mode-toggle button.active { background: white; color: var(--sage-dark); font-weight: 700; box-shadow: var(--shadow-xs); }
+    .input-with-unit { display: flex; gap: 8px; align-items: stretch; }
+    .input-with-unit .field-input { flex: 1; }
+    .input-with-unit .unit-toggle { align-self: center; }
+    .score-caption { font-size: 12px; color: var(--text-light); margin: -12px 0 18px; }
+    .conv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .conv-item { background: var(--sage-pale); border-radius: var(--r-sm); padding: 10px 12px; }
+    .conv-item span { display: block; font-size: 11px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: .4px; }
+    .conv-item strong { font-size: 17px; font-weight: 800; color: var(--text-dark); }
+    .field-error { display: none; font-size: 12px; color: var(--red-text); margin-top: 6px; font-weight: 600; }
+    .field-error.show { display: block; }
+    .ref-table td:first-child, .ref-table td:nth-child(2) { white-space: nowrap; }
+
+    /* FINDRISC page */
+    .q-group { margin-bottom: 18px; }
+    .q-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--sage-pale); color: var(--sage-dark); font-size: 11px; font-weight: 700; margin-right: 8px; vertical-align: 1px; }
+    .opt-grid { display: grid; gap: 8px; }
+    .opt-grid.two { grid-template-columns: 1fr 1fr; }
+    .opt-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--r-sm); background: white; font-size: 13px; font-weight: 500; color: var(--text-dark); line-height: 1.35; transition: border-color .15s, background .15s; }
+    .opt-btn:hover { border-color: var(--sage-mid); }
+    .opt-btn.active { border-color: var(--sage); background: var(--sage-pale); font-weight: 600; }
+    .opt-pts { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--text-light); background: var(--sage-pale); padding: 2px 8px; border-radius: 10px; }
+    .opt-btn.active .opt-pts { background: var(--sage); color: white; }
+    .auto-pts { display: none; margin-top: 6px; font-size: 12px; color: var(--text-mid); }
+    .auto-pts.show { display: block; }
+    .auto-pts b { color: var(--sage-dark); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .scale-track { position: relative; height: 10px; border-radius: 5px; margin-bottom: 8px;
+      background: linear-gradient(90deg, #4ADE80 0%, #4ADE80 26.9%, #FDE047 26.9%, #FDE047 46.2%, #FB923C 46.2%, #FB923C 57.7%, #F87171 57.7%, #F87171 80.8%, #B91C1C 80.8%, #B91C1C 100%); }
+    .scale-labels { position: relative; height: 14px; font-size: 10px; color: var(--text-light); }
+    .scale-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .status-pill.slight { background: #FEF9C3; color: #854D0E; } .result-band.slight { background: linear-gradient(90deg,#FDE68A,#FACC15); } .msg-block.slight { background: #FEFCE8; border-color: #FACC15; }
+    .status-pill.mod { background: #FFEDD5; color: #9A3412; } .result-band.mod { background: linear-gradient(90deg,#FDBA74,#F97316); } .msg-block.mod { background: #FFF7ED; border-color: #F97316; }
+    .status-pill.vhigh { background: #FEE2E2; color: #7F1D1D; } .result-band.vhigh { background: linear-gradient(90deg,#F87171,#B91C1C); } .msg-block.vhigh { background: #FEF2F2; border-color: #B91C1C; }
+    .chg-tag { display: inline-block; font-size: 10px; font-weight: 700; color: var(--sage-dark); background: var(--sage-pale); border-radius: 8px; padding: 1px 6px; margin-left: 6px; text-transform: uppercase; letter-spacing: .3px; }
+    @media (max-width: 520px) { .opt-grid.two, .field-row { grid-template-columns: 1fr; } }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does “1 in 25” actually mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means that among 25 people with a similar score, about one would be expected to develop type 2 diabetes within 10 years. It describes risk across a group, not a certainty for you. Many people with high scores never develop diabetes — especially those who make changes — and some people with low scores do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use this if I already have diabetes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FINDRISC estimates the risk of developing type 2 diabetes in people who don’t have it. If you have been diagnosed with diabetes, your care team will focus on blood glucose control and preventing complications instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do family history and past high blood sugar count for so many points?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are among the strongest predictors in the original study. Diabetes in a parent, sibling or child reflects shared genes and often shared lifestyle, and any previous high glucose reading — including during pregnancy — shows your body has already struggled to control blood sugar at some point."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from the Prediabetes Risk test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CDC prediabetes test, also on this site, screens for prediabetes you may have right now. FINDRISC estimates your chance of developing type 2 diabetes over the next 10 years. They use similar risk factors and work well together; neither replaces a blood test."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is FINDRISC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It predicted diabetes well in the original Finnish study and has been validated in many other countries, where it also helps identify people with undiagnosed diabetes. Accuracy varies between populations, so treat your score as a guide to whether you need a blood test, not as a diagnosis."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="assets/sage-logo-header.png" alt="SageMyHealth" style="height:47px;width: auto; object-fit: contain;"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#categories">Calculators</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../blog.html">Health Guides</a></li>
+    </ul>
+    <a href="../index.html#categories" class="nav-cta">Browse All</a>
+    <button class="nav-hamburger" id="nav-hamburger"
+            onclick="openMobileMenu()" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
+  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-head">
+      <img src="assets/sage-logo-header.png" alt="SageMyHealth" style="height:32px;width:auto;object-fit:contain;"/>
+      <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="../index.html#categories" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F9EE;</span>Calculators
+      </a>
+      <a href="../about.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F49A;</span>About
+      </a>
+      <a href="../blog.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F4D6;</span>Health Guides
+      </a>
+    </nav>
+    <a href="../index.html#categories" class="mobile-browse-btn" onclick="closeMobileMenu()">Browse All Calculators &#x2192;</a>
+  </div>
+</div>
+
+<main class="calc-page">
+  <div class="calc-wrapper">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="bc-sep">›</span>
+      <a href="../categories/diabetes-blood-sugar.html">Diabetes &amp; Blood Sugar</a>
+      <span class="bc-sep">›</span>
+      <span>Diabetes Risk (FINDRISC)</span>
+    </nav>
+
+    <header class="page-header">
+      <div class="calc-tag">💉 Diabetes &amp; Blood Sugar</div>
+      <h1>Diabetes Risk Calculator (FINDRISC)</h1>
+      <p>The Finnish Diabetes Risk Score is a validated 8-question test that estimates your chance of developing type 2 diabetes over the next 10 years — no blood test needed. It takes about two minutes and shows exactly which of your risk points you can change.</p>
+    </header>
+
+    <div class="calc-columns">
+
+      <!-- LEFT: Form -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <span class="form-card-title">Answer all 8 questions</span>
+          <div class="unit-toggle" role="group" aria-label="Units">
+            <button class="active" onclick="setUnit('metric')" id="btn-metric">cm / kg</button>
+            <button onclick="setUnit('us')" id="btn-us">in / lb</button>
+          </div>
+        </div>
+        <div class="form-body">
+
+          <p class="field-hint" style="margin:0 0 16px">For adults who have <strong>not</strong> been diagnosed with diabetes.</p>
+
+          <div class="q-group">
+            <span class="field-label">Sex</span>
+            <div class="opt-grid two">
+              <button type="button" class="opt-btn" id="sex-female" onclick="setSex('female')"><span>Female</span></button>
+              <button type="button" class="opt-btn" id="sex-male" onclick="setSex('male')"><span>Male</span></button>
+            </div>
+            <p class="field-hint" style="margin-top:6px">Used only for the waist question, which has different cut-offs for men and women.</p>
+            <p class="field-error" id="sex-error">Please choose female or male.</p>
+          </div>
+
+          <div class="q-group">
+            <label class="field-label" for="age"><span class="q-num">1</span>Age</label>
+            <input class="field-input" type="number" id="age" placeholder="e.g. 52" min="18" max="100" step="1" inputmode="numeric" oninput="preview()" />
+            <p class="auto-pts" id="age-pts"></p>
+            <p class="field-error" id="age-error"></p>
+          </div>
+
+          <div class="q-group">
+            <span class="field-label"><span class="q-num">2</span>Height and weight (for your BMI)</span>
+            <div class="field-row" id="metric-hw">
+              <input class="field-input" type="number" id="hcm" placeholder="Height, cm" step="0.1" inputmode="decimal" oninput="preview()" aria-label="Height in centimetres" />
+              <input class="field-input" type="number" id="wkg" placeholder="Weight, kg" step="0.1" inputmode="decimal" oninput="preview()" aria-label="Weight in kilograms" />
+            </div>
+            <div class="field-row" id="us-hw" style="display:none">
+              <div class="field-row" style="gap:8px">
+                <input class="field-input" type="number" id="hft" placeholder="ft" step="1" inputmode="numeric" oninput="preview()" aria-label="Height, feet" />
+                <input class="field-input" type="number" id="hin" placeholder="in" step="0.5" inputmode="decimal" oninput="preview()" aria-label="Height, inches" />
+              </div>
+              <input class="field-input" type="number" id="wlb" placeholder="Weight, lb" step="0.1" inputmode="decimal" oninput="preview()" aria-label="Weight in pounds" />
+            </div>
+            <p class="auto-pts" id="bmi-pts"></p>
+            <p class="field-error" id="bmi-error"></p>
+          </div>
+
+          <div class="q-group">
+            <label class="field-label" for="waist"><span class="q-num">3</span>Waist circumference</label>
+            <input class="field-input" type="number" id="waist" placeholder="Waist, cm" step="0.1" inputmode="decimal" oninput="preview()" />
+            <p class="field-hint" style="margin-top:6px">Measure below the ribs, usually at the level of the navel, while breathing out normally.</p>
+            <p class="auto-pts" id="waist-pts"></p>
+            <p class="field-error" id="waist-error"></p>
+          </div>
+
+          <div class="q-group" id="grp-act">
+            <span class="field-label"><span class="q-num">4</span>Do you usually get at least 30 minutes of physical activity every day, at work and/or in your leisure time (including normal daily activity)?</span>
+            <div class="opt-grid two"><button type="button" class="opt-btn" data-q="act" data-pts="0" onclick="pick(this)"><span>Yes</span><span class="opt-pts">0 pts</span></button><button type="button" class="opt-btn" data-q="act" data-pts="2" onclick="pick(this)"><span>No</span><span class="opt-pts">2 pts</span></button></div>
+            <p class="field-error" id="act-error">Please choose an answer.</p>
+          </div>
+          <div class="q-group" id="grp-veg">
+            <span class="field-label"><span class="q-num">5</span>How often do you eat vegetables, fruit or berries?</span>
+            <div class="opt-grid two"><button type="button" class="opt-btn" data-q="veg" data-pts="0" onclick="pick(this)"><span>Every day</span><span class="opt-pts">0 pts</span></button><button type="button" class="opt-btn" data-q="veg" data-pts="1" onclick="pick(this)"><span>Not every day</span><span class="opt-pts">1 pts</span></button></div>
+            <p class="field-error" id="veg-error">Please choose an answer.</p>
+          </div>
+          <div class="q-group" id="grp-bp">
+            <span class="field-label"><span class="q-num">6</span>Have you ever taken medication for high blood pressure on a regular basis?</span>
+            <div class="opt-grid two"><button type="button" class="opt-btn" data-q="bp" data-pts="0" onclick="pick(this)"><span>No</span><span class="opt-pts">0 pts</span></button><button type="button" class="opt-btn" data-q="bp" data-pts="2" onclick="pick(this)"><span>Yes</span><span class="opt-pts">2 pts</span></button></div>
+            <p class="field-error" id="bp-error">Please choose an answer.</p>
+          </div>
+          <div class="q-group" id="grp-glu">
+            <span class="field-label"><span class="q-num">7</span>Have you ever been found to have high blood glucose (for example in a health check, during an illness, or during pregnancy)?</span>
+            <div class="opt-grid two"><button type="button" class="opt-btn" data-q="glu" data-pts="0" onclick="pick(this)"><span>No</span><span class="opt-pts">0 pts</span></button><button type="button" class="opt-btn" data-q="glu" data-pts="5" onclick="pick(this)"><span>Yes</span><span class="opt-pts">5 pts</span></button></div>
+            <p class="field-hint" style="margin-top:6px">Include prediabetes or diabetes in pregnancy (gestational diabetes).</p>
+            <p class="field-error" id="glu-error">Please choose an answer.</p>
+          </div>
+          <div class="q-group" id="grp-fam">
+            <span class="field-label"><span class="q-num">8</span>Have any members of your family or other relatives been diagnosed with diabetes (type 1 or type 2)?</span>
+            <div class="opt-grid"><button type="button" class="opt-btn" data-q="fam" data-pts="0" onclick="pick(this)"><span>No</span><span class="opt-pts">0 pts</span></button><button type="button" class="opt-btn" data-q="fam" data-pts="3" onclick="pick(this)"><span>Yes: grandparent, aunt, uncle or first cousin (but no parent, brother, sister or own child)</span><span class="opt-pts">3 pts</span></button><button type="button" class="opt-btn" data-q="fam" data-pts="5" onclick="pick(this)"><span>Yes: parent, brother, sister or own child</span><span class="opt-pts">5 pts</span></button></div>
+            <p class="field-error" id="fam-error">Please choose an answer.</p>
+          </div>
+
+          <button class="calc-btn" onclick="calculate()">Calculate my risk</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="results-col">
+
+        <div class="result-header" id="result-header">
+          <span class="result-header-label">Your result:</span>
+          <span class="result-header-value" id="result-header-value">—</span>
+        </div>
+
+        <div class="result-card" id="result-card">
+          <div class="result-band" id="result-band"></div>
+          <div class="result-body">
+
+            <div class="score-row">
+              <div class="score-number" id="score-number">—</div>
+              <div class="score-unit">/ 26 points</div>
+              <div class="status-pill" id="status-pill">—</div>
+            </div>
+            <p class="score-caption">Finnish Diabetes Risk Score (FINDRISC)</p>
+
+            <div class="range-bar-wrap">
+              <div class="range-bar-track scale-track">
+                <div class="range-bar-marker" id="range-marker" style="left:10%"></div>
+              </div>
+              <div class="scale-labels">
+                <span style="left:0;transform:none">0</span>
+                <span style="left:26.9%">7</span>
+                <span style="left:46.2%">12</span>
+                <span style="left:57.7%">15</span>
+                <span style="left:80.8%">21</span>
+                <span style="left:100%;transform:translateX(-100%)">26</span>
+              </div>
+            </div>
+
+            <div class="conv-grid">
+              <div class="conv-item"><span>Estimated 10-year risk</span><strong id="cv-risk">—</strong></div>
+              <div class="conv-item"><span>Risk level</span><strong id="cv-level">—</strong></div>
+              <div class="conv-item"><span>Points you can change</span><strong id="cv-mod">—</strong></div>
+              <div class="conv-item"><span>Your BMI</span><strong id="cv-bmi">—</strong></div>
+            </div>
+
+            <table class="ref-table">
+              <thead>
+                <tr><th>Question</th><th>Your answer</th><th>Points</th></tr>
+              </thead>
+              <tbody id="ref-body"></tbody>
+            </table>
+
+            <div class="msg-block" id="msg-block">
+              <h3 id="msg-heading">—</h3>
+              <p id="msg-body">—</p>
+            </div>
+
+            <hr class="tips-divider" id="tips-divider" style="display:none" />
+            <p class="tips-title" id="tips-title" style="display:none">What you can do next:</p>
+            <ul class="tips-list" id="tips-list"></ul>
+
+          </div>
+        </div>
+
+        <!-- About FINDRISC -->
+        <div class="info-card">
+          <h3>What is the FINDRISC?</h3>
+          <p>The Finnish Diabetes Risk Score was developed by Professor Jaakko Tuomilehto and Jaana Lindström using 10 years of follow-up data from thousands of Finnish adults. It combines eight simple risk factors into a score from 0 to 26 that estimates how likely you are to develop type 2 diabetes in the next decade. It has since been tested in many countries and is widely used to decide who should have a blood glucose test.</p>
+        </div>
+
+        <!-- Related -->
+        <div>
+          <p class="related-title">You might also like</p>
+          <div class="related-grid">
+            <a href="prediabetes-risk.html" class="related-card">
+              <div class="related-icon">🩺</div>
+              <div class="related-info"><strong>Prediabetes Risk</strong><span>CDC-validated screening test</span></div>
+            </a>
+            <a href="hba1c-calculator.html" class="related-card">
+              <div class="related-icon">🧪</div>
+              <div class="related-info"><strong>HbA1c Calculator</strong><span>A1C to average blood sugar</span></div>
+            </a>
+            <a href="blood-glucose.html" class="related-card">
+              <div class="related-icon">🩸</div>
+              <div class="related-info"><strong>Blood Glucose Checker</strong><span>Is your reading in range?</span></div>
+            </a>
+            <a href="waist-to-height.html" class="related-card">
+              <div class="related-icon">📏</div>
+              <div class="related-info"><strong>Waist-to-Height Ratio</strong><span>Central body-fat risk</span></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="note-block">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#9CA3AF" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span><strong>NOTE:</strong> FINDRISC estimates future risk across groups of people; it cannot tell whether you have diabetes now or predict exactly what will happen to you. Only a blood test can diagnose diabetes. If you have symptoms such as excessive thirst, frequent urination or unexplained weight loss, see a doctor promptly whatever your score.</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+<style>
+.calc-editorial{padding:36px 0 12px;border-top:2px solid #E2EAE4;margin-top:40px}
+.calc-editorial-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.editorial-h2{font-size:21px;font-weight:700;color:#1a2e1a;margin:0 0 16px;line-height:1.3}
+.editorial-intro{font-size:15px;color:#374151;line-height:1.8;margin-bottom:20px}
+.editorial-h3{font-size:13px;font-weight:700;color:#3B6A3A;text-transform:uppercase;letter-spacing:.08em;margin:26px 0 10px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:4px}
+.score-cell{border-radius:8px;padding:12px 14px;border:1px solid #C8D9CC}
+.score-cell-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.score-cell-range{font-size:12px;color:#718096;margin-bottom:5px}
+.score-cell-desc{font-size:13px;color:#374151;line-height:1.55}
+.score-cell.green{background:#F0FDF4;border-color:#86EFAC}.score-cell.green .score-cell-label{color:#166534}
+.score-cell.yellow{background:#FFFBEB;border-color:#FCD34D}.score-cell.yellow .score-cell-label{color:#92400E}
+.score-cell.orange{background:#FFF7ED;border-color:#FDBA74}.score-cell.orange .score-cell-label{color:#9A3412}
+.score-cell.red{background:#FEF2F2;border-color:#FCA5A5}.score-cell.red .score-cell-label{color:#991B1B}
+.score-cell.blue{background:#EFF6FF;border-color:#93C5FD}.score-cell.blue .score-cell-label{color:#1E40AF}
+.score-cell.purple{background:#F5F3FF;border-color:#C4B5FD}.score-cell.purple .score-cell-label{color:#5B21B6}
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps}
+.editorial-steps li{counter-increment:steps;display:flex;gap:12px;margin-bottom:12px;font-size:14px;color:#374151;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;min-width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+.faq-block{margin:0 0 4px}
+.faq-item{border:1px solid #C8D9CC;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.faq-item summary{padding:13px 16px;font-size:14px;font-weight:600;color:#1a2e1a;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;background:#F9FCF9;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"\002B";font-size:16px;color:#3B6A3A;flex-shrink:0}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open] summary{background:#EBF2EC}
+.faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
+</style>
+
+<style>.score-grid{grid-template-columns:repeat(3,1fr)!important;gap:12px}.score-cell{border-radius:10px;padding:16px 18px}.score-cell-desc{font-size:14px}@media(max-width:900px){.score-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:560px){.score-grid{grid-template-columns:1fr!important}}</style>
+
+<!-- ── EDITORIAL CONTENT ── -->
+<section class="calc-editorial">
+<div class="calc-editorial-inner">
+<h2 class="editorial-h2">Understanding the Finnish Diabetes Risk Score</h2>
+<p class="editorial-intro">Type 2 diabetes usually develops silently over many years, and its early stages rarely cause symptoms. The Finnish Diabetes Risk Score (FINDRISC) was designed to find people at high risk without any laboratory tests. Published in Diabetes Care in 2003 by Lindström and Tuomilehto, it was derived from a random sample of 4,435 Finnish adults followed for 10 years, and then validated in a separate cohort. Each answer carries a fixed number of points, weighted by how strongly it predicted diabetes. Some factors &#8212; your age and family history &#8212; cannot change. Others &#8212; body weight, waist size, physical activity and diet &#8212; can, and in the Finnish Diabetes Prevention Study, lifestyle change reduced the risk of developing type 2 diabetes by 58%.</p>
+<p class="editorial-h3">What Your Score Means</p>
+<div class="score-grid"><div class="score-cell green"><div class="score-cell-label">Low</div><div class="score-cell-range">Under 7 points · about 1 in 100</div><div class="score-cell-desc">An estimated 1 in 100 people with this score will develop type 2 diabetes within 10 years. Keep up healthy habits and retake the test every few years.</div></div><div class="score-cell yellow"><div class="score-cell-label">Slightly Elevated</div><div class="score-cell-range">7&#8211;11 points · about 1 in 25</div><div class="score-cell-desc">An estimated 1 in 25 will develop type 2 diabetes within 10 years. Small, steady improvements in activity, diet and weight keep risk low.</div></div><div class="score-cell orange"><div class="score-cell-label">Moderate</div><div class="score-cell-range">12&#8211;14 points · about 1 in 6</div><div class="score-cell-desc">An estimated 1 in 6 will develop type 2 diabetes within 10 years. Take a serious look at activity and eating habits, and ask your doctor or nurse for guidance and tests.</div></div><div class="score-cell red"><div class="score-cell-label">High</div><div class="score-cell-range">15&#8211;20 points · about 1 in 3</div><div class="score-cell-desc">An estimated 1 in 3 will develop type 2 diabetes within 10 years. A blood glucose test is recommended to check for diabetes that hasn&#8217;t caused symptoms yet.</div></div><div class="score-cell purple"><div class="score-cell-label">Very High</div><div class="score-cell-range">Over 20 points · about 1 in 2</div><div class="score-cell-desc">An estimated 1 in 2 will develop type 2 diabetes within 10 years. Please arrange a blood glucose test with your doctor soon.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
+<p class="editorial-h3">What to Do Next</p>
+<ol class="editorial-steps">
+<li><strong>If you scored 15 or more, get a blood test.</strong><span class="step-desc">The FINDRISC guidance recommends measuring your blood glucose at this level, because type 2 diabetes is often present for years before symptoms appear. Your doctor may use an HbA1c, a fasting glucose or a glucose tolerance test.</span></li>
+<li><strong>Focus on the points you can change.</strong><span class="step-desc">Waist size, weight, daily activity and vegetable intake make up a large share of the score. In the Finnish Diabetes Prevention Study, people who lost a modest amount of weight, became more active and improved their diet cut their diabetes risk by more than half.</span></li>
+<li><strong>Set realistic targets.</strong><span class="step-desc">Aim for at least 30 minutes of moderate activity a day, vegetables or fruit with every meal, more fibre-rich whole grains and less hard fat. If you carry extra weight, losing 5&#8211;7% of your body weight makes a measurable difference.</span></li>
+<li><strong>Retake the test and keep up regular checks.</strong><span class="step-desc">Recalculate your score after changes, or every year or two. If you have ever had high blood glucose &#8212; including gestational diabetes in pregnancy &#8212; ask your doctor about regular blood tests, even if you feel well.</span></li>
+</ol>
+<p class="editorial-h3">Frequently Asked Questions</p>
+<div class="faq-block">
+<details class="faq-item"><summary>What does &#8220;1 in 25&#8221; actually mean?</summary><div class="faq-answer"><p>It means that among 25 people with a similar score, about one would be expected to develop type 2 diabetes within 10 years. It describes risk across a group, not a certainty for you. Many people with high scores never develop diabetes &#8212; especially those who make changes &#8212; and some people with low scores do.</p></div></details>
+<details class="faq-item"><summary>Should I use this if I already have diabetes?</summary><div class="faq-answer"><p>No. FINDRISC estimates the risk of developing type 2 diabetes in people who don&#8217;t have it. If you have been diagnosed with diabetes, your care team will focus on blood glucose control and preventing complications instead.</p></div></details>
+<details class="faq-item"><summary>Why do family history and past high blood sugar count for so many points?</summary><div class="faq-answer"><p>They are among the strongest predictors in the original study. Diabetes in a parent, sibling or child reflects shared genes and often shared lifestyle, and any previous high glucose reading &#8212; including during pregnancy &#8212; shows your body has already struggled to control blood sugar at some point.</p></div></details>
+<details class="faq-item"><summary>How is this different from the Prediabetes Risk test?</summary><div class="faq-answer"><p>The CDC prediabetes test, also on this site, screens for prediabetes you may have right now. FINDRISC estimates your chance of developing type 2 diabetes over the next 10 years. They use similar risk factors and work well together; neither replaces a blood test.</p></div></details>
+<details class="faq-item"><summary>How accurate is FINDRISC?</summary><div class="faq-answer"><p>It predicted diabetes well in the original Finnish study and has been validated in many other countries, where it also helps identify people with undiagnosed diabetes. Accuracy varies between populations, so treat your score as a guide to whether you need a blood test, not as a diagnosis.</p></div></details>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  document.querySelectorAll('.faq-block').forEach(function(block){
+    block.querySelectorAll('details.faq-item').forEach(function(el){
+      el.addEventListener('toggle',function(){
+        if(this.open){
+          block.querySelectorAll('details.faq-item').forEach(function(other){
+            if(other!==el) other.removeAttribute('open');
+          });
+        }
+      });
+    });
+  });
+})();
+</script>
+
+<style>
+.eeat-section{background:#F2F7F3;border-top:1px solid #C8D9CC;margin-top:24px;padding:12px 0 6px}
+.eeat-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.eeat-refs-heading{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#3B6A3A;margin-bottom:10px}
+.eeat-refs-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.eeat-refs-list li{font-size:13px;color:#4A5568;line-height:1.6;padding-left:16px;position:relative}
+.eeat-refs-list li::before{content:"›";position:absolute;left:0;color:#3B6A3A;font-weight:700}
+.eeat-refs-list a{color:#3B6A3A;text-decoration:underline;word-break:break-word}
+.eeat-refs-list a:hover{color:#0A3D2A}
+.eeat-author{margin-top:6px;padding-top:5px;border-top:1px solid #C8D9CC;font-size:12px;color:#718096;line-height:1.6}
+.eeat-disclaimer{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #C8D9CC;border-left:4px solid #3B6A3A;border-radius:0;padding:14px 18px;margin-bottom:24px}
+.eeat-disclaimer-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.eeat-disclaimer p{font-size:13px;color:#4A5568;line-height:1.6;margin:0}
+/* Remove gap between content and footer */
+.calc-page{padding-bottom:0}
+.site-footer{margin-top:0}
+</style>
+<!-- ── E-E-A-T: ABOUT THIS CALCULATOR ── -->
+<section class="eeat-section" aria-label="About this calculator">
+  <div class="eeat-inner">
+    <div class="eeat-disclaimer">
+      <span class="eeat-disclaimer-icon">⚕</span>
+      <p><strong>Medical disclaimer:</strong> This tool is for informational and educational purposes only. It does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional regarding any health questions or concerns.</p>
+    </div>
+    <h3 class="eeat-refs-heading">Clinical References</h3>
+    <ul class="eeat-refs-list">
+          <li>Lindström J, Tuomilehto J. The diabetes risk score: a practical tool to predict type 2 diabetes risk. <em>Diabetes Care.</em> 2003;26(3):725–731. <a href="https://pubmed.ncbi.nlm.nih.gov/12610029/" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Tuomilehto J, Lindström J. Type 2 diabetes risk assessment form (FINDRISC). Finnish Diabetes Association; reproduced by the Health Service Executive, Ireland. <a href="https://www.hse.ie/eng/services/list/2/primarycare/east-coast-diabetes-service/management-of-type-2-diabetes/pre-diabetes/finnish-score.pdf" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Tuomilehto J, Lindström J, Eriksson JG, et al. Prevention of type 2 diabetes mellitus by changes in lifestyle among subjects with impaired glucose tolerance. <em>N Engl J Med.</em> 2001;344(18):1343–1350. <a href="https://doi.org/10.1056/NEJM200105033441801" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Validity of the FINDRISC as a prediction tool for diabetes in a contemporary Norwegian population: a 10-year follow-up of the HUNT study. <em>BMJ Open Diabetes Res Care.</em> 2019. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6887494/" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>American Diabetes Association Professional Practice Committee. Classification and diagnosis of diabetes: Standards of Medical Care in Diabetes—2024. <em>Diabetes Care.</em> 2024;47(Suppl 1):S20–S42. <a href="https://pubmed.ncbi.nlm.nih.gov/38078589/" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+    </ul>
+    <p class="eeat-author">Content prepared by the <strong>SageMyHealth editorial team</strong>, drawing on peer-reviewed clinical literature and established medical guidelines. Last reviewed: <strong>December 2026</strong>.</p>
+  </div>
+</section>
+
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/sage-logo-footer.png" alt="SageMyHealth" style="height:37px;width: auto; object-fit: contain;"/>
+        </div>
+        <p>Free, trusted health calculators with warm guidance — helping you understand your numbers.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Calculators</h5>
+        <ul>
+          <li><a href="bmi.html">BMI</a></li>
+          <li><a href="tdee.html">Daily Calories</a></li>
+          <li><a href="period-tracker.html">Period Tracker</a></li>
+          <li><a href="blood-glucose.html">Blood Glucose</a></li>
+          <li><a href="heart-rate.html">Heart Rate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="../index.html#categories">Diabetes &amp; Blood Sugar</a></li>
+          <li><a href="../index.html#categories">Weight &amp; Body</a></li>
+          <li><a href="../index.html#categories">Nutrition &amp; Diet</a></li>
+          <li><a href="../index.html#categories">Heart Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 SageMyHealth.com — All rights reserved.</p>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+  var unit = 'metric', sex = '', answers = {};
+  // Official FINDRISC form (Lindström & Tuomilehto, Finnish Diabetes Association)
+  var BANDS = [
+    { max: 6,  key: 'normal', label: 'Low',               risk: '1 in 100', pct: '≈ 1%' },
+    { max: 11, key: 'slight', label: 'Slightly elevated', risk: '1 in 25',  pct: '≈ 4%' },
+    { max: 14, key: 'mod',    label: 'Moderate',          risk: '1 in 6',   pct: '≈ 17%' },
+    { max: 20, key: 'high',   label: 'High',              risk: '1 in 3',   pct: '≈ 33%' },
+    { max: 26, key: 'vhigh',  label: 'Very high',         risk: '1 in 2',   pct: '≈ 50%' }
+  ];
+  var Q_LABEL = { act: 'Daily activity ≥ 30 min', veg: 'Vegetables, fruit or berries', bp: 'Blood pressure medication', glu: 'Ever had high blood glucose', fam: 'Family history of diabetes' };
+
+  function num(id) { var v = String(document.getElementById(id).value).trim(); return v === '' ? NaN : parseFloat(v); }
+  function setVal(id, v) { document.getElementById(id).value = isNaN(v) ? '' : v; }
+
+  function setUnit(u) {
+    if (u === unit) return;
+    if (u === 'us') {                       // convert what was typed instead of clearing it
+      var cm = num('hcm'), kg = num('wkg'), w = num('waist');
+      if (!isNaN(cm)) { var tin = cm / 2.54; setVal('hft', Math.floor(tin / 12)); setVal('hin', Math.round((tin % 12) * 2) / 2); }
+      setVal('wlb', Math.round(kg * 2.20462 * 10) / 10); setVal('waist', Math.round(w / 2.54 * 10) / 10);
+    } else {
+      var ft = num('hft'), inch = num('hin'), lb = num('wlb'), wi = num('waist');
+      if (!isNaN(ft)) setVal('hcm', Math.round((ft * 12 + (isNaN(inch) ? 0 : inch)) * 2.54 * 10) / 10);
+      setVal('wkg', Math.round(lb / 2.20462 * 10) / 10); setVal('waist', Math.round(wi * 2.54 * 10) / 10);
+    }
+    unit = u;
+    document.getElementById('btn-metric').className = u === 'metric' ? 'active' : '';
+    document.getElementById('btn-us').className = u === 'us' ? 'active' : '';
+    document.getElementById('metric-hw').style.display = u === 'metric' ? '' : 'none';
+    document.getElementById('us-hw').style.display = u === 'us' ? '' : 'none';
+    document.getElementById('waist').placeholder = u === 'metric' ? 'Waist, cm' : 'Waist, inches';
+    preview();
+  }
+  function setSex(s) {
+    sex = s;
+    document.getElementById('sex-female').classList.toggle('active', s === 'female');
+    document.getElementById('sex-male').classList.toggle('active', s === 'male');
+    document.getElementById('sex-error').classList.remove('show');
+    preview();
+  }
+  function pick(btn) {
+    var qid = btn.getAttribute('data-q');
+    document.querySelectorAll('.opt-btn[data-q="' + qid + '"]').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    answers[qid] = { pts: parseInt(btn.getAttribute('data-pts'), 10), text: btn.firstChild.textContent };
+    document.getElementById(qid + '-error').classList.remove('show');
+  }
+
+  // Points for the measured items, exactly as on the official form
+  function agePts(a) { return a < 45 ? 0 : (a < 55 ? 2 : (a < 65 ? 3 : 4)); }                 // under 45 | 45–54 | 55–64 | over 64
+  function bmiPts(b) { var r = Math.round(b * 10) / 10; return r < 25 ? 0 : (r <= 30 ? 1 : 3); } // under 25 | 25–30 | over 30
+  function waistPts(cm, s) {                                                                     // men <94 | 94–102 | >102 ; women <80 | 80–88 | >88
+    var r = Math.round(cm * 10) / 10, lo = s === 'male' ? 94 : 80, hi = s === 'male' ? 102 : 88;
+    return r < lo ? 0 : (r <= hi ? 3 : 4);
+  }
+  function measures() {
+    var age = num('age'), hcm, kg, waistCm;
+    if (unit === 'metric') { hcm = num('hcm'); kg = num('wkg'); waistCm = num('waist'); }
+    else { var ft = num('hft'), inch = num('hin'); hcm = isNaN(ft) ? NaN : (ft * 12 + (isNaN(inch) ? 0 : inch)) * 2.54; kg = num('wlb') / 2.20462; waistCm = num('waist') * 2.54; }
+    var bmi = (hcm > 0 && kg > 0) ? kg / Math.pow(hcm / 100, 2) : NaN;
+    return { age: Math.floor(age), hcm: hcm, kg: kg, bmi: bmi, waistCm: waistCm };
+  }
+  function show(id, html) { var e = document.getElementById(id); e.innerHTML = html; e.classList.toggle('show', !!html); }
+  function preview() {
+    var m = measures();
+    show('age-pts', (m.age >= 18 && m.age <= 100) ? 'Points: <b>' + agePts(m.age) + '</b>' : '');
+    show('bmi-pts', (m.bmi >= 12 && m.bmi <= 80) ? 'Your BMI: ' + m.bmi.toFixed(1) + ' kg/m² · points: <b>' + bmiPts(m.bmi) + '</b>' : '');
+    show('waist-pts', (m.waistCm >= 40 && m.waistCm <= 250) ? (sex ? 'Points: <b>' + waistPts(m.waistCm, sex) + '</b>' : 'Choose your sex above to see waist points.') : '');
+  }
+
+  function calculate() {
+    ['sex', 'age', 'bmi', 'waist', 'act', 'veg', 'bp', 'glu', 'fam'].forEach(function (id) { document.getElementById(id + '-error').classList.remove('show'); });
+    var ok = true, firstBad = null;
+    function bad(id, msg) { var e = document.getElementById(id + '-error'); if (msg) e.textContent = msg; e.classList.add('show'); ok = false; if (!firstBad) firstBad = e; }
+    var m = measures();
+    if (!sex) bad('sex');
+    if (isNaN(m.age) || m.age < 18 || m.age > 100) bad('age', 'Enter your age (18–100). FINDRISC is designed for adults.');
+    if (isNaN(m.hcm) || m.hcm < 120 || m.hcm > 230 || isNaN(m.kg) || m.kg < 30 || m.kg > 300) bad('bmi', unit === 'metric' ? 'Enter your height (120–230 cm) and weight (30–300 kg).' : 'Enter your height (4–7 ft) and weight (66–660 lb).');
+    else if (m.bmi < 12 || m.bmi > 80) bad('bmi', 'These give an unusual BMI — please check your height and weight.');
+    if (isNaN(m.waistCm) || m.waistCm < 40 || m.waistCm > 250) bad('waist', unit === 'metric' ? 'Enter your waist (40–250 cm).' : 'Enter your waist (16–98 inches).');
+    ['act', 'veg', 'bp', 'glu', 'fam'].forEach(function (k) { if (!answers[k]) bad(k); });
+    if (!ok) {
+      document.getElementById('result-card').classList.remove('visible');
+      document.getElementById('result-header').classList.remove('visible');
+      if (firstBad && firstBad.scrollIntoView) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    var waistTxt = unit === 'metric' ? (Math.round(m.waistCm * 10) / 10) + ' cm' : (Math.round(m.waistCm / 2.54 * 10) / 10) + ' in';
+    var rows = [
+      { q: 'Age', a: m.age + ' years', p: agePts(m.age), chg: false },
+      { q: 'Body-mass index', a: m.bmi.toFixed(1) + ' kg/m²', p: bmiPts(m.bmi), chg: true },
+      { q: 'Waist circumference', a: waistTxt, p: waistPts(m.waistCm, sex), chg: true }
+    ];
+    ['act', 'veg', 'bp', 'glu', 'fam'].forEach(function (k) {
+      var t = answers[k].text;
+      if (k === 'fam') t = ['No', '', '', 'Yes — grandparent, aunt, uncle or cousin', '', 'Yes — parent, sibling or child'][answers[k].pts];
+      rows.push({ q: Q_LABEL[k], a: t, p: answers[k].pts, chg: (k === 'act' || k === 'veg') });
+    });
+    var total = rows.reduce(function (s, r) { return s + r.p; }, 0);
+    var mod = rows.reduce(function (s, r) { return s + (r.chg ? r.p : 0); }, 0);
+    var B = BANDS.filter(function (b) { return total <= b.max; })[0];
+
+    document.getElementById('result-header').classList.add('visible');
+    document.getElementById('result-header-value').textContent = total + ' points · ' + B.label + ' risk';
+    var card = document.getElementById('result-card');
+    card.classList.add('visible');
+    document.getElementById('result-band').className = 'result-band ' + B.key;
+    document.getElementById('score-number').textContent = total;
+    var pill = document.getElementById('status-pill'); pill.className = 'status-pill ' + B.key; pill.textContent = B.label + ' risk';
+    document.getElementById('range-marker').style.left = Math.max(1.5, Math.min(98.5, total / 26 * 100)) + '%';
+    document.getElementById('cv-risk').textContent = 'About ' + B.risk + ' (' + B.pct + ')';
+    document.getElementById('cv-level').textContent = B.label;
+    document.getElementById('cv-mod').textContent = mod + ' of ' + total;
+    document.getElementById('cv-bmi').textContent = m.bmi.toFixed(1) + ' kg/m²';
+
+    var tb = document.getElementById('ref-body'); tb.innerHTML = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      if (r.p > 0) tr.className = r.chg ? 'hl-amber' : 'hl';
+      tr.innerHTML = '<td>' + r.q + (r.chg ? '<span class="chg-tag">Changeable</span>' : '') + '</td><td>' + r.a + '</td><td>' + r.p + '</td>';
+      tb.appendChild(tr);
+    });
+    var trT = document.createElement('tr');
+    trT.innerHTML = '<td><strong>Total</strong></td><td></td><td><strong>' + total + ' / 26</strong></td>';
+    tb.appendChild(trT);
+
+    var lead = 'Your score of ' + total + ' means that about ' + B.risk + ' people with a similar score are expected to develop type 2 diabetes within the next 10 years.';
+    var h, body, tips = [];
+    if (B.key === 'normal') {
+      h = 'Your risk of type 2 diabetes is low. 🌿';
+      body = lead + ' This is the lowest risk group. Keep up the habits that protect you.';
+      tips.push('Stay active for at least 30 minutes a day and eat vegetables, fruit or berries daily.', 'Retake the test every few years, or sooner if your weight or health changes.');
+    } else if (B.key === 'slight') {
+      h = 'Your risk is slightly elevated.';
+      body = lead + ' Your risk is above the lowest group but still modest, and the factors you can change make a real difference at this stage.';
+      tips.push('Keep your weight — and especially your waistline — from creeping up over the years.', 'Build towards at least 30 minutes of moderate activity every day.');
+    } else if (B.key === 'mod') {
+      h = 'Your risk is moderate — worth acting on now.';
+      body = lead + ' At this level, the FINDRISC guidance advises taking a serious look at your physical activity, eating habits and weight, and speaking with a nurse or doctor for further guidance and tests.';
+      tips.push('Ask your doctor whether a blood glucose or HbA1c test is right for you.', 'If you are overweight, losing 5–7% of your body weight substantially lowers your risk.');
+    } else {
+      h = B.key === 'high' ? 'Your risk is high — please arrange a blood glucose test.' : 'Your risk is very high — please arrange a blood glucose test soon.';
+      body = lead + ' At 15 points or more, the FINDRISC guidance recommends having your blood glucose measured, because type 2 diabetes is often present for years without symptoms. A high score is not a diagnosis — but it is a clear signal to get tested.';
+      tips.push('Book an appointment with your doctor and mention your FINDRISC score.', 'Your doctor may check an HbA1c, a fasting glucose or a glucose tolerance test.', 'In the Finnish Diabetes Prevention Study, lifestyle change lowered the risk of type 2 diabetes by 58% in high-risk adults.');
+    }
+    if (mod > 0) tips.push(mod + ' of your ' + total + ' points come from things you can change — weight, waist size, daily activity and vegetable intake.');
+    if (answers.glu.pts > 0) tips.push('Because you have had high blood glucose before, regular blood tests are recommended even if you feel well.');
+    document.getElementById('msg-block').className = 'msg-block ' + B.key;
+    document.getElementById('msg-heading').textContent = h;
+    document.getElementById('msg-body').textContent = body;
+    var tl = document.getElementById('tips-list'); tl.innerHTML = '';
+    tips.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; tl.appendChild(li); });
+    document.getElementById('tips-divider').style.display = 'block';
+    document.getElementById('tips-title').style.display = 'block';
+    if (window.innerWidth < 1000) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+
+
+<script>
+  /* Mobile menu */
+  function openMobileMenu() {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMobileMenu(); });
+</script>
+
+</body>
+</html>
