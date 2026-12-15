@@ -63,6 +63,7 @@
     { "file": "insulin-resistance.html",        "title": "Insulin Resistance Likelihood","blurb": "Risk assessment — no lab results required.",            "category": "diabetes-blood-sugar",   "status": "live" },
     { "file": "insulin-sensitivity.html",       "title": "HOMA-IR Insulin Sensitivity", "blurb": "Score from fasting glucose and insulin.",                "category": "diabetes-blood-sugar",   "status": "live" },
     { "file": "prediabetes-risk.html",          "title": "Prediabetes Risk",            "blurb": "CDC-validated test in 8 quick questions.",               "category": "diabetes-blood-sugar",   "status": "live" },
+    { "file": "diabetes-risk.html",             "title": "Diabetes Risk (FINDRISC)",    "blurb": "Your 10-year type 2 diabetes risk in 8 questions.",      "category": "diabetes-blood-sugar",   "status": "live" },
     { "file": "metabolic-syndrome.html",        "title": "Metabolic Syndrome Risk",     "blurb": "Check the 5 clinical criteria you meet.",                "category": "diabetes-blood-sugar",   "status": "live" },
 
     { "file": "anxiety-score.html",             "title": "Anxiety Score (GAD-7)",       "blurb": "A clinically validated anxiety self-assessment.",        "category": "mental-health",          "status": "live" },
