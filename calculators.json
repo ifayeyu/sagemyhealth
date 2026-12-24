@@ -60,6 +60,7 @@
 
     { "file": "blood-glucose.html",             "title": "Blood Glucose Checker",       "blurb": "Is your blood sugar reading in a healthy range?",        "category": "diabetes-blood-sugar",   "status": "live" },
     { "file": "hba1c-calculator.html",          "title": "HbA1c to Average Blood Sugar", "blurb": "Convert your A1C to average glucose, and back.",        "category": "diabetes-blood-sugar",   "status": "live" },
+    { "file": "glycemic-index.html",            "title": "Glycemic Index & Load",       "blurb": "GI and GL of 57 foods, plus a meal builder.",            "category": "diabetes-blood-sugar",   "status": "live" },
     { "file": "insulin-resistance.html",        "title": "Insulin Resistance Likelihood","blurb": "Risk assessment — no lab results required.",            "category": "diabetes-blood-sugar",   "status": "live" },
     { "file": "insulin-sensitivity.html",       "title": "HOMA-IR Insulin Sensitivity", "blurb": "Score from fasting glucose and insulin.",                "category": "diabetes-blood-sugar",   "status": "live" },
     { "file": "prediabetes-risk.html",          "title": "Prediabetes Risk",            "blurb": "CDC-validated test in 8 quick questions.",               "category": "diabetes-blood-sugar",   "status": "live" },
