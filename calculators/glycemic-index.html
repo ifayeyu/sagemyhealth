@@ -891,7 +891,7 @@
   function r1(x) { return Math.round(x * 10) / 10; }
 
   (function populate() {
-    var sel = document.getElementById('food'), html = '<option value="" disabled selected>Select a food — add one or more to your meal</option>', cat = '';
+    var sel = document.getElementById('food'), html = '<option value="" disabled selected>Select a food</option>', cat = '';
     FOODS.forEach(function (f, i) {
       if (f.c !== cat) { html += (cat ? '</optgroup>' : '') + '<optgroup label="' + f.c + '">'; cat = f.c; }
       html += '<option value="' + i + '">' + f.n + '</option>';
