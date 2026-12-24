@@ -72,6 +72,7 @@
     { "file": "adhd-nutrition.html",            "title": "ADHD Nutrition Score",        "blurb": "How well your diet supports focus and attention.",       "category": "mental-health",          "status": "live" },
     { "file": "executive-function.html",        "title": "Executive Function Score",    "blurb": "Rate focus, planning, memory and self-regulation.",      "category": "mental-health",          "status": "live" },
     { "file": "cognitive-health.html",          "title": "Cognitive Health Score",      "blurb": "Memory, focus, speed and mental energy.",                "category": "mental-health",          "status": "live" },
+    { "file": "dementia-risk.html",             "title": "Dementia Risk Screener (LIBRA)", "blurb": "12 modifiable factors that protect your brain.",          "category": "mental-health",   "status": "live" },
     { "file": "brain-age.html",                 "title": "Brain Age Estimator",         "blurb": "How old is your brain, based on lifestyle?",             "category": "mental-health",          "status": "live" },
     { "file": "brain-fatigue.html",             "title": "Brain Fatigue",               "blurb": "Measure your current mental fatigue level.",             "category": "mental-health",          "status": "live" },
     { "file": "brain-nutrition-score.html",     "title": "Brain Nutrition Score",       "blurb": "How well your diet feeds your brain (MIND diet).",        "category": "mental-health",          "status": "live" },
