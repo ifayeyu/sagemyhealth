@@ -1,4 +1,4 @@
-/* Cappuccino Health Journal — front end. Talks to /api (Cloudflare Pages Function + D1).
+/* Cappuccino Pet Journal — front end. Talks to /api (Cloudflare Pages Function + D1).
    If the API isn't reachable (e.g. a static preview), it runs in a demo mode with sample data kept in memory. */
 (() => {
 "use strict";
@@ -91,7 +91,8 @@ const MEMBERSHIP = !!window.CJ_MEMBERSHIP;
 const LS_KEY = "cappuccino-journal-v1";
 let MODE = "local", DEMO = false, CAN_SAVE = true;
 const demo = { user: null, pets: [], data: {}, id: 100 };
-const EMPTY = () => ({ care: [], weights: [], measures: [], allergies: [], labs: [], diet: [], meds: [], history: [] });
+const EMPTY = () => ({ care: [], weights: [], measures: [], allergies: [], labs: [], diet: [], meds: [], history: [], doses: [], routines: [], contacts: [] });
+const FREE_PETS = 1; // free journal: one dog; more dogs need membership
 function loadLocal() {
   try { const raw = localStorage.getItem(LS_KEY); if (raw) { const o = JSON.parse(raw); demo.pets = o.pets || []; demo.data = o.data || {}; demo.id = o.id || 100;
     demo.pets.forEach(p => (demo.data[p.id] = { ...EMPTY(), ...(demo.data[p.id] || {}) })); } }
@@ -143,7 +144,7 @@ function demoApi(method, path, body) {
 }
 function seedDemo() {
   demo.user = { email: "demo@cappuccino.pet" }; demo.id = 1000;
-  const pid = 1; demo.pets = [{ id: pid, name: "Biscuit", breed: "Labrador Retriever", sex: "Male", neutered: "Yes", dob: "2019-04-12", microchip: "", color: "Yellow", notes: "Gets nervous at nail trims. Loves cheese.", goal_low: 65, goal_high: 72, goal_unit: "lb" }];
+  const pid = 1; demo.pets = [{ id: pid, name: "Biscuit", breed: "Labrador Retriever", sex: "Male", neutered: "Yes", dob: "2019-04-12", microchip: "", color: "Yellow", notes: "Gets nervous at nail trims.", likes: "Cheese, swimming, belly rubs", dislikes: "Baths and the hair dryer", fears: "Thunderstorms and fireworks: hides in the bathroom; leave the radio on", habits: "Sleeps at the foot of the bed. Potty break right after meals. No table scraps.", goal_low: 65, goal_high: 72, goal_unit: "lb" }];
   const y = new Date().getFullYear();
   const lab = (yr, vals) => ({ date: `${yr}-03-14`, kind: "blood", clinic: "Harbor Animal Hospital", notes: "Annual wellness panel", vals });
   const v = (a, val, u, lo, hi) => ({ a, v: val, t: "", u, lo, hi });
@@ -158,11 +159,21 @@ function seedDemo() {
     measures: [{ id: 30, date: `${y}-03-14`, neck: 18, chest: 32, length: 26, height: 23, unit: "in", notes: "Harness size L" }],
     diet: [{ id: 60, types: "Dry food (kibble), Treats and toppers", product: "Salmon & rice adult formula", amount: "3 cups", meals: "2", start_date: `${y - 2}-06-15`, end_date: "", notes: "Switched from chicken formula after itchy paws. Plain pumpkin as a topper." },
            { id: 61, types: "Dry food (kibble)", product: "Chicken & rice adult formula", amount: "3 cups", meals: "2", start_date: `${y - 5}-01-01`, end_date: `${y - 2}-06-14`, notes: "" }],
-    meds: [{ id: 70, name: "Heartworm preventive", dose: "1 chewable", frequency: "Monthly", reason: "Heartworm prevention", start_date: `${y - 5}-05-01`, end_date: "", prescriber: "Harbor Animal Hospital", notes: "Given on the 1st" },
-           { id: 71, name: "Flea and tick preventive", dose: "1 chewable", frequency: "Every 3 months", reason: "Flea and tick prevention", start_date: `${y - 3}-04-01`, end_date: "", prescriber: "", notes: "" }],
+    meds: [{ id: 72, name: "Joint supplement", dose: "1 chew", schedule: "Every day", times: "Morning", reason: "Joint support", start_date: `${y - 1}-02-01`, end_date: "", prescriber: "", notes: "With breakfast" },
+           { id: 73, name: "Ear drops", dose: "3 drops each ear", schedule: "Every day", times: "Morning, Evening", reason: "Ear infection", start_date: plusDays(today(), -4), end_date: plusDays(today(), 6), prescriber: "Harbor Animal Hospital", notes: "10-day course" },
+           { id: 70, name: "Heartworm preventive", dose: "1 chewable", schedule: "Monthly or as needed", frequency: "Monthly", reason: "Heartworm prevention", start_date: `${y - 5}-05-01`, end_date: "", prescriber: "Harbor Animal Hospital", notes: "Given on the 1st" },
+           { id: 71, name: "Flea and tick preventive", dose: "1 chewable", schedule: "Monthly or as needed", frequency: "Every 3 months", reason: "Flea and tick prevention", start_date: `${y - 3}-04-01`, end_date: "", prescriber: "", notes: "" }],
     history: [{ id: 80, kind: "Surgery or procedure", title: "Neuter", date: `${y - 6}-09-10`, status: "Resolved", clinic: "Harbor Animal Hospital", notes: "" },
               { id: 81, kind: "Health condition", title: "Seasonal skin allergies", date: `${y - 3}-05-01`, status: "Managed", clinic: "", notes: "Flares in spring" },
               { id: 82, kind: "Injury", title: "Torn dewclaw", date: `${y - 1}-08-02`, status: "Resolved", clinic: "", notes: "" }],
+    doses: [1, 2, 3, 4].flatMap(n => [{ id: 900 + n, med_id: 72, date: plusDays(today(), -n), slot: "Morning", text: "" }, { id: 910 + n, med_id: 73, date: plusDays(today(), -n), slot: "Morning", text: "" }, ...(n < 4 ? [{ id: 920 + n, med_id: 73, date: plusDays(today(), -n), slot: "Evening", text: "" }] : [])])
+      .concat([{ id: 930, med_id: 70, date: plusDays(today(), -24), slot: "dose", text: "" }, { id: 931, med_id: 71, date: plusDays(today(), -50), slot: "dose", text: "" }]),
+    routines: [{ id: 600, title: "Morning walk", kind: "Walk", time: "06:45", amount: "30 min", days: "", notes: "" }, { id: 601, title: "Breakfast", kind: "Meal", time: "07:15", amount: "1½ cups + joint chew", days: "", notes: "" },
+               { id: 602, title: "Dinner", kind: "Meal", time: "18:00", amount: "1½ cups", days: "", notes: "" }, { id: 603, title: "Evening walk", kind: "Walk", time: "19:00", amount: "40 min", days: "", notes: "" },
+               { id: 604, title: "Brushing", kind: "Grooming", time: "", amount: "10 min", days: "Sun, Wed", notes: "" }],
+    contacts: [{ id: 700, name: "Harbor Animal Hospital", role: "Vet", phone: "(555) 010-0142", email: "", address: "", hours: "Mon–Fri 8–6, Sat 9–1", notes: "Dr. Patel sees Biscuit" },
+               { id: 701, name: "Bayside Emergency Vet", role: "Emergency vet", phone: "(555) 010-0190", email: "", address: "", hours: "Open 24 hours", notes: "" },
+               { id: 702, name: "Sam (owner)", role: "Owner", phone: "(555) 010-0111", email: "", address: "", hours: "", notes: "Text first" }],
     allergies: [{ id: 40, allergen: "Chicken", kind: "Food", reaction: "Itchy paws and ears", severity: "Mild", noted_on: `${y - 2}-06-01`, notes: "" }],
     labs: [
       { id: 50, ...lab(y - 2, [v("ALT", 48, "U/L", 10, 125), v("ALKP", 62, "U/L", 23, 212), v("CREA", 1.1, "mg/dL", 0.5, 1.8), v("BUN", 15, "mg/dL", 7, 27), v("GLU", 96, "mg/dL", 70, 143), v("SDMA", 10, "µg/dL", 0, 14), v("HCT", 48, "%", 37.3, 61.7), v("PLT", 260, "K/µL", 148, 484)]) },
@@ -175,7 +186,7 @@ function seedDemo() {
 
 /* ───────── State ───────── */
 const S = { user: null, pets: [], petId: null, d: null, tab: "overview", edit: null, labDraft: null, wunit: "lb" };
-const TABS = [["overview","Overview"],["care","Vet schedule"],["weights","Weight"],["diet","Diet"],["meds","Medications"],["allergies","Allergies"],["measures","Measurements"],["history","History"],["labs","Labs"],["report","Report"]];
+const TABS = [["overview","Today"],["routines","Routines"],["care","Vet visits"],["weights","Weight"],["diet","Diet"],["meds","Meds"],["allergies","Allergies"],["contacts","Contacts"],["measures","Measures"],["history","History"],["labs","Labs"],["report","Report"]];
 const MEMBER_TABS = new Set(["measures","history","labs","report"]);
 const locked = tab => MEMBER_TABS.has(tab) && MODE === "local";
 const CARE_KINDS = ["Vaccine","Check-up","Test","Dental","Preventive","Surgery","Grooming","Other"];
@@ -227,6 +238,7 @@ function renderLocal(demoBar) {
   const top = MODE === "local" ? `<div class="j-top"><span>Saved in this browser on this device. No account needed.</span><span class="j-top-actions">
      <button class="j-link" data-act="backup">Download backup</button><label class="j-link j-file">Restore backup<input type="file" accept="application/json,.json" id="restorefile" hidden></label>
      ${S.pets.length ? `<button class="j-link danger" data-act="erase">Erase this browser's journal</button>` : ""}</span></div>` : "";
+  if (S.edit === "morepets") { app.innerHTML = demoBar + top + petSwitcher() + morePetsView(); bind(); return; }
   if (!S.pets.length || S.edit === "newpet") {
     app.innerHTML = demoBar + (S.pets.length ? top + petSwitcher() + petForm() : introView() + `<div class="j-start">${petForm()}</div>` + top); bind(); return;
   }
@@ -240,8 +252,8 @@ function renderLocal(demoBar) {
   bind();
 }
 function introView() {
-  return `<div class="j-intro"><p class="kicker">Health Journal</p><h1>Your dog's health, in one place</h1>
-   <p>Keep vet visits and vaccines, weight, daily diet, medications and allergies together, and see what's done and what's coming up. Free, with no account needed: everything stays in this browser.</p>
+  return `<div class="j-intro"><p class="kicker">Pet Journal</p><h1>Your dog's health, in one place</h1>
+   <p>Keep vet visits and vaccines, weight, daily diet, a weekly medication checklist and allergies together, and see what's done and what's coming up. Free for one dog, with no account needed: everything stays in this browser.</p>
    <p class="j-actions"><button class="btn j-ghost" data-act="sample">Explore with a sample dog</button></p></div>`;
 }
 const TEASE = {
@@ -250,10 +262,18 @@ const TEASE = {
   labs: ["Lab results", "Save blood, fecal and urine results. Type them in or import your lab's PDF, and see values outside the lab's range at a glance."],
   report: ["Year-over-year report", "Compare lab numbers year over year with trend lines, alongside weight, diet, medications and history, ready to print for your vet."],
 };
+function morePetsView() {
+  return `<div class="j-card j-tease"><span class="j-mem">Members</span><h2>Keep all your dogs in one place</h2>
+   <p>The free journal covers one dog. Membership keeps every dog under a single account, with each dog's vet schedule, medications and records side by side, saved so they follow you to any device.</p>
+   <form id="waitf" class="j-form j-wait" novalidate><label>Get an email when membership opens<input name="email" type="email" autocomplete="email" placeholder="Your email" required></label>
+    <div class="j-actions"><button class="btn dark" type="submit">Notify me</button><button type="button" class="j-link" data-act="cancel">Back to ${esc(S.d?.pet?.name || "my dog")}</button></div>
+    <p class="j-ok" role="status"></p><p class="j-err" role="alert"></p></form>
+   <p class="fine"><a href="membership.html">What membership includes</a></p></div>`;
+}
 function memberTeaser(tab) {
   const [t, d] = TEASE[tab];
   return `<div class="j-card j-tease"><span class="j-mem">Members</span><h2>${t}</h2><p>${d}</p>
-   <p class="fine">Membership adds measurements, medical history, lab results with PDF import, the year-over-year report and reminders, plus your journal saved to your account so it follows you to any device. When you join, what you've already entered here comes with you.</p>
+   <p class="fine">Membership adds all your dogs in one account, measurements, medical history, lab results with PDF import, PDF export, year-over-year comparisons and reminders, plus your journal saved to your account so it follows you to any device. When you join, what you've already entered here comes with you.</p>
    <form id="waitf" class="j-form j-wait" novalidate><label>Get an email when membership opens<input name="email" type="email" autocomplete="email" placeholder="Your email" required></label>
     <div class="j-actions"><button class="btn dark" type="submit">Notify me</button><button type="button" class="j-link" data-act="sample">See it with a sample dog</button></div>
     <p class="j-ok" role="status"></p><p class="j-err" role="alert"></p></form>
@@ -262,7 +282,7 @@ function memberTeaser(tab) {
 
 function authView() {
   return `<div class="j-auth">
-  <div class="j-auth-intro"><p class="kicker">Health Journal</p><h1>Your dog's health, in one place</h1>
+  <div class="j-auth-intro"><p class="kicker">Pet Journal</p><h1>Your dog's health, in one place</h1>
    <p>Keep vet visits, vaccines, weight, body measurements, lab results and allergies together. See what's done and what's coming up, and compare lab numbers year over year.</p>
    <ul class="checks"><li>Vet schedule with done and pending visits</li><li>Weight and measurement history with charts</li><li>Blood and fecal results, typed in or read from your lab's PDF</li><li>A yearly report you can print or bring to your vet</li></ul>
    <p class="fine">Private to your account. Cappuccino is a record-keeping tool, not medical advice. Your vet interprets results.</p></div>
@@ -337,13 +357,13 @@ function age(dob) {
 }
 function petSwitcher() {
   return `<div class="j-pets">${S.pets.map(p => `<button class="j-chip" aria-pressed="${p.id === S.petId && S.edit !== "newpet"}" data-pet="${p.id}">${esc(p.name)}</button>`).join("")}
-  <button class="j-chip add" data-act="newpet">+ Add a dog</button></div>`;
+  <button class="j-chip add" data-act="newpet">+ Add a dog${MODE === "local" && S.pets.length >= FREE_PETS ? ' <svg class="j-lock" viewBox="0 0 16 16" width="11" height="11" role="img" aria-label="Members"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' : ""}</button></div>`;
 }
 function petHeader(P) {
   const bits = [P.breed, P.sex && (P.sex + (P.neutered === "Yes" ? (P.sex === "Female" ? ", spayed" : ", neutered") : "")), P.dob && `${age(P.dob)} (born ${fmtDate(P.dob)})`, P.color].filter(Boolean);
   return `<div class="j-pethead"><div class="j-avatar" aria-hidden="true">${esc((P.name || "?")[0].toUpperCase())}</div>
   <div><h1>${esc(P.name)}</h1><p>${bits.map(esc).join(" · ") || "Add breed, birthday and more"}</p>${P.microchip ? `<p class="fine">Microchip ${esc(P.microchip)}</p>` : ""}</div>
-  <span class="j-headact"><button class="btn j-ghost" data-act="summary">Summary card</button><button class="btn j-ghost" data-act="editpet">Edit profile</button></span></div>`;
+  <span class="j-headact"><button class="btn j-ghost" data-act="summary">Sitter sheet</button><button class="btn j-ghost" data-act="editpet">Edit profile</button></span></div>`;
 }
 function petForm(P) {
   const v = k => esc(P?.[k] ?? "");
@@ -358,6 +378,11 @@ function petForm(P) {
    <label>Color or markings<input name="color" value="${v("color")}"></label>
    <label>Microchip number<input name="microchip" value="${v("microchip")}"></label>
    <label class="j-span">Notes<textarea name="notes" rows="2">${v("notes")}</textarea></label>
+   <p class="j-span j-formsec">For the sitter sheet <span class="j-opt">optional</span></p>
+   <label>Loves<input name="likes" placeholder="Belly rubs, tennis balls" value="${v("likes")}"></label>
+   <label>Dislikes<input name="dislikes" placeholder="Baths, the hair dryer" value="${v("dislikes")}"></label>
+   <label>Scared of<input name="fears" placeholder="Thunder and fireworks: hides in the bathroom" value="${v("fears")}"></label>
+   <label>Habits and house rules<input name="habits" placeholder="Sleeps at the foot of the bed; no table scraps" value="${v("habits")}"></label>
    <fieldset class="j-span j-range"><legend>Ideal weight range <span class="j-opt">optional, from your vet</span></legend>
     <input name="goal_low" type="number" step="0.1" inputmode="decimal" aria-label="Lowest ideal weight" placeholder="From" value="${v("goal_low")}"><span>to</span>
     <input name="goal_high" type="number" step="0.1" inputmode="decimal" aria-label="Highest ideal weight" placeholder="To" value="${v("goal_high")}">
@@ -392,10 +417,14 @@ function panel() {
     case "diet": return dietView(d);
     case "meds": return medsView(d);
     case "history": return historyView(d);
+    case "routines": return routinesView(d);
+    case "contacts": return contactsView(d);
     case "report": return reportView(d);
   }
 }
 const isDone = c => !!c.done_date;
+const VAX_LINKS = [["What pet owners should know (AAHA)", "https://www.aaha.org/resources/facts-about-aaha-canine-vaccination-guidelines/"], ["Vaccination FAQ (AVMA)", "https://www.avma.org/resources-tools/pet-owners/petcare/vaccinations"]];
+const vaxLinks = () => `<div class="j-vax fine">Learn more: ${VAX_LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</div>`;
 const hasNext = c => S.d.care.some(x => x.id !== c.id && !isDone(x) && (x.title || "").trim().toLowerCase() === (c.title || "").trim().toLowerCase());
 const overdue = c => !isDone(c) && c.due_date && c.due_date < today();
 function overview(d) {
@@ -403,7 +432,7 @@ function overview(d) {
   const w = d.weights.slice().sort((a, b) => a.date.localeCompare(b.date)); const lw = w[w.length - 1], pw = w[w.length - 2];
   const lastLab = d.labs.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
   const flagged = lastLab ? lastLab.vals.filter(flag).length : 0;
-  return `<div class="j-quick" role="group" aria-label="Quick add"><span class="j-quick-l">Quick add</span>${[["weights","Weight"],["care","Vet visit or vaccine"],["meds","Medication"],["diet","Diet"],["allergies","Allergy"]].map(([k, l]) => `<button class="j-chip" data-quick="${k}">+ ${l}</button>`).join("")}</div>
+  return todayPanel(d) + `<div class="j-quick" role="group" aria-label="Quick add"><span class="j-quick-l">Quick add</span>${[["routines","Routine"],["weights","Weight"],["care","Vet visit or vaccine"],["meds","Medication"],["contacts","Contact"]].map(([k, l]) => `<button class="j-chip" data-quick="${k}">+ ${l}</button>`).join("")}</div>
   <div class="j-ov">
    <div class="j-card"><h3>Coming up</h3>${pend.length ? `<ul class="j-mini">${pend.slice(0, 4).map(c => `<li><span>${esc(c.title)}</span><span class="${overdue(c) ? "j-over" : ""}" title="${c.due_date ? fmtDate(c.due_date) : ""}">${c.due_date ? (overdue(c) ? "Overdue · " : "") + rel(c.due_date) : "No date"}</span></li>`).join("")}</ul>` : `<p class="j-empty">Nothing pending.</p>`}
     <button class="j-link" data-tab="care">Open vet schedule →</button></div>
@@ -413,7 +442,7 @@ function overview(d) {
     <button class="j-link" data-tab="labs">Open lab results →</button></div>`}
    <div class="j-card"><h3>Diet</h3>${d.diet.filter(current).length ? d.diet.filter(current).map(x => `<p>${esc(x.product || x.types || "")}</p><p class="fine">${esc([x.types && x.product ? x.types : "", x.amount && x.amount + " a day"].filter(Boolean).join(" · "))}</p>`).join("") : `<p class="j-empty">No diet recorded.</p>`}
     <button class="j-link" data-tab="diet">Open diet →</button></div>
-   <div class="j-card"><h3>Medications</h3>${d.meds.filter(current).length ? `<ul class="j-mini">${d.meds.filter(current).slice(0, 4).map(m => `<li><span>${esc(m.name)}</span><span>${esc(m.dose || "")}</span></li>`).join("")}</ul>` : `<p class="j-empty">None recorded.</p>`}
+   <div class="j-card"><h3>Medications</h3>${(() => { const td = todayDoses(d); return td.due ? `<p class="j-big">${td.given}<small> of ${td.due} doses today</small></p>` : ""; })()}${d.meds.filter(current).length ? `<ul class="j-mini">${d.meds.filter(current).slice(0, 4).map(m => `<li><span>${esc(m.name)}</span><span>${esc(m.dose || "")}</span></li>`).join("")}</ul>` : `<p class="j-empty">None recorded.</p>`}
     <button class="j-link" data-tab="meds">Open medications →</button></div>
    ${MODE === "local" ? `<div class="j-card j-tease-mini"><span class="j-mem">Members</span><h3>Labs, history and reports</h3><p class="fine">Lab results with PDF import, medical history, body measurements and a year-over-year report are coming with membership.</p><button class="j-link" data-tab="labs">Learn more →</button></div>` : `<div class="j-card"><h3>Medical history</h3>${d.history.length ? `<div class="j-tags">${d.history.filter(h => h.kind === "Health condition" && h.status !== "Resolved").map(h => `<span class="j-tag">${esc(h.title)}</span>`).join("")}</div><p class="fine">${plural(d.history.filter(h => h.kind === "Health condition").length, "condition", "conditions")} · ${plural(d.history.filter(h => h.kind === "Surgery or procedure").length, "surgery or procedure", "surgeries or procedures")}</p>` : `<p class="j-empty">Nothing recorded.</p>`}
     <button class="j-link" data-tab="history">Open medical history →</button></div>`}
@@ -449,6 +478,7 @@ function careView(d) {
   const done = d.care.filter(isDone).sort((a, b) => b.done_date.localeCompare(a.done_date));
   const row = c => `<li class="j-row"><div><b>${esc(c.title)}</b> <span class="j-kind">${esc(c.kind || "")}</span>
      <div class="fine">${isDone(c) ? `Done ${fmtDate(c.done_date)}` : c.due_date ? `<span class="${overdue(c) ? "j-over" : ""}">${overdue(c) ? "Overdue, was due" : "Due"} ${fmtDate(c.due_date)} (${rel(c.due_date)})</span>` : "No due date"}${c.clinic ? " · " + esc(c.clinic) : ""}${c.notes ? " · " + esc(c.notes) : ""}</div>
+     ${c.kind === "Vaccine" ? vaxLinks() : ""}
      ${isDone(c) && c.kind === "Vaccine" && !hasNext(c) ? `<div class="j-next"><span class="fine">Schedule the next one:</span> <button class="j-chip sm" data-next="${c.id}:1">1 year after</button><button class="j-chip sm" data-next="${c.id}:3">3 years after</button></div>` : ""}</div>
      ${rowActions("care", c, isDone(c) ? "" : `<button class="btn dark j-sm" data-done="${c.id}">Mark done</button>`)}</li>`;
   return `<div class="j-two"><div>
@@ -456,7 +486,8 @@ function careView(d) {
    <h2>Done <span class="j-count">${done.length}</span></h2>${done.length ? `<ul class="j-list">${done.map(row).join("")}</ul>` : `<p class="j-empty">Nothing logged yet.</p>`}
   </div><div>${itemForm("care", CARE_F, "Add a visit, vaccine or test", it)}
    <datalist id="j-care-presets">${CARE_PRESETS.map(([t]) => `<option value="${t}">`).join("")}</datalist>
-   <p class="fine">Leave "Date done" empty to keep it in Pending. Your vet decides which vaccines and tests your dog needs and how often; use the interval they gave you.</p></div></div>`;
+   <p class="fine">Leave "Date done" empty to keep it in Pending. Your vet decides which vaccines and tests your dog needs and how often; use the interval they gave you.</p>
+   <div class="j-note"><b>About dog vaccines</b><br>From veterinary organizations: ${VAX_LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</div></div></div>`;
 }
 
 const toUnit = (v, from, to) => (v == null ? null : from === to ? +v : to === "kg" ? v / 2.20462 : v * 2.20462);
@@ -509,13 +540,65 @@ function dietView(d) {
     <p class="fine">When you switch foods, add a "Stopped" date to the old one and add the new one. A dated food history makes it easier to connect changes in skin, stool or weight to a diet change.</p>
   </div><div>${itemForm("diet", DIET_F, "Add a diet", it)}</div></div>`;
 }
-const MED_F = [{ k: "name", l: "Medication or supplement", req: 1 }, { k: "dose", l: "Dose" }, { k: "frequency", l: "How often" }, { k: "reason", l: "What it's for" },
-  { k: "start_date", l: "Started", t: "date" }, { k: "end_date", l: "Stopped", t: "date" }, { k: "prescriber", l: "Prescribed by" }, { k: "notes", l: "Notes", t: "textarea" }];
+const WEEKDAYS = [["Mon",1],["Tue",2],["Wed",3],["Thu",4],["Fri",5],["Sat",6],["Sun",0]];
+const SLOTS = ["Morning","Afternoon","Evening","Bedtime"];
+const SCHEDULES = ["Every day","Certain days of the week","Monthly or as needed"];
+const MED_F = [{ k: "name", l: "Medication or supplement", req: 1 }, { k: "dose", l: "Dose (e.g. 1 tablet, 50 mg)" },
+  { k: "schedule", l: "How often", t: "select", o: SCHEDULES }, { k: "times", l: "Time of day", t: "checks", o: SLOTS },
+  { k: "days", l: "Which days (for certain days only)", t: "checks", o: WEEKDAYS.map(w => w[0]) },
+  { k: "reason", l: "What it's for" }, { k: "start_date", l: "Started", t: "date" }, { k: "end_date", l: "Stopped", t: "date" }, { k: "prescriber", l: "Prescribed by" }, { k: "notes", l: "Notes", t: "textarea" }];
+const list = v => String(v || "").split(",").map(x => x.trim()).filter(Boolean);
+const iso = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+function weekStart(d) { const x = new Date((d || today()) + "T12:00:00"); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return iso(x); }
+const plusDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return iso(x); };
+const isPeriodic = m => m.schedule === "Monthly or as needed" || (!m.schedule && /month|week|as needed|every \d/i.test(m.frequency || ""));
+const activeOn = (m, day) => (!m.start_date || m.start_date <= day) && (!m.end_date || m.end_date >= day);
+function dueOn(m, day) {
+  if (!activeOn(m, day) || isPeriodic(m)) return false;
+  if (m.schedule === "Certain days of the week") { const dow = new Date(day + "T12:00:00").getDay(); const sel = list(m.days); return WEEKDAYS.some(([n, k]) => k === dow && sel.includes(n)); }
+  return true;
+}
+const medSlots = m => { const t = list(m.times).filter(x => SLOTS.includes(x)); return t.length ? t : ["Any time"]; };
+const doseFor = (d, med, day, slot) => d.doses.find(x => String(x.med_id) === String(med.id) && x.date === day && x.slot === slot);
+function schedText(m) {
+  if (!m.schedule) return m.frequency || "";
+  const t = list(m.times).join(", ");
+  return [m.schedule === "Certain days of the week" ? list(m.days).join(", ") || "Certain days" : m.schedule, t].filter(Boolean).join(" · ");
+}
+function todayDoses(d) {
+  let due = 0, given = 0; const day = today();
+  d.meds.forEach(m => { if (dueOn(m, day)) medSlots(m).forEach(sl => { due++; if (doseFor(d, m, day, sl)) given++; }); });
+  return { due, given };
+}
+function medTracker(d) {
+  const ws = S.medWeek || weekStart(), days = [0,1,2,3,4,5,6].map(n => plusDays(ws, n)), t = today();
+  const daily = d.meds.filter(m => !isPeriodic(m) && days.some(day => activeOn(m, day)));
+  const groups = [...SLOTS, "Any time"].map(sl => [sl, daily.filter(m => medSlots(m).includes(sl))]).filter(([, ms]) => ms.length);
+  let due = 0, given = 0;
+  const cell = (m, day, sl) => { if (!dueOn(m, day)) return `<td class="j-off" aria-label="Not scheduled">·</td>`;
+    const done = !!doseFor(d, m, day, sl), fut = day > t; if (!fut) { due++; if (done) given++; }
+    return `<td><button class="j-dose${done ? " on" : ""}" ${fut ? "disabled" : ""} data-dose="${m.id}|${day}|${sl}" aria-pressed="${done}" aria-label="${esc(m.name)}, ${sl}, ${fmtDate(day)}${done ? ", given" : ""}">${done ? "✓" : ""}</button></td>`; };
+  const body = groups.map(([sl, ms]) => `<tbody class="j-slot s-${sl.toLowerCase().replace(" ", "")}"><tr><th class="j-slotname" rowspan="${ms.length + 1}"><span>${sl}</span></th></tr>${ms.map(m =>
+    `<tr><td class="j-medname"><b>${esc(m.name)}</b></td><td class="fine">${esc(m.dose || "")}</td>${days.map(day => cell(m, day, sl)).join("")}</tr>`).join("")}</tbody>`).join("");
+  const note = d.doses.find(x => x.slot === "note" && x.date === ws);
+  const periodic = d.meds.filter(m => isPeriodic(m) && current(m));
+  const lastGiven = m => d.doses.filter(x => String(x.med_id) === String(m.id) && x.slot === "dose").map(x => x.date).sort().reverse();
+  return `<div class="j-tracker">
+   <div class="j-h"><h2>This week's doses</h2><div class="j-weeknav"><button class="j-chip sm" data-week="-7" aria-label="Previous week">‹</button><span>Week of ${fmtDate(ws)}</span><button class="j-chip sm" data-week="7" aria-label="Next week">›</button>${ws !== weekStart() ? `<button class="j-link" data-week="0">This week</button>` : ""}</div></div>
+   ${groups.length ? `<div class="j-scroll"><table class="j-week"><thead><tr><th></th><th>Medication</th><th>Dose</th>${days.map(day => `<th class="${day === t ? "j-today" : ""}">${new Date(day + "T12:00:00").toLocaleDateString(undefined, { weekday: "short" })}<small>${new Date(day + "T12:00:00").getDate()}</small></th>`).join("")}</tr></thead>${body}</table></div>
+    <p class="fine">${due ? `${given} of ${due} doses checked off so far this week.` : "No doses due yet this week."} Tap a box when a dose is given; tap again to undo.</p>`
+    : `<p class="j-empty">Add a daily medication or supplement with its time of day, and it shows up here as a weekly checklist.</p>`}
+   ${periodic.length ? `<h3>Monthly and as-needed</h3><ul class="j-list">${periodic.map(m => { const lg = lastGiven(m);
+      return `<li class="j-row"><div><b>${esc(m.name)}</b>${m.dose ? ` <span class="j-kind">${esc(m.dose)}</span>` : ""}<div class="fine">${lg.length ? `Last given ${fmtDate(lg[0])} (${rel(lg[0])})${lg.length > 1 ? ` · before that ${lg.slice(1, 3).map(fmtDate).join(", ")}` : ""}` : "Not logged yet"}</div></div>
+       <span class="j-rowact"><button class="btn dark j-sm" data-given="${m.id}">Given today</button></span></li>`; }).join("")}</ul>` : ""}
+   <label class="j-weeknote"><span>Notes for this week <span class="j-opt">optional</span></span><textarea id="weeknote" rows="2" placeholder="e.g. Ask the vet whether to keep giving the joint supplement; seemed sleepy after the evening dose.">${esc(note?.text || "")}</textarea></label>
+  </div>`;
+}
 function medsView(d) {
   const it = editing("meds"); const now = d.meds.filter(current), past = d.meds.filter(x => !current(x));
   const row = x => `<li class="j-row"><div><b>${esc(x.name)}</b>${x.dose ? ` <span class="j-kind">${esc(x.dose)}</span>` : ""}
-    <div class="fine">${[x.frequency, x.reason && "For " + x.reason, period(x), x.prescriber && "Prescribed by " + x.prescriber].filter(Boolean).map(esc).join(" · ")}</div>${x.notes ? `<div class="fine">${esc(x.notes)}</div>` : ""}</div>${rowActions("meds", x)}</li>`;
-  return `<div class="j-two"><div><h2>Current medications <span class="j-count">${now.length}</span></h2>${now.length ? `<ul class="j-list">${now.map(row).join("")}</ul>` : `<p class="j-empty">None recorded. Include preventives (heartworm, flea and tick), prescriptions and supplements.</p>`}
+    <div class="fine">${[schedText(x), x.reason && "For " + x.reason, period(x), x.prescriber && "Prescribed by " + x.prescriber].filter(Boolean).map(esc).join(" · ")}</div>${x.notes ? `<div class="fine">${esc(x.notes)}</div>` : ""}</div>${rowActions("meds", x)}</li>`;
+  return medTracker(d) + `<div class="j-two"><div><h2>Current medications <span class="j-count">${now.length}</span></h2>${now.length ? `<ul class="j-list">${now.map(row).join("")}</ul>` : `<p class="j-empty">None recorded. Include preventives (heartworm, flea and tick), prescriptions and supplements.</p>`}
     ${past.length ? `<h2>Past medications <span class="j-count">${past.length}</span></h2><ul class="j-list">${past.map(row).join("")}</ul>` : ""}
     <p class="fine">Copy the dose and schedule from the label or your vet's instructions. Leave "Stopped" empty while your dog is still taking it.</p>
     ${MODE === "local" ? `<p class="fine"><span class="j-mem">Members</span> Dose and vet-visit reminders are coming with <a href="membership.html">membership</a>.</p>` : ""}
@@ -532,6 +615,68 @@ function historyView(d) {
   const sec = (t, list, empty) => `<h2>${t} <span class="j-count">${list.length}</span></h2>${list.length ? `<ul class="j-list">${list.map(row).join("")}</ul>` : `<p class="j-empty">${empty}</p>`}`;
   return `<div class="j-two"><div>${sec("Health conditions", cond, "None recorded.")}${sec("Surgeries and procedures", surg, "None recorded. Include spay or neuter, dental extractions and any operations.")}${other.length ? sec("Illnesses, injuries and other", other, "") : ""}
   </div><div>${itemForm("history", HIST_F, "Add to medical history", it)}</div></div>`;
+}
+
+
+/* ───────── Today, routines, contacts (free) ───────── */
+const SLOT_TIME = { Morning: "08:00", Afternoon: "13:00", Evening: "18:00", Bedtime: "21:00", "Any time": "" };
+const fmtTime = t => { if (!t) return ""; const [h, m] = t.split(":").map(Number); if (isNaN(h)) return esc(t); const d = new Date(2000, 0, 1, h, m || 0); return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); };
+const ROUTINE_KINDS = ["Meal", "Walk", "Play", "Grooming", "Training", "Other"];
+const ROUTINE_PRESETS = ["Breakfast", "Dinner", "Morning walk", "Evening walk", "Play time", "Fresh water", "Brushing", "Teeth brushing", "Potty break"];
+const ROUTINE_F = [{ k: "title", l: "What", req: 1, list: "j-routine-presets" }, { k: "kind", l: "Type", t: "select", o: ROUTINE_KINDS }, { k: "time", l: "Time", t: "time" },
+  { k: "amount", l: "Amount or length (e.g. 2 cups, 30 min)" }, { k: "days", l: "Which days (leave empty for every day)", t: "checks", o: WEEKDAYS.map(w => w[0]) }, { k: "notes", l: "Notes", t: "textarea" }];
+function routineOn(r, day) { const sel = list(r.days); if (!sel.length) return true; const dow = new Date(day + "T12:00:00").getDay(); return WEEKDAYS.some(([n, k]) => k === dow && sel.includes(n)); }
+const routineDone = (d, r, day) => d.doses.find(x => x.med_id === "r" + r.id && x.date === day && x.slot === "routine");
+function todayItems(d, day = today()) {
+  const items = [];
+  d.routines.filter(r => routineOn(r, day)).forEach(r => items.push({ key: "r" + r.id, kind: r.kind || "Routine", title: r.title, sub: r.amount || "", time: r.time || "", done: !!routineDone(d, r, day), act: `data-rdone="${r.id}"` }));
+  d.meds.filter(m => dueOn(m, day)).forEach(m => medSlots(m).forEach(sl => items.push({ key: "m" + m.id + sl, kind: "Medicine", title: m.name, sub: [m.dose, sl !== "Any time" ? sl.toLowerCase() : ""].filter(Boolean).join(" · "), time: SLOT_TIME[sl] || "", done: !!doseFor(d, m, day, sl), act: `data-dose="${m.id}|${day}|${sl}"` })));
+  d.care.filter(c => !isDone(c) && c.due_date && c.due_date <= day).forEach(c => items.push({ key: "c" + c.id, kind: c.due_date < day ? "Overdue" : "Vet", title: c.title, sub: c.due_date < day ? `was due ${fmtDate(c.due_date)}` : (c.clinic || ""), time: "", done: false, act: `data-done="${c.id}"` }));
+  return items.sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
+}
+function todayPanel(d) {
+  const items = todayItems(d), done = items.filter(i => i.done).length, left = items.length - done, pct = items.length ? Math.round(done / items.length * 100) : 0;
+  const next = items.find(i => !i.done);
+  const dt = new Date(today() + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  return `<section class="j-today" aria-label="Today">
+   <div class="j-today-head"><div><p class="kicker">${esc(dt)}</p>
+    <p class="j-today-big">${items.length ? (left ? `<b>${left}</b> ${left === 1 ? "thing" : "things"} left today` : `<b>All done</b> for today`) : `<b>Nothing</b> on today's list yet`}</p>
+    ${next ? `<p class="j-today-next">Next: <b>${esc(next.title)}</b>${next.time ? ` at ${fmtTime(next.time)}` : ""}</p>` : ""}</div>
+    ${items.length ? `<div class="j-meter" role="img" aria-label="${done} of ${items.length} done"><span style="width:${pct}%"></span></div><p class="j-meter-l">${done} of ${items.length} done</p>` : ""}</div>
+   ${items.length ? `<ul class="j-todo">${items.map(i => `<li class="${i.done ? "done" : ""} k-${i.kind.toLowerCase()}"><button class="j-tick" ${i.act} aria-pressed="${i.done}" aria-label="${esc(i.title)}${i.done ? ", done" : ""}">${i.done ? "✓" : ""}</button>
+      <span class="j-todo-t">${i.time ? fmtTime(i.time) : i.kind === "Overdue" || i.kind === "Vet" ? "Today" : "Any time"}</span><span class="j-todo-w"><b>${esc(i.title)}</b>${i.sub ? `<small>${esc(i.sub)}</small>` : ""}</span><span class="j-todo-k">${esc(i.kind)}</span></li>`).join("")}</ul>`
+     : `<p class="j-empty">Add routines like meals and walks, and daily medications, and they'll show up here each day to check off.</p>`}
+   <p class="j-actions"><button class="j-link" data-tab="routines">Manage routines →</button></p></section>`;
+}
+function routinesView(d) {
+  const it = editing("routines");
+  const rs = d.routines.slice().sort((a, b) => (a.time || "99").localeCompare(b.time || "99"));
+  const row = r => `<li class="j-row"><div><span class="j-todo-t">${r.time ? fmtTime(r.time) : "Any time"}</span> <b>${esc(r.title)}</b> <span class="j-kind">${esc(r.kind || "")}</span>
+    <div class="fine">${[r.amount, list(r.days).length ? list(r.days).join(", ") : "Every day", r.notes].filter(Boolean).map(esc).join(" · ")}</div></div>${rowActions("routines", r)}</li>`;
+  return `<div class="j-two"><div><h2>Daily routines <span class="j-count">${rs.length}</span></h2>
+   ${rs.length ? `<ul class="j-list">${rs.map(row).join("")}</ul>` : `<p class="j-empty">Add the things that happen every day: meals, walks, play, brushing. They appear on Today to check off, and on the sitter sheet.</p>`}
+   <p class="fine">Daily medications come from the Medications tab, so you don't need to add them here.</p>
+  </div><div>${itemForm("routines", ROUTINE_F, "Add a routine", it)}<datalist id="j-routine-presets">${ROUTINE_PRESETS.map(t => `<option value="${t}">`).join("")}</datalist></div></div>`;
+}
+const CONTACT_ROLES = ["Vet", "Emergency vet", "Owner", "Family or friend", "Sitter", "Dog walker", "Groomer", "Trainer", "Boarding or daycare", "Pet insurance", "Other"];
+const CONTACT_F = [{ k: "name", l: "Name or business", req: 1 }, { k: "role", l: "Role", t: "select", o: CONTACT_ROLES }, { k: "phone", l: "Phone", t: "tel" }, { k: "email", l: "Email", t: "email" },
+  { k: "address", l: "Address" }, { k: "hours", l: "Hours" }, { k: "notes", l: "Notes", t: "textarea" }];
+const ROLE_ORDER = r => { const i = CONTACT_ROLES.indexOf(r); return i < 0 ? 99 : i; };
+const telHref = p => "tel:" + String(p || "").replace(/[^\d+]/g, "");
+function contactCard(c, compact) {
+  const acts = [c.phone && `<a class="j-chip sm" href="${telHref(c.phone)}">Call</a>`, c.phone && `<a class="j-chip sm" href="sms:${String(c.phone).replace(/[^\d+]/g, "")}">Text</a>`,
+    c.email && `<a class="j-chip sm" href="mailto:${esc(c.email)}">Email</a>`, c.address && `<a class="j-chip sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}" target="_blank" rel="noopener">Map</a>`].filter(Boolean).join("");
+  return `<div class="j-card j-contact r-${(c.role || "other").toLowerCase().replace(/[^a-z]+/g, "-")}"><p class="j-kind">${esc(c.role || "")}</p><h3>${esc(c.name)}</h3>
+   <dl>${c.phone ? `<dt>Phone</dt><dd>${esc(c.phone)}</dd>` : ""}${c.email ? `<dt>Email</dt><dd>${esc(c.email)}</dd>` : ""}${c.hours ? `<dt>Hours</dt><dd>${esc(c.hours)}</dd>` : ""}${c.address ? `<dt>Address</dt><dd>${esc(c.address)}</dd>` : ""}${c.notes ? `<dt>Notes</dt><dd>${esc(c.notes)}</dd>` : ""}</dl>
+   ${compact ? "" : `<div class="j-actions">${acts}</div><div class="j-rowact">${rowActions("contacts", c)}</div>`}</div>`;
+}
+function contactsView(d) {
+  const it = editing("contacts");
+  const cs = d.contacts.slice().sort((a, b) => ROLE_ORDER(a.role) - ROLE_ORDER(b.role));
+  return `<div class="j-two"><div><h2>Vets and sitters <span class="j-count">${cs.length}</span></h2>
+   ${cs.length ? `<div class="j-contacts">${cs.map(c => contactCard(c)).join("")}</div>` : `<p class="j-empty">Add your vet, the nearest emergency vet, and anyone who helps care for your dog. They appear on the sitter sheet under "Who to call".</p>`}
+   <p class="fine">Tip: add yourself with the role "Owner" so a sitter can reach you from the sheet.</p>
+  </div><div>${itemForm("contacts", CONTACT_F, "Add a contact", it)}</div></div>`;
 }
 
 /* ───────── Labs ───────── */
@@ -650,7 +795,7 @@ function reportView(d) {
   const pend = d.care.filter(c => !isDone(c)).sort((a, b) => (a.due_date || "9").localeCompare(b.due_date || "9"));
   return `<div class="j-report">
    <div class="j-h j-noprint"><h2>Health report</h2><button class="btn dark" data-act="print">Print or save as PDF</button></div>
-   <header class="j-rhead"><div><p class="kicker">Cappuccino Health Journal</p><h2>${esc(P.name)}</h2><p>${[P.breed, P.sex, P.dob && age(P.dob), P.microchip && "Microchip " + P.microchip].filter(Boolean).map(esc).join(" · ")}</p></div><p class="fine">Prepared ${fmtDate(today())}</p></header>
+   <header class="j-rhead"><div><p class="kicker">Cappuccino Pet Journal</p><h2>${esc(P.name)}</h2><p>${[P.breed, P.sex, P.dob && age(P.dob), P.microchip && "Microchip " + P.microchip].filter(Boolean).map(esc).join(" · ")}</p></div><p class="fine">Prepared ${fmtDate(today())}</p></header>
    <h3>Lab results, year over year</h3>
    ${years.length ? `<p class="fine">Latest result in each year. ▲▼ marks a value outside the reference range printed on that report.</p>
     <div class="j-scroll"><table class="j-table j-rtable"><thead><tr><th>Test</th>${years.map(y => `<th>${y}</th>`).join("")}<th>Change</th><th>Lab range</th><th>Trend</th></tr></thead>
@@ -671,7 +816,7 @@ function reportView(d) {
     <div><h3>Done in ${yNow}</h3>${doneThisYear.length ? `<ul class="j-plain">${doneThisYear.map(c => `<li>${fmtDate(c.done_date)} · ${esc(c.title)}</li>`).join("")}</ul>` : `<p class="j-empty">Nothing logged this year.</p>`}</div>
     <div><h3>Coming up</h3>${pend.length ? `<ul class="j-plain">${pend.map(c => `<li>${c.due_date ? fmtDate(c.due_date) : "No date"} · ${esc(c.title)}${overdue(c) ? ' <span class="j-over">overdue</span>' : ""}</li>`).join("")}</ul>` : `<p class="j-empty">Nothing pending.</p>`}</div>
    </div>
-   <p class="fine j-rfoot">Recorded by the owner in the Cappuccino Health Journal. Reference ranges are copied from each lab report. This summary is a record, not a diagnosis; your veterinarian interprets results.</p></div>`;
+   <p class="fine j-rfoot">Recorded by the owner in the Cappuccino Pet Journal. Reference ranges are copied from each lab report. This summary is a record, not a diagnosis; your veterinarian interprets results.</p></div>`;
 }
 
 /* ───────── Summary card (free): one page for a vet, sitter or boarding facility ───────── */
@@ -681,27 +826,37 @@ function summaryView(d) {
   const pend = d.care.filter(c => !isDone(c)).sort((a, b) => (a.due_date || "9").localeCompare(b.due_date || "9"));
   const vax = d.care.filter(c => isDone(c) && c.kind === "Vaccine").sort((a, b) => b.done_date.localeCompare(a.done_date));
   const lastVax = []; const seen = new Set(); vax.forEach(c => { const k = (c.title || "").toLowerCase(); if (!seen.has(k)) { seen.add(k); lastVax.push(c); } });
-  const li = (arr, f, empty) => arr.length ? `<ul class="j-plain">${arr.map(f).join("")}</ul>` : `<p class="j-empty">${empty}</p>`;
-  return `<div class="j-summary">
-   <div class="j-h j-noprint"><button class="j-link" data-act="closesummary">← Back to ${esc(P.name)}'s journal</button><button class="btn dark" data-act="print">Print or save as PDF</button></div>
-   <header class="j-rhead"><div><p class="kicker">Cappuccino Health Journal · Summary card</p><h2>${esc(P.name)}</h2>
-    <p>${[P.breed, P.sex && (P.sex + (P.neutered === "Yes" ? (P.sex === "Female" ? ", spayed" : ", neutered") : "")), P.dob && `${age(P.dob)} (born ${fmtDate(P.dob)})`, P.color].filter(Boolean).map(esc).join(" · ")}</p>
-    ${P.microchip ? `<p>Microchip ${esc(P.microchip)}</p>` : ""}</div><p class="fine">Updated ${fmtDate(today())}</p></header>
+  // The day: routines plus daily medicines, in time order
+  const dayRows = [...d.routines.map(r => ({ t: r.time || "", what: r.title, amt: r.amount || "", when: list(r.days).length ? list(r.days).join(", ") : "" })),
+    ...d.meds.filter(m => current(m) && !isPeriodic(m)).flatMap(m => medSlots(m).map(sl => ({ t: SLOT_TIME[sl] || "", what: m.name + (sl !== "Any time" ? ` (${sl.toLowerCase()})` : ""), amt: m.dose || "", when: m.schedule === "Certain days of the week" ? list(m.days).join(", ") : "" })))]
+    .sort((a, b) => (a.t || "99").localeCompare(b.t || "99"));
+  const meds = d.meds.filter(current);
+  const cs = d.contacts.slice().sort((a, b) => ROLE_ORDER(a.role) - ROLE_ORDER(b.role));
+  const diet = d.diet.filter(current);
+  const alerts = [d.allergies.length && `<p class="j-alert"><b>Allergies:</b> ${d.allergies.map(a => esc(a.allergen) + (a.reaction ? ` (${esc(a.reaction)})` : "")).join("; ")}</p>`,
+    P.fears && `<p class="j-alert"><b>Scared of:</b> ${esc(P.fears)}</p>`].filter(Boolean).join("");
+  const pill = (t, v) => v ? `<div><h4>${t}</h4><p>${esc(v)}</p></div>` : "";
+  return `<div class="j-summary j-sheet">
+   <div class="j-h j-noprint"><button class="j-link" data-act="closesummary">← Back to ${esc(P.name)}'s journal</button>${MODE !== "account" ? `<span class="j-lockedbtn"><button class="btn j-ghost" data-act="pdflocked">Export PDF <svg class="j-lock" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span>` : `<button class="btn dark" data-act="print">Print or save as PDF</button>`}</div>
+   ${S.pdfNote ? `<div class="j-note j-noprint"><span class="j-mem">Members</span> Exporting to PDF comes with <a href="membership.html">membership</a>. You can still show this sheet on your screen, or share your screen with the sitter.</div>` : ""}
+   <header class="j-rhead"><div><p class="kicker">Cappuccino Pet Journal · Sitter sheet</p><h2>${esc(P.name)}</h2>
+    <p>${[P.breed, P.sex && (P.sex + (P.neutered === "Yes" ? (P.sex === "Female" ? ", spayed" : ", neutered") : "")), P.dob && age(P.dob), P.color, P.microchip && "Microchip " + P.microchip].filter(Boolean).map(esc).join(" · ")}</p></div>
+    <p class="fine">Updated ${fmtDate(today())}${lw ? `<br>Weight ${round(toUnit(lw.value, lw.unit, S.wunit))} ${S.wunit}` : ""}</p></header>
+   ${alerts}
+   <h3>The day</h3>
+   ${dayRows.length ? `<table class="j-table j-daytable"><thead><tr><th>Time</th><th>What</th><th>Amount</th><th class="j-c">Done</th></tr></thead><tbody>${dayRows.map(r => `<tr><td>${r.t ? fmtTime(r.t) : "Any time"}</td><td>${esc(r.what)}${r.when ? ` <span class="fine">(${esc(r.when)})</span>` : ""}</td><td>${esc(r.amt)}</td><td class="j-c"><span class="j-box"></span></td></tr>`).join("")}</tbody></table>` : `<p class="j-empty">Add routines and daily medications to fill in the day.</p>`}
+   ${diet.length ? `<p class="fine">Food: ${diet.map(x => esc([x.product, x.amount && x.amount + " a day"].filter(Boolean).join(", "))).join("; ")}</p>` : ""}
+   <h3>Medicine</h3>
+   ${meds.length ? `<table class="j-table"><thead><tr><th>Medicine</th><th>Dose</th><th>How often</th><th>For</th></tr></thead><tbody>${meds.map(m => `<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.dose || "")}</td><td>${esc(schedText(m))}</td><td>${esc(m.reason || "")}</td></tr>`).join("")}</tbody></table>` : `<p class="j-empty">None.</p>`}
+   ${P.likes || P.dislikes || P.habits ? `<div class="j-traits">${pill("Loves", P.likes)}${pill("Dislikes", P.dislikes)}${pill("Habits and house rules", P.habits)}</div>` : ""}
+   <h3>Who to call</h3>
+   ${cs.length ? `<div class="j-contacts sheet">${cs.map(c => contactCard(c, true)).join("")}</div>` : `<div class="j-fill"><p>Owner: ______________________ Phone: ________________</p><p>Vet clinic: ____________________ Phone: ________________</p><p class="fine j-noprint">Add contacts in the Contacts tab to fill this in.</p></div>`}
    <div class="j-two r">
-    <div><h3>Allergies</h3>${li(d.allergies, a => `<li><b>${esc(a.allergen)}</b>${a.reaction ? " – " + esc(a.reaction) : ""}${a.severity && a.severity !== "Unknown" ? ` (${esc(a.severity.toLowerCase())})` : ""}</li>`, "None known.")}</div>
-    <div><h3>Current medications</h3>${li(d.meds.filter(current), m => `<li><b>${esc(m.name)}</b>${[m.dose, m.frequency].filter(Boolean).length ? " – " + esc([m.dose, m.frequency].filter(Boolean).join(", ")) : ""}${m.reason ? ` <span class="fine">(${esc(m.reason)})</span>` : ""}</li>`, "None.")}</div>
-   </div>
-   <div class="j-two r">
-    <div><h3>Diet</h3>${li(d.diet.filter(current), x => `<li>${esc([x.product, x.types].filter(Boolean).join(" · "))}${x.amount ? `<div class="fine">${esc(x.amount)} a day${x.meals ? ", " + esc(x.meals) + (x.meals === "Free-fed" ? "" : " meals") : ""}</div>` : ""}${x.notes ? `<div class="fine">${esc(x.notes)}</div>` : ""}</li>`, "Not recorded.")}</div>
-    <div><h3>Weight</h3>${lw ? `<p>${round(toUnit(lw.value, lw.unit, S.wunit))} ${S.wunit} <span class="fine">on ${fmtDate(lw.date)}</span></p>` : `<p class="j-empty">Not recorded.</p>`}</div>
-   </div>
-   <div class="j-two r">
-    <div><h3>Vaccines (most recent)</h3>${li(lastVax, c => `<li>${esc(c.title)} <span class="fine">· ${fmtDate(c.done_date)}</span></li>`, "None logged.")}</div>
-    <div><h3>Coming up</h3>${li(pend, c => `<li>${esc(c.title)} <span class="fine">· ${c.due_date ? fmtDate(c.due_date) : "no date"}</span></li>`, "Nothing scheduled.")}</div>
+    <div><h3>Vaccines (most recent)</h3>${lastVax.length ? `<ul class="j-plain">${lastVax.map(c => `<li>${esc(c.title)} <span class="fine">· ${fmtDate(c.done_date)}</span></li>`).join("")}</ul>` : `<p class="j-empty">None logged.</p>`}</div>
+    <div><h3>Coming up</h3>${pend.length ? `<ul class="j-plain">${pend.map(c => `<li>${esc(c.title)} <span class="fine">· ${c.due_date ? fmtDate(c.due_date) : "no date"}</span></li>`).join("")}</ul>` : `<p class="j-empty">Nothing scheduled.</p>`}</div>
    </div>
    ${P.notes ? `<h3>Notes</h3><p>${esc(P.notes)}</p>` : ""}
-   <div class="j-fill"><h3>Contacts</h3><p>Owner: ______________________ Phone: ________________</p><p>Vet clinic: ____________________ Phone: ________________</p></div>
-   <p class="fine j-rfoot">Recorded by the owner in the Cappuccino Health Journal (cappuccino.pet). A record, not veterinary advice.</p></div>`;
+   <p class="fine j-rfoot">From the Cappuccino Pet Journal (cappuccino.pet). A record kept by the owner, not veterinary advice. In an emergency, call the vet or emergency vet above.</p></div>`;
 }
 
 /* ───────── Charts (inline SVG) ───────── */
@@ -751,9 +906,23 @@ function bind() {
   // Phones: a compact "Add" button at the top of lists that jumps to the form
   const two = $(".j-panel .j-two:not(.r)"), tf = two && two.querySelector("form[data-coll]:not([data-id])");
   if (two && tf && !two.querySelector(".j-addbtn")) { const ab = document.createElement("button"); ab.type = "button"; ab.className = "btn dark j-addbtn"; ab.textContent = "+ " + tf.querySelector("h3").textContent; ab.onclick = focusForm; two.firstElementChild.prepend(ab); }
+  app.querySelectorAll("[data-rdone]").forEach(b => b.onclick = () => run(async () => { const r = S.d.routines.find(x => String(x.id) === b.dataset.rdone); const ex = routineDone(S.d, r, today());
+    if (ex) await api("DELETE", `pets/${S.petId}/doses/${ex.id}`); else await api("POST", `pets/${S.petId}/doses`, { med_id: "r" + r.id, date: today(), slot: "routine", text: "" });
+    const y = window.scrollY; await reloadPet(); render(); window.scrollTo(0, y); }));
+  app.querySelectorAll("[data-dose]").forEach(b => b.onclick = () => run(async () => { const [mid, day, slot] = b.dataset.dose.split("|"); const m = S.d.meds.find(x => String(x.id) === mid);
+    const ex = doseFor(S.d, m, day, slot); if (ex) await api("DELETE", `pets/${S.petId}/doses/${ex.id}`); else await api("POST", `pets/${S.petId}/doses`, { med_id: mid, date: day, slot, text: "" });
+    const y = window.scrollY; await reloadPet(); render(); window.scrollTo(0, y); }));
+  app.querySelectorAll("[data-week]").forEach(b => b.onclick = () => { const n = +b.dataset.week; S.medWeek = n ? plusDays(S.medWeek || weekStart(), n) : weekStart(); const y = window.scrollY; render(); window.scrollTo(0, y); });
+  app.querySelectorAll("[data-given]").forEach(b => b.onclick = () => run(async () => { const mid = b.dataset.given; if (S.d.doses.some(x => String(x.med_id) === mid && x.slot === "dose" && x.date === today())) { toast("Already logged for today"); return; }
+    await api("POST", `pets/${S.petId}/doses`, { med_id: mid, date: today(), slot: "dose", text: "" }); const y = window.scrollY; await reloadPet(); render(); window.scrollTo(0, y); toast("Logged"); }));
+  const wn = $("#weeknote"); if (wn) wn.onchange = () => run(async () => { const ws = S.medWeek || weekStart(); const ex = S.d.doses.find(x => x.slot === "note" && x.date === ws);
+    if (ex) await api("PUT", `pets/${S.petId}/doses/${ex.id}`, { text: wn.value }); else if (wn.value.trim()) await api("POST", `pets/${S.petId}/doses`, { med_id: "", date: ws, slot: "note", text: wn.value });
+    await reloadPet(); toast("Note saved"); });
   app.querySelectorAll("[data-wunit]").forEach(b => b.onclick = () => { S.wunit = b.dataset.wunit; render(); });
   app.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { const [coll, id] = b.dataset.edit.split(":"); S.edit = { coll, id: +id }; render(); $("form[data-id]")?.scrollIntoView({ behavior: "smooth", block: "center" }); });
-  app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => run(async () => { const [coll, id] = b.dataset.del.split(":"); if (!confirm("Delete this entry?")) return; await api("DELETE", `pets/${S.petId}/${coll}/${id}`); S.edit = null; await reloadPet(); render(); toast("Deleted"); }));
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => run(async () => { const [coll, id] = b.dataset.del.split(":"); if (!confirm(coll === "meds" ? "Delete this medication and its check-off history?" : "Delete this entry?")) return; await api("DELETE", `pets/${S.petId}/${coll}/${id}`);
+    if (coll === "meds") for (const x of S.d.doses.filter(x => String(x.med_id) === id)) await api("DELETE", `pets/${S.petId}/doses/${x.id}`);
+    if (coll === "routines") for (const x of S.d.doses.filter(x => x.med_id === "r" + id)) await api("DELETE", `pets/${S.petId}/doses/${x.id}`); S.edit = null; await reloadPet(); render(); toast("Deleted"); }));
   app.querySelectorAll("[data-done]").forEach(b => b.onclick = () => run(async () => { await api("PUT", `pets/${S.petId}/care/${b.dataset.done}`, { done_date: today() }); await reloadPet(); render(); toast("Marked done"); }));
   app.querySelectorAll("[data-lab]").forEach(b => b.onclick = () => { const l = S.d.labs.find(x => x.id === +b.dataset.lab); S.labDraft = JSON.parse(JSON.stringify(l)); render(); });
   app.querySelectorAll("form[data-coll]").forEach(f => f.onsubmit = e => { e.preventDefault(); run(async () => {
@@ -806,7 +975,7 @@ function bind() {
       demo.pets = []; demo.data = {}; demo.id = 100; try { localStorage.removeItem(LS_KEY); } catch {} S.petId = null; S.d = null; S.edit = null; await loadPets(); render(); toast("Erased"); }
     if (a === "logout") { await api("POST", "auth/logout"); S.user = null; S.pets = []; S.d = null; render(); }
     if (a === "account") { S.edit = "account"; render(); }
-    if (a === "newpet") { S.edit = "newpet"; render(); }
+    if (a === "newpet") { S.edit = MODE === "local" && S.pets.length >= FREE_PETS ? "morepets" : "newpet"; render(); }
     if (a === "editpet") { S.edit = "pet"; render(); }
     if (a === "cancel") { S.edit = null; render(); }
     if (a === "delpet") { if (!confirm(`Delete ${S.d.pet.name}'s journal and everything in it? This can't be undone.`)) return; await api("DELETE", "pets/" + S.petId); S.edit = null; S.petId = null; await loadPets(); render(); toast("Deleted"); }
@@ -817,7 +986,8 @@ function bind() {
     if (a === "dellab") { if (!confirm("Delete these lab results?")) return; await api("DELETE", `pets/${S.petId}/labs/${S.labDraft.id}`); S.labDraft = null; await reloadPet(); render(); toast("Deleted"); }
     if (a === "print") { window.print(); }
     if (a === "summary") { S.view = "summary"; render(); window.scrollTo({ top: 0 }); }
-    if (a === "closesummary") { S.view = null; render(); }
+    if (a === "closesummary") { S.view = null; S.pdfNote = false; render(); }
+    if (a === "pdflocked") { S.pdfNote = true; render(); }
     if (a === "snooze") { setMeta({ snooze: Date.now() + 7 * 864e5 }); render(); }
   }));
   app.querySelectorAll("[data-rmrow]").forEach(b => b.onclick = () => { readLabForm(); S.labDraft.vals.splice(+b.dataset.rmrow, 1); render(); });

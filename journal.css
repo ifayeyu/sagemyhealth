@@ -134,3 +134,57 @@
 .j-summary .j-fill p{font-size:14px;color:var(--muted);margin:10px 0}
 @media(max-width:860px){.j-addbtn{display:inline-flex;margin:0 0 16px}}
 @media print{.j-nudge,.j-quick,.j-addbtn{display:none!important}.j-summary .j-two.r{grid-template-columns:1fr 1fr}}
+.j-vax{margin-top:4px}.j-vax a{color:var(--navy)}
+.j-tracker{margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid #efe8dc}
+.j-weeknav{display:flex;align-items:center;gap:8px;font-size:14px}
+.j-week{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin-top:6px}
+.j-week th,.j-week td{padding:8px 6px;text-align:center;border-bottom:1px solid #f1ebe1}
+.j-week thead th{font:500 11px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.j-week thead th small{display:block;font-size:12px;letter-spacing:0;color:var(--ink)}
+.j-week thead th.j-today{color:var(--espresso)}.j-week thead th.j-today small{background:var(--espresso);color:#fff1db;border-radius:999px;width:24px;margin:2px auto 0}
+.j-week td.j-medname{text-align:left}.j-week td.fine{text-align:left;white-space:nowrap}
+.j-slotname{width:34px;padding:0!important;border-bottom:3px solid #fff!important}
+.j-slotname span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 10px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#332d2f;display:inline-block;padding:10px 0}
+.s-morning .j-slotname{background:#dfe8d2}.s-afternoon .j-slotname{background:#d9e6f0}.s-evening .j-slotname{background:#e4dcef}.s-bedtime .j-slotname{background:#d6dbe6}.s-anytime .j-slotname{background:#efe6d6}
+.j-dose{width:30px;height:30px;border:1.5px solid #b9ad9c;border-radius:6px;background:#fff;cursor:pointer;font:600 16px/1 "DM Sans",sans-serif;color:#fff1db}
+.j-dose.on{background:var(--espresso);border-color:var(--espresso)}
+.j-dose:disabled{opacity:.35;cursor:default}
+.j-week td.j-off{color:#d5ccbf}
+.j-weeknote{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;margin-top:14px}
+.j-weeknote textarea{font:300 15px "DM Sans",system-ui,sans-serif;padding:10px 12px;border:1px solid #d8cfc0;border-radius:4px;width:100%;box-sizing:border-box}
+.j-lockedbtn .btn{gap:6px}
+@media(max-width:600px){.j-week td.fine{display:none}.j-week thead th:nth-child(3){display:none}.j-dose{width:26px;height:26px}}
+/* Today */
+.j-today{background:#fff1db;border-radius:10px;padding:22px 24px;margin:0 0 22px;color:var(--espresso)}
+.j-today-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.j-today .kicker{margin:0 0 6px}
+.j-today-big{font:400 34px/1.05 "Bebas Neue",sans-serif;letter-spacing:.03em;margin:0}.j-today-big b{font-weight:400;color:var(--navy)}
+.j-today-next{margin:6px 0 0;font-size:14px}
+.j-meter{width:min(280px,100%);height:10px;background:#f0dcbc;border-radius:999px;overflow:hidden}.j-meter span{display:block;height:100%;background:var(--forest);border-radius:999px;transition:width .3s}
+.j-meter-l{font-size:12px;margin:6px 0 0;text-align:right}
+.j-todo{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.j-todo li{display:grid;grid-template-columns:34px 74px 1fr auto;align-items:center;gap:10px;background:#fffaf2;border-radius:8px;padding:8px 12px;border-left:4px solid #d8cfc0}
+.j-todo li.k-meal{border-left-color:#c9a86a}.j-todo li.k-walk,.j-todo li.k-play{border-left-color:#7a9b6e}.j-todo li.k-medicine{border-left-color:var(--navy)}.j-todo li.k-overdue{border-left-color:#a3341f}.j-todo li.k-vet{border-left-color:var(--forest)}.j-todo li.k-grooming,.j-todo li.k-training{border-left-color:#9c8bb8}
+.j-todo li.done{opacity:.6}.j-todo li.done b{text-decoration:line-through}
+.j-todo-t{font:500 12px "DM Sans",sans-serif;color:var(--muted);white-space:nowrap}
+.j-todo-w b{display:block;font-weight:500}.j-todo-w small{color:var(--muted);font-size:12px}
+.j-todo-k{font:500 10px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.j-tick{width:28px;height:28px;border-radius:50%;border:1.5px solid #b9ad9c;background:#fff;cursor:pointer;color:#fff1db;font:600 15px/1 "DM Sans",sans-serif}
+.j-todo li.done .j-tick{background:var(--forest);border-color:var(--forest)}
+.j-today .j-actions{margin:10px 0 0}
+/* Contacts */
+.j-contacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:18px}
+.j-contact{border-top:4px solid var(--navy);display:flex;flex-direction:column;gap:4px}
+.j-contact.r-emergency-vet{border-top-color:#a3341f}.j-contact.r-owner{border-top-color:var(--espresso)}.j-contact.r-sitter,.j-contact.r-dog-walker{border-top-color:#7a9b6e}
+.j-contact h3{font-size:22px!important;margin:0!important}.j-contact .j-kind{margin:0}
+.j-contact dl{display:grid;grid-template-columns:62px 1fr;gap:3px 8px;margin:6px 0;font-size:13px}.j-contact dt{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}.j-contact dd{margin:0}
+.j-contact a.j-chip{text-decoration:none;display:inline-block}
+.j-contact .j-rowact{margin-top:auto;justify-content:flex-end}
+.j-formsec{font:500 11px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 10px;border-top:1px solid #efe8dc;padding-top:14px}
+/* Sitter sheet */
+.j-alert{background:#fbeadb;border-left:4px solid #a3341f;padding:8px 12px;margin:6px 0;font-size:14px;border-radius:0 6px 6px 0}
+.j-daytable .j-c{text-align:center;width:60px}.j-box{display:inline-block;width:16px;height:16px;border:1.5px solid #8a817a;border-radius:3px}
+.j-traits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}.j-traits h4{font:500 11px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:0 0 4px}.j-traits p{margin:0;font-size:14px}
+.j-contacts.sheet .j-contact{padding:12px 14px}
+@media(max-width:600px){.j-todo li{grid-template-columns:30px 1fr auto}.j-todo-t{display:none}.j-traits{grid-template-columns:1fr}.j-today-big{font-size:28px}}
+@media print{.j-sheet h3{margin-top:14px}.j-contacts.sheet{grid-template-columns:repeat(3,1fr)}}
