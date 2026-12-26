@@ -1,388 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6K2H9YW2V"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-X6K2H9YW2V');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — SageMyHealth</title>
-  <meta name="description" content="SageMyHealth is a free health calculator site built on evidence-based formulas, complete privacy, and plain language. No data stored, no sponsored results, no noise." />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://sagemyhealth.com/about.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="SageMyHealth" />
-  <meta property="og:title" content="About SageMyHealth" />
-  <meta property="og:description" content="A free health calculator site built on evidence-based formulas, complete privacy, and plain language." />
-  <meta property="og:url" content="https://sagemyhealth.com/about.html" />
-  <meta property="og:image" content="https://sagemyhealth.com/calculators/assets/sage-logo.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="About SageMyHealth" />
-  <meta name="twitter:description" content="A free health calculator site built on evidence-based formulas, complete privacy, and plain language." />
-  <meta name="twitter:image" content="https://sagemyhealth.com/calculators/assets/sage-logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --sage: #5D7A66; --sage-dark: #3D5044; --sage-mid: #86AD95;
-      --sage-light: #BED0BF; --sage-pale: #E9F2EB; --sage-off: #F3FFF6;
-      --data: #6F9AC5; --data-pale: #E4EAF4;
-      --warm: #B99D8B; --warm-pale: #F4EFEE;
-      --violet: #A496C8; --violet-pale: #EBE6F6;
-      --text-dark: #1E2A23; --text-mid: #4A5C52; --text-light: #7A908A;
-      --white: #FFFFFF; --bg: #FAFDF9; --border: #D8E8DC; --border-mid: #BED0BF;
-      --shadow-xs: 0 1px 3px rgba(61,80,68,0.05); --shadow-sm: 0 2px 10px rgba(61,80,68,0.08);
-      --shadow-md: 0 4px 24px rgba(61,80,68,0.12); --shadow-lg: 0 8px 40px rgba(61,80,68,0.16);
-      --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 100px;
-    }
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-dark); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Cappuccino</title>
+<meta name="claude:search" content="Cappuccino, a dog health and lifestyle magazine website. Readers browse articles on vaccines, nutrition, senior care, boarding, breeds and shopping guides. Forest-green header with a centered wordmark and golden-hour dog photography. A pet blog in the style of an editorial magazine.">
+<meta name="description" content="Cappuccino is a dog health and lifestyle magazine with plain-English guides and stories for dog owners.">
 
-    /* ── NAV ── */
-    .site-nav { position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
-    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 28px; height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-    .nav-logo { display: flex; align-items: center; flex-shrink: 0; }
-    .nav-logo img { height: 47px; width: auto; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; flex: 1; justify-content: center; }
-    .nav-links a { color: var(--text-mid); font-size: 15px; font-weight: 500; transition: color .2s; letter-spacing: -0.1px; }
-    .nav-links a:hover { color: var(--sage); }
-    .nav-cta { background: var(--sage-dark); color: #fff; border: none; padding: 10px 22px; border-radius: var(--r-full); font-size: 14px; font-weight: 600; transition: background .2s, transform .15s; white-space: nowrap; letter-spacing: -0.1px; display: inline-block; cursor: pointer; }
-    .nav-cta:hover { background: var(--sage); transform: translateY(-1px); }
-
-    /* ── PAGE HERO ── */
-    .page-hero { background: linear-gradient(150deg, var(--sage-pale) 0%, var(--sage-off) 100%); padding: 72px 24px 80px; text-align: center; }
-    .page-hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); margin-bottom: 16px; }
-    .page-hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; color: var(--text-dark); letter-spacing: -2px; line-height: 1.1; margin-bottom: 20px; }
-    .page-hero h1 em { font-style: normal; color: var(--sage); }
-    .page-hero p { font-size: 17px; color: var(--text-mid); max-width: 600px; margin: 0 auto; line-height: 1.75; font-weight: 400; }
-
-    /* ── CONTAINER ── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
-    .container-narrow { max-width: 760px; margin: 0 auto; padding: 0 28px; }
-
-    /* ── MISSION ── */
-    .mission-section { padding: 80px 0; background: var(--white); }
-    .mission-lead { font-size: 22px; color: var(--text-dark); line-height: 1.7; font-weight: 400; margin-bottom: 28px; }
-    .mission-lead strong { color: var(--sage); font-weight: 700; }
-    .mission-body { font-size: 16px; color: var(--text-mid); line-height: 1.85; }
-    .mission-body p + p { margin-top: 18px; }
-
-    /* ── PILLARS ── */
-    .pillars-section { background: var(--sage-pale); padding: 80px 0; }
-    .pillars-header { text-align: center; margin-bottom: 56px; }
-    .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); margin-bottom: 10px; }
-    .section-title { font-size: clamp(26px, 4vw, 38px); font-weight: 700; color: var(--text-dark); letter-spacing: -1px; line-height: 1.2; }
-    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .pillar { background: var(--white); border-radius: var(--r-xl); padding: 36px 32px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
-    .pillar-icon { width: 56px; height: 56px; background: var(--sage-pale); border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px; }
-    .pillar h3 { font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; letter-spacing: -0.3px; }
-    .pillar p { font-size: 14px; color: var(--text-mid); line-height: 1.75; }
-
-    /* ── HOW IT WORKS ── */
-    .how-section { padding: 80px 0; background: var(--white); }
-    .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-    .how-text h2 { font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; color: var(--text-dark); letter-spacing: -1px; margin-bottom: 20px; line-height: 1.2; }
-    .how-text p { font-size: 15px; color: var(--text-mid); line-height: 1.85; margin-bottom: 16px; font-weight: 400; }
-    .how-steps { display: flex; flex-direction: column; gap: 20px; }
-    .how-step { display: flex; gap: 18px; align-items: flex-start; }
-    .how-step-num { width: 36px; height: 36px; background: var(--sage-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; margin-top: 2px; box-shadow: 0 4px 12px rgba(61,80,68,0.25); }
-    .how-step-text strong { display: block; font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
-    .how-step-text span { font-size: 13px; color: var(--text-mid); line-height: 1.65; }
-
-    /* ── COMMITMENT ── */
-    .commitment-section { background: var(--sage-pale); padding: 80px 0; }
-    .commitment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
-    .commitment-item { background: var(--white); border-radius: var(--r-lg); padding: 28px; display: flex; gap: 18px; align-items: flex-start; border: 1px solid var(--border); }
-    .commitment-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
-    .commitment-item h4 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; letter-spacing: -0.2px; }
-    .commitment-item p { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
-
-    /* ── CONTACT STRIP ── */
-    .contact-strip { padding: 64px 0; text-align: center; background: var(--white); }
-    .contact-strip h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; color: var(--text-dark); margin-bottom: 12px; letter-spacing: -0.8px; }
-    .contact-strip p { font-size: 15px; color: var(--text-mid); margin-bottom: 28px; }
-    .contact-link { display: inline-flex; align-items: center; gap: 8px; background: var(--sage-dark); color: white; padding: 13px 28px; border-radius: var(--r-full); font-size: 15px; font-weight: 600; transition: background .2s, transform .15s; }
-    .contact-link:hover { background: var(--sage); transform: translateY(-1px); }
-
-    /* ── FOOTER ── */
-    .site-footer { background: var(--sage-dark); color: rgba(255,255,255,0.5); padding: 56px 0 0; }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
-    .footer-logo-wrap { display: flex; align-items: center; margin-bottom: 14px; }
-    .footer-brand p { font-size: 14px; line-height: 1.75; max-width: 260px; color: rgba(255,255,255,0.45); font-weight: 400; }
-    .footer-col h5 { color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 10px; }
-    .footer-col a { font-size: 14px; color: rgba(255,255,255,0.45); transition: color .2s; font-weight: 400; }
-    .footer-col a:hover { color: rgba(255,255,255,0.9); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 24px 0; display: flex; flex-direction: column; gap: 6px; }
-    .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,0.28); line-height: 1.7; }
-    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.28); }
-
-    /* ── HAMBURGER ── */
-    .nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; padding: 8px; border-radius: 10px; cursor: pointer; transition: background .15s; flex-shrink: 0; }
-    .nav-hamburger:hover { background: var(--sage-pale); }
-    .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: all .2s; }
-
-    /* ── MOBILE DRAWER ── */
-    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; }
-    .mobile-menu.open { display: block; }
-    .mobile-overlay { position: absolute; inset: 0; background: rgba(30,42,35,.5); backdrop-filter: blur(4px); }
-    .mobile-drawer { position: absolute; top: 0; right: 0; width: min(300px, 84vw); height: 100%; background: var(--white); display: flex; flex-direction: column; box-shadow: -4px 0 48px rgba(0,0,0,.18); animation: drawerIn .22s cubic-bezier(.22,.61,.36,1); }
-    @keyframes drawerIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
-    .mobile-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 16px; border-bottom: 1px solid var(--border); }
-    .mobile-drawer-logo { font-size: 15px; font-weight: 700; color: var(--text-dark); }
-    .mobile-close { background: none; border: none; font-size: 20px; padding: 4px 8px; cursor: pointer; color: var(--text-light); border-radius: 8px; line-height: 1; transition: background .15s; }
-    .mobile-close:hover { background: var(--sage-pale); }
-    .mobile-nav-links { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
-    .mobile-nav-link { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: var(--r); font-size: 16px; font-weight: 600; color: var(--text-dark); text-decoration: none; transition: background .15s, color .15s; }
-    .mobile-nav-link:hover { background: var(--sage-pale); color: var(--sage); }
-    .mobile-link-icon { width: 40px; height: 40px; background: var(--sage-pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-    .mobile-browse-btn { display: block; margin: 0 12px 20px; padding: 14px; background: var(--sage-dark); color: #fff; border-radius: var(--r-full); font-size: 15px; font-weight: 700; text-align: center; text-decoration: none; transition: background .15s; }
-    .mobile-browse-btn:hover { background: var(--sage); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) { .pillars-grid { grid-template-columns: 1fr; } .how-grid { grid-template-columns: 1fr; gap: 40px; } .commitment-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
-    @media (max-width: 660px) { .nav-links { display: none; } .nav-hamburger { display: flex !important; } .nav-cta { display: none; } }
-    @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } .page-hero { padding: 52px 20px 60px; } }
-  
-/* Nav bar matches footer background */
-.site-nav{background:var(--sage-dark);border-bottom:1px solid rgba(255,255,255,.12)}
-.nav-links a,.nav-links a.active{color:#fff}
-.nav-links a:hover{color:rgba(255,255,255,.75)}
-.nav-cta{background:#fff;color:var(--sage-dark)}
-.nav-cta:hover{background:rgba(255,255,255,.88)}
-.nav-hamburger span{background:#fff}
-.nav-hamburger:hover{background:rgba(255,255,255,.12)}
-</style>
+<link rel="canonical" href="https://cappuccino.pet/about">
+<meta property="og:site_name" content="Cappuccino">
+<meta property="og:title" content="About | Cappuccino">
+<meta property="og:description" content="Cappuccino is a dog health and lifestyle magazine with plain-English guides and stories for dog owners.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cappuccino.pet/about">
+<meta property="og:image" content="https://cappuccino.pet/Images/about-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3fa2fc0d">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c14d089b5d454776a1342657e92c1aa4"}'></script>
 </head>
 <body>
-
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="SageMyHealth home">
-      <img src="calculators/assets/sage-logo-footer.png" alt="SageMyHealth" />
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html#categories">Calculators</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="blog.html">Health Guides</a></li>
-    </ul>
-    <a href="index.html#categories" class="nav-cta">Browse All</a>
-    <button class="nav-hamburger" id="nav-hamburger"
-            onclick="openMobileMenu()" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
-  <div class="mobile-drawer">
-    <div class="mobile-drawer-head">
-      <span class="mobile-drawer-logo">SageMyHealth</span>
-      <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Close menu">&#x2715;</button>
-    </div>
-    <nav class="mobile-nav-links">
-      <a href="index.html#categories" class="mobile-nav-link" onclick="closeMobileMenu()">
-        <span class="mobile-link-icon">🧮</span>Calculators
-      </a>
-      <a href="about.html" class="mobile-nav-link" onclick="closeMobileMenu()">
-        <span class="mobile-link-icon">🌿</span>About
-      </a>
-      <a href="blog.html" class="mobile-nav-link" onclick="closeMobileMenu()">
-        <span class="mobile-link-icon">📖</span>Health Guides
-      </a>
-    </nav>
-    <a href="index.html#categories" class="mobile-browse-btn" onclick="closeMobileMenu()">Browse All Calculators →</a>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<button class="icon-btn search-btn" aria-label="Search" aria-controls="search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<nav class="nav" aria-label="Primary left"><a href="health-care.html">Health & Care</a><a href="nutrition.html">Nutrition</a><a href="lifestyle.html">Lifestyle</a></nav>
+<a class="logo" href="index.html" aria-label="Cappuccino home">Cappuccino</a>
+<nav class="nav right" aria-label="Primary right"><a href="breeds/index.html">Breeds</a><a href="shopping-guide.html">Shopping Guide</a><a href="journal.html">Health Journal</a></nav>
+<button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div>
+<div class="search-panel" id="search-panel" hidden><div class="wrap"><label class="sr" for="q">Search Cappuccino</label><input id="q" type="search" placeholder="Search articles, e.g. vaccines, senior, allergy" autocomplete="off"><ul class="results" aria-live="polite"></ul></div></div>
+<nav class="mobile-nav" id="mnav" aria-label="Mobile"><a href="health-care.html">Health & Care</a><a href="nutrition.html">Nutrition</a><a href="lifestyle.html">Lifestyle</a><a href="breeds/index.html">Breeds</a><a href="shopping-guide.html">Shopping Guide</a><a href="journal.html">Health Journal</a><a href="contact.html">Contact</a></nav>
+</header>
+<main id="main">
+<section class="hero hub banner light right" style="--r:2334/812;--mbg:#e58b36;--mimg:url('Images/about-banner-m.jpg?v=d88ea8db');background-image:url('Images/about-banner.jpg?v=b61772c8');background-position:right center" role="img" aria-label="A golden Labrador looking up against an orange background">
+<div class="wrap"><div class="copy"><p class="kicker">About</p><h1>Notice the small things. <span>Ask better questions.</span></h1></div></div></section>
+<div class="prose">
+<p>Cappuccino is a dog health and lifestyle magazine for owners who want clear, trustworthy answers without the scare tactics or the sales pitch.</p>
 
-<section class="page-hero">
-  <p class="page-hero-eyebrow">About Us</p>
-  <h1>Health answers that actually<br><em>make sense</em></h1>
-  <p>SageMyHealth exists because health information should be accessible, honest, and human — not buried in clinical language or muddied by sponsored results.</p>
-</section>
+<h2>Why Cappuccino exists</h2>
+<p>Leo Cappuccino was a bundle of energy and the gentlest, sweetest soul I’ve ever known. He greeted every human like an old friend, trusted most dogs, ran full-tilt at life. We did what most people do: took him to the vet once a year, watched him grow up, celebrated his birthdays, told ourselves he’d be with us forever. He was healthy. He was happy. He was ours.</p>
+<p>Then, in the space of a single visit, that whole life came apart. Osteosarcoma. An aggressive, unforgiving bone cancer that gave us months where we thought we had years. We dove in: read every paper, chased every treatment, called every specialist at every hour we could reach one. Leo turned eight. A few weeks later, he was gone. He took his last breath in my arms.</p>
+<p>Cappuccino exists because of him. Between the annual vet visit and the emergency room visit lives a long, quiet middle, where small changes accumulate and where the difference between catching something early and catching it too late is often decided in silence. Leo deserved someone paying attention in that middle. Every dog does.</p>
+<p>That’s what this magazine is for: helping you know what’s normal for your dog, notice small changes early, and walk into the vet with better questions.</p>
+<p class="meta">In memory of Leo Cappuccino · Feb 23, 2018 – Mar 7, 2026</p>
 
-<section class="mission-section">
-  <div class="container-narrow">
-    <p class="mission-lead">We believe that understanding your own body is <strong>a right, not a privilege.</strong></p>
-    <div class="mission-body">
-      <p>Most health calculators online are either too clinical to be useful, too ad-heavy to be trusted, or too vague to be actionable. SageMyHealth was built as a direct response to that — a space where anyone can get a clear, evidence-based answer to a real question about their health, without having to wade through pop-ups, sponsored content, or medical jargon.</p>
-      <p>Every calculator on this site is built on established scientific formulas — the same ones used by clinicians, researchers, and health professionals. We explain what the formulas are, where they come from, and what the results mean in plain language. Not dumbed down. Just human.</p>
-      <p>We cover the full spectrum of health — body composition, cardiovascular fitness, nutrition, sleep, mental wellbeing, women's health, respiratory health, and more. Because health isn't one thing. It's everything, all at once, and you deserve tools that reflect that.</p>
-    </div>
-  </div>
-</section>
+<h2>What we publish</h2>
+<ul>
+<li><strong>Health & Care:</strong> vaccines, check-ups, senior care, and the signs worth a call to your vet</li>
+<li><strong>Nutrition:</strong> labels, allergies, weight, and feeding at every life stage</li>
+<li><strong>Lifestyle:</strong> daycare, boarding, travel, and daily routines</li>
+<li><strong>Breeds:</strong> breed-specific health guides</li>
+<li><strong>Shopping Guide:</strong> practical gear picks chosen for safety and durability</li>
+</ul>
 
-<section class="pillars-section">
-  <div class="container">
-    <div class="pillars-header">
-      <p class="section-eyebrow">Our principles</p>
-      <h2 class="section-title">Built on three things we won't compromise</h2>
-    </div>
-    <div class="pillars-grid">
-      <div class="pillar">
-        <div class="pillar-icon">🔬</div>
-        <h3>Evidence-based formulas</h3>
-        <p>Every calculation on SageMyHealth uses established medical and scientific formulas — Mifflin-St Jeor, Knudson, Harris-Benedict, NSF guidelines, and more. We cite our sources, we explain the science, and we never invent our own numbers. If a formula has been validated by research, we use it. If it hasn't, we don't.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">🔒</div>
-        <h3>Complete privacy by design</h3>
-        <p>We don't store your health data. Ever. Every calculation you run happens entirely within your own browser — nothing is sent to a server, logged to a database, or associated with your identity. Health information is personal. We treat it that way. No accounts, no tracking, no profiles built from your inputs.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">💬</div>
-        <h3>Plain language, always</h3>
-        <p>A result you don't understand isn't a result. Every calculator on this site explains what your number means, what the research says, and what (if anything) you might consider doing about it. Warm, direct, and never condescending — like a knowledgeable friend who happens to know the science.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<h2>How we work</h2>
+<p>Health articles are written to be reviewed by a licensed veterinarian before we mark them vet-reviewed, and each one says who reviewed it and when. We cite veterinary guidelines and peer-reviewed research, avoid diagnosis language, and include a “When to call your vet” box. Read our full <a href="editorial-policy.html">Editorial Policy</a>.</p>
+<p>Cappuccino is free to read and supported by advertising and affiliate links. That never decides what we recommend. See our <a href="affiliate-disclosure.html">Affiliate Disclosure</a>.</p>
 
-<section class="how-section">
-  <div class="container">
-    <div class="how-grid">
-      <div class="how-text">
-        <h2>How SageMyHealth works</h2>
-        <p>There's nothing complicated under the hood. Our calculators are self-contained tools — no accounts, no subscriptions, no apps to download. Open a calculator, enter your information, get your answer. That's it.</p>
-        <p>We've designed each calculator to give you three things: a clear result, the context to understand it, and related tools if you want to go deeper.</p>
-      </div>
-      <div class="how-steps">
-        <div class="how-step">
-          <div class="how-step-num">1</div>
-          <div class="how-step-text"><strong>Choose a calculator</strong><span>Browse by category or search for what you need. 62 calculators at launch, more added regularly.</span></div>
-        </div>
-        <div class="how-step">
-          <div class="how-step-num">2</div>
-          <div class="how-step-text"><strong>Enter your details</strong><span>Your inputs stay in your browser. Nothing is stored, transmitted, or tracked.</span></div>
-        </div>
-        <div class="how-step">
-          <div class="how-step-num">3</div>
-          <div class="how-step-text"><strong>Get a clear result</strong><span>Your result includes context, a plain-English explanation, and suggestions for what to do next.</span></div>
-        </div>
-        <div class="how-step">
-          <div class="how-step-num">4</div>
-          <div class="how-step-text"><strong>Go deeper if you want to</strong><span>Each calculator links to related tools and guides so you can build a fuller picture of your health.</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<h2>What’s next</h2>
+<p>We’re building a free online health journal where you can keep your dog’s vaccines, medications, food likes and allergies, behavior notes, and boarding records in one place. It will organize information. It won’t diagnose. <a href="index.html#waitlist">Join the waitlist</a>.</p>
 
-<section class="commitment-section">
-  <div class="container">
-    <div class="pillars-header">
-      <p class="section-eyebrow">Our commitments</p>
-      <h2 class="section-title">What you can always expect from us</h2>
-    </div>
-    <div class="commitment-grid">
-      <div class="commitment-item">
-        <div class="commitment-icon">🚫</div>
-        <div><h4>No sponsored health advice</h4><p>Our calculator results and health guidance are never influenced by sponsors or advertisers. We will never change what a formula tells you based on who's paying. Any future commercial partnerships will always be clearly disclosed and kept separate from our health tools.</p></div>
-      </div>
-      <div class="commitment-item">
-        <div class="commitment-icon">🌿</div>
-        <div><h4>Health-only focus</h4><p>This site covers health and nothing else. No finance calculators, no random tools, no pivot to lifestyle content. Everything here is about your body and wellbeing — nothing else.</p></div>
-      </div>
-      <div class="commitment-item">
-        <div class="commitment-icon">📖</div>
-        <div><h4>Transparent sources</h4><p>Every calculator includes an About section that explains the formula used, where it comes from, and its known limitations. We show our working.</p></div>
-      </div>
-      <div class="commitment-item">
-        <div class="commitment-icon">⚕️</div>
-        <div><h4>Honest about our limits</h4><p>Calculators are tools, not diagnoses. We always tell you when a result warrants professional attention, and we never overstate what a formula can tell you.</p></div>
-      </div>
-      <div class="commitment-item">
-        <div class="commitment-icon">♾️</div>
-        <div><h4>Always free</h4><p>Every calculator on SageMyHealth is free, and will remain free. Access to health information should not depend on ability to pay.</p></div>
-      </div>
-      <div class="commitment-item">
-        <div class="commitment-icon">🔄</div>
-        <div><h4>Kept up to date</h4><p>Medical guidelines evolve. When the evidence changes, our calculators change with it. We review and update formulas when clinical guidance is updated.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact-strip">
-  <div class="container-narrow">
-    <h2>Questions, corrections, or feedback?</h2>
-    <p>If you've found an error in a calculator, have a suggestion for a new tool, or simply want to get in touch — we'd love to hear from you.</p>
-    <a href="mailto:hello@sagemyhealth.com" class="contact-link">
-      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="white" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke="white" stroke-width="2"/></svg>
-      hello@sagemyhealth.com
-    </a>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo-wrap">
-          <img src="calculators/assets/sage-logo-footer.png" alt="SageMyHealth" style="height:37px;width:auto;object-fit:contain;" />
-        </div>
-        <p>Health is lifelong. So is the practice of knowing your numbers. Precise tools, clear answers — every day.</p>
-      </div>
-      <div class="footer-col">
-        <h5>Calculators</h5>
-        <ul>
-          <li><a href="calculators/bmi.html">BMI</a></li>
-          <li><a href="calculators/tdee.html">Daily Calories</a></li>
-          <li><a href="calculators/heart-rate.html">Heart Rate Zones</a></li>
-          <li><a href="calculators/blood-glucose.html">Blood Glucose</a></li>
-          <li><a href="calculators/anxiety-score.html">Anxiety Score</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>More Tools</h5>
-        <ul>
-          <li><a href="calculators/brain-fatigue.html">Brain Fatigue</a></li>
-          <li><a href="calculators/sleep-need.html">Sleep Need</a></li>
-          <li><a href="calculators/biological-age.html">Biological Age</a></li>
-          <li><a href="calculators/lung-capacity.html">Lung Capacity</a></li>
-          <li><a href="calculators/iron-deficiency.html">Iron Deficiency</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Info</h5>
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="blog.html">Health Guides</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Use</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p class="footer-disclaimer"><strong style="color:rgba(255,255,255,0.4)">Medical Disclaimer:</strong> SageMyHealth calculators are for informational purposes only and are not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider with questions about your health.</p>
-      <p class="footer-copy">© 2025 SageMyHealth.com — All rights reserved.</p>
-    </div>
-  </div>
+<h2>Who we are</h2>
+<p>Cappuccino was founded by Faye Livia, a writer and product designer based in New York City.</p>
+<p>Questions, corrections, or ideas? <a href="contact.html">Get in touch</a>.</p>
+</div></main>
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="index.html">Cappuccino</a><p>Clear, honest notes for everyday dog health, care, and living well together.</p></div>
+<div><h4>Read</h4><ul><li><a href="health-care.html">Health &amp; Care</a></li><li><a href="nutrition.html">Nutrition</a></li><li><a href="lifestyle.html">Lifestyle</a></li><li><a href="breeds/index.html">Breeds</a></li><li><a href="shopping-guide.html">Shopping Guide</a></li><li><a href="journal.html">Health Journal</a></li><li><a href="membership.html">Membership</a></li></ul></div>
+<div><h4>About</h4><ul><li><a href="about.html">About Cappuccino</a></li><li><a href="editorial-policy.html">Editorial Policy</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="medical-disclaimer.html">Medical Disclaimer</a></li></ul></div>
+</div>
+<div class="foot-disc">
+<p>Cappuccino is reader-supported. Some links are affiliate links, and we may earn a commission at no extra cost to you. <a href="affiliate-disclosure.html">Learn more</a>.</p>
+<p>Content is for general information only and is not a substitute for advice from your veterinarian. In an emergency, contact your vet or nearest emergency animal hospital.</p>
+<p>© 2027 Cappuccino. All rights reserved.</p>
+</div>
+</div>
 </footer>
-
 <script>
-  function openMobileMenu() {
-    document.getElementById('mobile-menu').classList.add('open');
-    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMobileMenu() {
-    document.getElementById('mobile-menu').classList.remove('open');
-    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMobileMenu(); });
+{
+const IDX=[{"t": "How to Keep a Dog Health Journal (and Why Your Vet Will Thank You)", "u": "dog-health-journal.html", "c": "Health & Care", "k": "Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track. A journal records your dog’s normal, so changes stand out early. Track five basics: weight, appetite, water, stool, and energy. Add sleeping breathing rate for seniors and dogs with heart concerns. Log every food change, medication, vaccine, and boarding stay with dates. Bring it to every vet visit. Patterns with dates help your vet more than memory. \n Dogs can’t tell us when something feels different. They show it in small ways: half a bowl left at dinner, an extra trip to the water dish, a slower climb up the stairs. One day, these things are easy to miss. Over three weeks they form a pattern, and patterns are what your veterinarian needs. \n A dog health journal is simply a dated record of your dog’s normal and of anything that changes. It doesn’t replace a vet. It makes every vet visit more useful. \n\n Why a journal helps \n \n  It defines “normal.”  You can’t notice a change in thirst if you never knew how much your dog usually drinks. \n  Memory is unreliable.  “When did the scratching start?” is hard to answer in an exam room. A dated note answers it in seconds. \n  It connects causes.  New treats on Monday, soft stool on Wednesday. Written down, the link is obvious. \n  It travels.  Boarding staff, pet sitters, and emergency clinics all work better with a one-page summary. \n \n\n Start with a one-page baseline \n Write this once, then update it when something changes. \n  \n  Baseline item  What to write down  \n  Basics  Name, breed or mix, date of birth (or estimated age), sex, spayed or neutered, microchip number  \n  Weight  Current weight and date. Weigh on the same scale each time.  \n  Food  Brand, formula, amount per meal, meals per day, treats and chews  \n  Medications and preventives  Name, dose, schedule, prescribing vet, start date  \n  Vaccines  Each vaccine, date given, and due date (copy from your vet’s records)  \n"}, {"t": "Dog Vaccine Schedule, Explained: Puppies, Adults, and Seniors", "u": "dog-vaccine-schedule.html", "c": "Health & Care", "k": "Core versus lifestyle vaccines, why puppies need a series, and how often adult dogs need boosters, in plain English. Core vaccines are recommended for every dog. Lifestyle (noncore) vaccines depend on where your dog lives and what it does. Puppies get a series of shots a few weeks apart, finishing at 16 weeks or older. After the first-year booster, many core vaccines are given every three years. Others, like leptospirosis, are yearly. Your vet tailors the schedule to your dog. This guide helps you ask good questions. \n Vaccines are one of the simplest, most effective ways to protect your dog. The schedule can still feel confusing: some shots are yearly, some every three years, and boarding facilities ask for others. This guide explains how it fits together so you can have a clear conversation with your vet. \n\n Core and lifestyle vaccines \n The American Animal Hospital Association (AAHA) publishes vaccination guidelines that many US veterinarians follow. They sort vaccines into two groups. \n  Core vaccines  are recommended for every dog because the diseases are widespread, serious, or can spread to people: \n \n  Distemper  \n  Adenovirus  (protects against infectious canine hepatitis) \n  Parvovirus  \n  Parainfluenza  (often included in the same combination shot) \n  Rabies  (also required by law in most of the US) \n  Leptospirosis , which AAHA added as a recommended core vaccine for all dogs in its 2024 update \n \n Distemper, adenovirus, parvovirus, and parainfluenza are usually given together in one combination shot. You may see it written as DAPP, DHPP, or DA2PP on your records. \n  Lifestyle (noncore) vaccines  depend on your dog’s risk: \n \n  Bordetella  (a common cause of “kennel cough”): often required for boarding, daycare, grooming, and training classes \n  Canine influenza:  for dogs in group settings or areas with outbreaks \n  Lyme disease:  for dogs in areas where Lyme-carrying ticks are common \n  Rattlesnake toxoid:  considered in some regions \n \n\n Why puppies need a series of shots \n"}, {"t": "Dog Food Allergy vs. Food Intolerance: What’s the Difference?", "u": "dog-food-allergy-vs-intolerance.html", "c": "Nutrition", "k": "One involves the immune system and often shows up as itchy skin. The other usually upsets the stomach. Here’s how vets tell them apart. A food allergy is an immune reaction. A food intolerance is not. Food allergies in dogs often show up as itchy skin, paws, and ears, or as repeat ear infections. The most commonly reported triggers are proteins such as beef, dairy, and chicken, not grains. The reliable way to diagnose a food allergy is a vet-guided elimination diet. Blood, saliva, and hair tests are not reliable. \n “My dog is allergic to chicken” is one of the most common things owners say, and sometimes it’s true. Often, though, what’s happening is something different, and the difference changes what you should do next. \n\n The short answer \n  \n    Food allergy  Food intolerance  \n  What’s happening  The immune system overreacts to an ingredient, usually a protein  The gut has trouble with a food. The immune system isn’t involved.  \n  Typical signs  Itchy skin, licking or chewing paws, ear infections, sometimes stomach upset  Gas, loose stool, vomiting, belly discomfort  \n  Amount needed  Even small amounts can trigger it  Often depends on how much was eaten  \n  Common examples  Beef, dairy, chicken, wheat  Rich or fatty food, sudden diet changes, dairy  \n  \n\n What a food allergy looks like \n Vets call it a cutaneous adverse food reaction, because in dogs it most often shows up in the skin. Common signs include: \n \n Itching that doesn’t follow the seasons \n Licking or chewing the paws \n Itchy ears or ear infections that keep coming back \n Itching around the face, armpits, belly, or rear \n Sometimes, loose stool or more frequent bowel movements \n \n Many other conditions cause the same signs, including environmental allergies (pollen, dust mites), fleas, and skin infections. That overlap is why food allergy can’t be confirmed by symptoms alone. \n\n The most common triggers \n A 2016 review of published studies, in  BMC Veterinary Research , found that the food allergens reported most ofte"}, {"t": "How to Prepare Your Dog for Boarding or Daycare", "u": "prepare-dog-for-boarding-daycare.html", "c": "Lifestyle", "k": "Vaccines to schedule early, the trial day most owners skip, and a packing list that makes drop-off calm for everyone. Book vaccines two or more weeks before the stay. Many facilities require rabies, DAPP, and Bordetella. Do a trial day or overnight first, especially for a first stay. Pack your dog’s own food, pre-portioned, to avoid a sudden diet change. Watch for coughing in the two weeks after pickup. \n A good boarding stay or daycare day starts weeks before drop-off. A little preparation means fewer surprises at check-in, a calmer dog, and less worry for you. \n\n Three to four weeks before \n Check vaccine requirements \n Each facility sets its own rules, so ask for their list in writing. Most require some or all of: \n \n  Rabies  \n  DAPP or DHPP  (the distemper and parvovirus combination shot) \n  Bordetella  (for kennel cough) \n Sometimes  canine influenza , a recent fecal test, and proof of flea and tick prevention \n \n Many facilities want vaccines given a week or more before the first visit so they have time to work. Canine influenza needs two doses a few weeks apart. Book your vet appointment early. Our  vaccine guide  explains what each one does. \n Tour the facility \n Ask to see where dogs sleep and play. Questions worth asking: \n \n How are dogs grouped by size and play style? \n What is the staff-to-dog ratio during group play? \n Is someone on site overnight? \n Which vet do you use in an emergency, and how will you reach me? \n Can you give medications, and how do you record them? \n \n\n One to two weeks before \n Do a trial run \n Most good daycares require a temperament evaluation. For boarding, a half-day or single overnight before a long trip lets your dog learn that you come back. It also lets staff learn your dog. \n Update ID \n Make sure the microchip is registered with your current phone number, and that your dog’s collar tag is readable. \n Write a one-page care sheet "}, {"t": "Senior Dog Basics: When Your Dog Becomes a Senior and What Changes", "u": "senior-dog-care-basics.html", "c": "Health & Care", "k": "Big dogs can be seniors at 7, small dogs closer to 12. Here’s what to watch for, what to ask your vet, and easy changes at home. AAHA defines a senior dog as one in the last 25% of its expected lifespan, so the age depends on size and breed. Senior dogs should see the vet about every six months, even if they seem healthy. Watch for changes in thirst, weight, mobility, sleep, and behavior. They’re often the first signs of a problem. Small changes at home, like rugs, ramps, and night lights, make a big difference. \n “Old age is not a disease” is a saying among vets. Getting older does bring changes, though, and catching them early often means more good years. Here’s how to know when your dog has become a senior and what to do about it. \n\n When is a dog a senior? \n There’s no single birthday. AAHA defines a senior dog as one in the last 25% of its estimated lifespan. Because smaller dogs tend to live longer: \n \n  Small breeds  may not be seniors until around 12 years old. \n  Large and giant breeds  can reach senior status as early as 7 to 8. \n \n Mixed breeds fall somewhere in between. Your vet can help you place your dog. \n\n Vet visits: twice a year \n AAHA recommends that senior dogs see their veterinarian every six months, even when they look healthy. Dogs age faster than we do, so six months can bring real change. A senior visit usually includes: \n \n A nose-to-tail physical exam, including a look at teeth and gums \n Weight and body condition \n Lab work such as blood and urine tests, which can find problems before signs show \n Questions about mobility, behavior, sleep, appetite, and thirst \n Parasite prevention, testing, and vaccines \n \n Bring notes. Your observations at home are some of the most useful information your vet gets. A  dog health journal  makes this easy. \n\n Common changes to watch for \n Stiffness and mobility \n Arthritis is one of the most common conditions in older dogs, and early treatment can help. Watch for slowness getting up, hesitating at stairs or the car, laggin"}, {"t": "Health & Care", "u": "health-care.html", "c": "Section", "k": "Vaccines, check-ups, senior care, and the everyday signs worth noticing."}, {"t": "Nutrition", "u": "nutrition.html", "c": "Section", "k": "Food labels, allergies, weight, and feeding at every life stage, explained without fads or miracle claims."}, {"t": "Lifestyle", "u": "lifestyle.html", "c": "Section", "k": "Daycare, boarding, travel, routines, and the small rituals of a good life with a dog."}, {"t": "Breeds", "u": "breeds/index.html", "c": "Section", "k": "Breed-by-breed health guides: what each breed is prone to, what to screen for, and questions to ask a breeder or your vet."}, {"t": "Shopping Guide", "u": "shopping-guide.html", "c": "Section", "k": "Practical gear picks chosen for safety, fit, and durability. We never recommend supplements or medications with health claims."}, {"t": "About Cappuccino", "u": "about.html", "c": "About", "k": "About Cappuccino"}, {"t": "Editorial Policy", "u": "editorial-policy.html", "c": "About", "k": "Editorial Policy"}, {"t": "Privacy Policy", "u": "privacy-policy.html", "c": "About", "k": "Privacy Policy"}, {"t": "Affiliate Disclosure", "u": "affiliate-disclosure.html", "c": "About", "k": "Affiliate Disclosure"}, {"t": "Medical Disclaimer", "u": "medical-disclaimer.html", "c": "About", "k": "Medical Disclaimer"}, {"t": "Contact", "u": "contact.html", "c": "About", "k": "Contact"}, {"t": "Labrador Retriever", "u": "breeds/labrador-retriever.html", "c": "Breed", "k": "Lab Sporting Friendly, eager, and endlessly food-motivated, the Lab is a family dog that also loves a job. Hip dysplasia Elbow dysplasia Weight gain Exercise-induced collapse Cruciate ligament tears Ear infections"}, {"t": "Golden Retriever", "u": "breeds/golden-retriever.html", "c": "Breed", "k": "Golden Sporting Gentle, devoted, and famously patient, the Golden is one of the easiest family dogs to love. Higher cancer risk Hemangiosarcoma Lymphoma Hip dysplasia Elbow dysplasia Allergic skin disease Hypothyroidism"}, {"t": "German Shepherd", "u": "breeds/german-shepherd.html", "c": "Breed", "k": "GSD, Alsatian Herding Confident, loyal, and highly trainable, the German Shepherd thrives with a job and a clear routine. Hip dysplasia Elbow dysplasia Degenerative myelopathy Bloat (GDV) Hemangiosarcoma Allergic skin disease"}, {"t": "German Shorthaired Pointer", "u": "breeds/german-shorthaired-pointer.html", "c": "Breed", "k": "GSP Sporting A tireless, versatile bird dog that wants to run, swim, and work beside you all day. Hip dysplasia Bloat (GDV) Eyelid problems Lymphoma"}, {"t": "Great Dane", "u": "breeds/great-dane.html", "c": "Breed", "k": " Working A gentle giant: dignified, friendly, and much calmer than his size suggests. Bloat (GDV) Dilated cardiomyopathy Osteosarcoma Hip dysplasia Wobbler syndrome Hypothyroidism"}, {"t": "Great Pyrenees", "u": "breeds/great-pyrenees.html", "c": "Breed", "k": "Pyr, Pyrenean Mountain Dog Working A calm, majestic livestock guardian that watches over its flock and its family. Hip dysplasia Bloat (GDV) Osteosarcoma Luxating patella"}, {"t": "Goldendoodle", "u": "breeds/goldendoodle.html", "c": "Breed", "k": "Groodle, Doodle Mixed A Golden Retriever and Poodle cross, popular for its friendly nature and fluffy coat. Hip dysplasia Elbow dysplasia Ear infections Allergic skin disease Progressive retinal atrophy"}, {"t": "Labradoodle", "u": "breeds/labradoodle.html", "c": "Breed", "k": "Doodle Mixed A Labrador and Poodle cross, first bred in Australia as a lower-shedding guide dog. Hip dysplasia Elbow dysplasia Ear infections Progressive retinal atrophy Addison's disease"}, {"t": "Breed directory", "u": "breeds/index.html", "c": "Breeds", "k": "find a breed dog breeds a-z compare size energy shedding"}];
+const b=document.querySelector('.menu-btn'),m=document.getElementById('mnav'),sb=document.querySelector('.search-btn'),sp=document.getElementById('search-panel'),q=document.getElementById('q'),ul=sp&&sp.querySelector('.results');
+const closeMenu=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')};
+const closeSearch=()=>{sp.hidden=true;sb.setAttribute('aria-expanded','false')};
+if(b&&m)b.addEventListener('click',()=>{closeSearch();const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const render=()=>{const t=q.value.trim().toLowerCase();if(!t){ul.innerHTML='';return}
+ const words=t.split(/\s+/);const hits=IDX.map(r=>{const h=(r.t+' '+r.k).toLowerCase();let s=0;for(const w of words){if(r.t.toLowerCase().includes(w))s+=3;else if(h.includes(w))s+=1;else return null}return [s,r]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,8);
+ ul.innerHTML=hits.length?hits.map(([,r])=>`<li><a href="${esc(r.u)}"><span class="tag">${esc(r.c)}</span>${esc(r.t)}</a></li>`).join(''):'<li class="none">No matches yet. Try “vaccine”, “senior”, or “food”.</li>'};
+if(sb&&sp){sb.addEventListener('click',()=>{closeMenu();sp.hidden=!sp.hidden;sb.setAttribute('aria-expanded',!sp.hidden);if(!sp.hidden)q.focus()});
+ q.addEventListener('input',render);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeMenu()}})}
+for(const f of document.querySelectorAll('form[data-endpoint]')){
+ f.addEventListener('submit',async e=>{e.preventDefault();const s=f.querySelector('.form-status');const ep=f.dataset.endpoint;
+  if(!ep){s.textContent='Thanks! Our form is being set up. Please email us at hello@cappuccino.pet for now.';return}
+  try{const r=await fetch(ep,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+   s.textContent=r.ok?'Thank you! We got it.':'Something went wrong. Please email hello@cappuccino.pet.';if(r.ok)f.reset()}
+  catch(err){s.textContent='Something went wrong. Please email hello@cappuccino.pet.'}});
+}
+}
 </script>
 </body>
 </html>
