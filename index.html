@@ -1,121 +1,1447 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cappuccino | Dog health &amp; lifestyle guides</title>
-<meta name="claude:search" content="Cappuccino, a dog health and lifestyle magazine website. Readers browse articles on vaccines, nutrition, senior care, boarding, breeds and shopping guides. Forest-green header with a centered wordmark and golden-hour dog photography. A pet blog in the style of an editorial magazine.">
-<meta name="description" content="Clear, plain-English guides on dog vaccines, nutrition, senior care, boarding, breeds and gear, from Cappuccino.">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6K2H9YW2V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X6K2H9YW2V');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SageMyHealth — Know Your Numbers. Own Your Health.</title>
+  <meta name="description" content="62 evidence-based health calculators across every domain — blood pressure, sleep, metabolism, brain health, and more. Free, private, precise." />
+  <meta name="keywords" content="health calculators, free health calculator, BMI calculator, TDEE calculator, blood pressure, blood glucose, sleep calculator, period tracker, online health tools" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://sagemyhealth.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SageMyHealth" />
+  <meta property="og:title" content="SageMyHealth — Know Your Numbers. Own Your Health." />
+  <meta property="og:description" content="62 evidence-based health calculators. Free, private, and built for people who take their health seriously." />
+  <meta property="og:url" content="https://sagemyhealth.com/" />
+  <meta property="og:image" content="https://sagemyhealth.com/calculators/assets/sage-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SageMyHealth — Know Your Numbers. Own Your Health." />
+  <meta name="twitter:description" content="62 evidence-based health calculators. Free, private, precise." />
+  <meta name="twitter:image" content="https://sagemyhealth.com/calculators/assets/sage-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SageMyHealth",
+    "url": "https://sagemyhealth.com/",
+    "description": "Evidence-based health calculators for people who take their health seriously.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://sagemyhealth.com/#categories?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SageMyHealth",
+    "url": "https://sagemyhealth.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sagemyhealth.com/calculators/assets/sage-logo.png",
+      "width": 512,
+      "height": 512
+    },
+    "description": "Free, evidence-based health calculators for weight, heart health, nutrition, women's health, mental wellbeing, blood health, sleep, and more.",
+    "email": "hello@sagemyhealth.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "hello@sagemyhealth.com",
+      "url": "https://sagemyhealth.com/about.html"
+    },
+    "areaServed": "Worldwide",
+    "foundingDate": "2025",
+    "inLanguage": "en"
+  }
+  </script>
 
-<link rel="canonical" href="https://cappuccino.pet/">
-<meta property="og:site_name" content="Cappuccino">
-<meta property="og:title" content="Cappuccino | Dog health &amp; lifestyle guides">
-<meta property="og:description" content="Clear, plain-English guides on dog vaccines, nutrition, senior care, boarding, breeds and gear, from Cappuccino.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://cappuccino.pet/">
-<meta property="og:image" content="https://cappuccino.pet/Images/og-default.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3fa2fc0d">
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c14d089b5d454776a1342657e92c1aa4"}'></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Cappuccino", "url": "https://cappuccino.pet"}</script>
+  <!-- Typography: Plus Jakarta Sans — rounded, modern, premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════════════════════════════
+       DESIGN TOKENS — New Brand System
+       Derived from provided color palette + HORMN reference aesthetic
+    ══════════════════════════════════════════════════════════════ */
+    :root {
+      /* ── Primary Brand — Sage Green ── */
+      --sage:        #5D7A66;   /* primary CTA, links, icons */
+      --sage-dark:   #3D5044;   /* headings, dark surfaces */
+      --sage-mid:    #86AD95;   /* accents, illustrations */
+      --sage-light:  #BED0BF;   /* borders, dividers */
+      --sage-pale:   #E9F2EB;   /* card backgrounds */
+      --sage-off:    #F3FFF6;   /* page-section backgrounds */
+
+      /* ── Data / Metrics Accent — Steel Blue ── */
+      --data:        #6F9AC5;   /* metric callouts, data labels */
+      --data-dark:   #244368;   /* authority elements, deep blue */
+      --data-pale:   #E4EAF4;   /* data section backgrounds */
+
+      /* ── Warm Neutral ── */
+      --warm:        #B99D8B;   /* warm accents, women's health */
+      --warm-dark:   #56453D;   /* dark warm text */
+      --warm-pale:   #F4EFEE;   /* warm section backgrounds */
+
+      /* ── Violet (Mind / Brain health) ── */
+      --violet:      #A496C8;   /* brain/mental health accent */
+      --violet-dark: #4B4371;   /* deep violet */
+      --violet-pale: #EBE6F6;   /* violet section background */
+
+      /* ── Text ── */
+      --text-dark:   #1E2A23;   /* primary — near black with green cast */
+      --text-mid:    #4A5C52;   /* secondary body text */
+      --text-light:  #7A908A;   /* muted, metadata */
+      --text-inv:    #FFFFFF;   /* on dark backgrounds */
+
+      /* ── Surfaces ── */
+      --white:       #FFFFFF;
+      --bg:          #FAFDF9;   /* page background — near white, slight sage cast */
+      --border:      #D8E8DC;
+      --border-mid:  #BED0BF;
+
+      /* ── Pillar Colors (category sections) ── */
+      --pillar-body:   #86AD95;   /* Body & Fitness */
+      --pillar-heart:  #6F9AC5;   /* Heart, Blood & Sugar */
+      --pillar-mind:   #A496C8;   /* Mind & Sleep */
+      --pillar-women:  #B99D8B;   /* Women & Screening */
+
+      /* ── Radius system (rounded everywhere) ── */
+      --r-xs:  6px;
+      --r-sm:  10px;
+      --r:     14px;
+      --r-lg:  20px;
+      --r-xl:  28px;
+      --r-2xl: 36px;
+      --r-full:100px;
+
+      /* ── Shadow system ── */
+      --shadow-xs:  0 1px 3px rgba(61,80,68,0.05);
+      --shadow-sm:  0 2px 10px rgba(61,80,68,0.08);
+      --shadow-md:  0 4px 24px rgba(61,80,68,0.12);
+      --shadow-lg:  0 8px 40px rgba(61,80,68,0.16);
+      --shadow-xl:  0 16px 60px rgba(61,80,68,0.20);
+    }
+
+    /* ── RESET ─────────────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAVIGATION ─────────────────────────────────────────────── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 28px;
+      height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 32px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo img {
+      height: 47px; width: auto; object-fit: contain;
+    }
+    .nav-logo-wordmark {
+      font-size: 17px; font-weight: 500; color: var(--text-dark);
+      letter-spacing: -0.3px; line-height: 1;
+    }
+    .nav-logo-wordmark strong { font-weight: 700; color: var(--sage-dark); }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none; flex: 1; justify-content: center;
+    }
+    .nav-links a {
+      color: var(--text-mid); font-size: 15px; font-weight: 500;
+      transition: color 0.2s; letter-spacing: -0.1px;
+    }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-cta {
+      background: var(--sage-dark); color: var(--text-inv); border: none;
+      padding: 10px 22px; border-radius: var(--r-full);
+      font-size: 14px; font-weight: 600; transition: background 0.2s, transform 0.15s;
+      white-space: nowrap; letter-spacing: -0.1px;
+    }
+    .nav-cta:hover { background: var(--sage); transform: translateY(-1px); }
+
+    /* ── HAMBURGER (mobile) ─────────────────────────────────────── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      background: none; border: none; padding: 8px;
+      border-radius: 10px; cursor: pointer; transition: background .15s; flex-shrink: 0;
+    }
+    .nav-hamburger:hover { background: var(--sage-pale); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text-dark); border-radius: 2px; transition: all .2s;
+    }
+
+    /* ── HERO ───────────────────────────────────────────────────── */
+    .hero {
+      background: url('images/Homepage_header_background.jpg') center center / cover no-repeat;
+      padding: 80px 28px 80px;
+      position: relative; overflow: hidden;
+    }
+    /* Subtle light overlay so text stays crisp on the image */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0.08);
+      pointer-events: none; z-index: 0;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 440px;
+      gap: 60px; align-items: center;
+      position: relative; z-index: 1;
+    }
+    /* Left side */
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.82); color: var(--sage-dark);
+      padding: 6px 16px; border-radius: var(--r-full);
+      font-size: 12px; font-weight: 600; margin-bottom: 28px;
+      letter-spacing: 0.3px; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; background: var(--sage);
+      border-radius: 50%; animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.45;transform:scale(0.85)} }
+
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      letter-spacing: -2px;
+    }
+    .hero h1 .accent { color: var(--sage); }
+    .hero h1 .light { font-weight: 300; color: var(--text-mid); }
+
+    .hero-sub {
+      font-size: 17px; font-weight: 400; color: var(--text-mid);
+      max-width: 480px; margin-bottom: 36px;
+      line-height: 1.75; letter-spacing: -0.1px;
+    }
+    .hero-search-wrap { max-width: 500px; margin-bottom: 16px; }
+    .hero-search {
+      display: flex; background: rgba(255,255,255,0.96);
+      border: 1.5px solid rgba(255,255,255,0.8);
+      border-radius: var(--r-lg); overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .hero-search:focus-within {
+      border-color: var(--sage);
+      box-shadow: 0 4px 28px rgba(93,122,102,0.18);
+    }
+    .hero-search input {
+      flex: 1; border: none; outline: none; padding: 15px 20px;
+      font-size: 15px; font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark); background: transparent; font-weight: 400;
+    }
+    .hero-search input::placeholder { color: var(--text-light); }
+    .hero-search-btn {
+      background: var(--sage-dark); color: var(--text-inv); border: none;
+      padding: 0 26px; font-size: 14px; font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background 0.2s; white-space: nowrap;
+      letter-spacing: -0.1px;
+    }
+    .hero-search-btn:hover { background: var(--sage); }
+    .hero-cta-row {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 14px; margin-top: 8px;
+    }
+    .hero-cta-label { font-size: 14px; font-weight: 500; color: var(--text-mid); }
+    .hero-browse-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--sage-dark); color: var(--text-inv);
+      font-size: 14px; font-weight: 600;
+      padding: 10px 22px; border-radius: var(--r-full);
+      transition: background .2s, transform .15s; white-space: nowrap;
+    }
+    .hero-browse-btn:hover { background: var(--sage); transform: translateY(-1px); }
+    .hero-popular {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 8px; margin-top: 20px;
+    }
+    .hero-popular-label { font-size: 12px; color: var(--text-light); font-weight: 600; letter-spacing: 0.2px; }
+    .pop-pill {
+      font-size: 13px; font-weight: 500; color: var(--text-mid);
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--r-full); padding: 5px 14px;
+      transition: all 0.18s; letter-spacing: -0.1px;
+    }
+    .pop-pill:hover { border-color: var(--sage); color: var(--sage); background: var(--sage-pale); }
+
+    /* Right side — Metric cards visual */
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 12px;
+      position: relative;
+    }
+    .metric-card {
+      background: var(--white); border-radius: var(--r-lg);
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 18px;
+      transition: transform 0.3s ease;
+    }
+    .metric-card:nth-child(2) { margin-left: 20px; }
+    .metric-card:nth-child(3) { margin-left: 8px; }
+    .metric-card:hover { transform: translateY(-2px); }
+    .metric-icon {
+      width: 48px; height: 48px; border-radius: var(--r);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .metric-icon.red    { background: #FDECEA; }         /* Blood pressure — warm coral */
+    .metric-icon.orange { background: #FFF0E2; }         /* Sleep — warm amber */
+    .metric-icon.violet { background: var(--violet-pale); } /* Biological age — lavender */
+    .metric-icon.green  { background: var(--sage-pale); }
+    .metric-icon.blue   { background: var(--data-pale); }
+    .metric-icon.warm   { background: var(--warm-pale); }
+    .metric-body { flex: 1; }
+    .metric-label {
+      font-size: 11px; font-weight: 600; color: var(--text-light);
+      text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px;
+    }
+    .metric-value {
+      font-size: 26px; font-weight: 800; color: var(--text-dark);
+      letter-spacing: -1px; line-height: 1;
+    }
+    .metric-value span {
+      font-size: 14px; font-weight: 500; color: var(--text-light);
+      letter-spacing: 0; margin-left: 3px;
+    }
+    .metric-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 600; padding: 3px 10px;
+      border-radius: var(--r-full); margin-top: 6px;
+    }
+    .metric-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+    .metric-status.ok     { background: var(--sage-pale);    color: var(--sage-dark); }
+    .metric-status.ok::before { background: var(--sage); }
+    .metric-status.warn   { background: #FFF0E2; color: #8C5020; }
+    .metric-status.warn::before { background: #E8873A; }
+    .metric-status.blue   { background: var(--data-pale);    color: var(--data-dark); }
+    .metric-status.blue::before { background: var(--data); }
+    .metric-status.violet { background: var(--violet-pale);  color: var(--violet-dark); }
+    .metric-status.violet::before { background: var(--violet); }
+    .metric-chart {
+      width: 56px; height: 40px; flex-shrink: 0;
+    }
+    .metric-chart svg { width: 100%; height: 100%; }
+
+    /* ── STATS BAR ──────────────────────────────────────────────── */
+    .stats-bar {
+      background: var(--bg);
+      padding: 0 28px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: stretch; flex-wrap: wrap;
+    }
+    .stat-item {
+      flex: 1; min-width: 160px;
+      padding: 28px 24px;
+      display: flex; align-items: center; gap: 16px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-icon {
+      width: 44px; height: 44px; background: var(--white);
+      border-radius: var(--r-sm); display: flex; align-items: center;
+      justify-content: center; font-size: 20px; flex-shrink: 0;
+      border: 1px solid var(--border); box-shadow: var(--shadow-xs);
+    }
+    .stat-num {
+      font-size: 28px; font-weight: 800; color: var(--text-dark);
+      letter-spacing: -1.5px; line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: var(--text-light); margin-top: 2px; font-weight: 400; }
+
+    /* ── POSITIONING STATEMENT ──────────────────────────────────── */
+    .brand-statement {
+      background: var(--bg);
+      padding: 64px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-statement-inner {
+      max-width: 720px; margin: 0 auto;
+    }
+    .brand-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 16px;
+    }
+    .brand-headline {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 700; color: var(--text-dark);
+      letter-spacing: -1px; line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .brand-headline .light { font-weight: 300; color: var(--text-mid); }
+    .brand-body {
+      font-size: 16px; font-weight: 400; color: var(--text-mid);
+      line-height: 1.75; max-width: 560px; margin: 0 auto;
+    }
+
+    /* ── SHARED SECTION PATTERNS ────────────────────────────────── */
+    .section { padding: 80px 0; }
+    .section-sm { padding: 56px 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    .section-header { margin-bottom: 48px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--sage); margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 36px); font-weight: 700;
+      color: var(--text-dark); letter-spacing: -1px;
+      margin-bottom: 12px; line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 16px; font-weight: 400; color: var(--text-mid);
+      line-height: 1.75; max-width: 600px;
+    }
+
+    /* ── CATEGORIES ─────────────────────────────────────────────── */
+    .cat-section { background: var(--white); }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .cat-group-label {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 10px;
+      margin: 24px 0 4px;
+    }
+    .cat-group-label:first-child { margin-top: 0; }
+    .cat-group-pill {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; padding: 4px 12px;
+      border-radius: var(--r-full); color: var(--text-inv);
+    }
+    .cat-group-pill.body   { background: var(--pillar-body); }
+    .cat-group-pill.heart  { background: var(--pillar-heart); }
+    .cat-group-pill.mind   { background: var(--pillar-mind); }
+    .cat-group-pill.women  { background: var(--pillar-women); }
+    .cat-group-line { flex: 1; height: 1px; background: var(--border); }
+
+    .cat-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-lg); padding: 20px 20px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: all 0.22s; position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0; width: 3px;
+      border-radius: 3px 0 0 3px;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .cat-card.body::before   { background: var(--pillar-body); }
+    .cat-card.heart::before  { background: var(--pillar-heart); }
+    .cat-card.mind::before   { background: var(--pillar-mind); }
+    .cat-card.women::before  { background: var(--pillar-women); }
+
+    /* Outline = 50% of each section's header pill color; full color on hover */
+    .cat-card.body   { border-color: rgba(134, 173, 149, 0.5); }
+    .cat-card.heart  { border-color: rgba(111, 154, 197, 0.5); }
+    .cat-card.mind   { border-color: rgba(164, 150, 200, 0.5); }
+    .cat-card.women  { border-color: rgba(185, 157, 139, 0.5); }
+
+    .cat-card:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+    .cat-card.body:hover   { border-color: var(--pillar-body); }
+    .cat-card.heart:hover  { border-color: var(--pillar-heart); }
+    .cat-card.mind:hover   { border-color: var(--pillar-mind); }
+    .cat-card.women:hover  { border-color: var(--pillar-women); }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-icon-wrap {
+      width: 44px; height: 44px; background: var(--white);
+      border-radius: var(--r-sm); display: flex; align-items: center;
+      justify-content: center; font-size: 21px;
+      border: 1px solid var(--border);
+    }
+    .cat-info-name { font-size: 14px; font-weight: 700; color: var(--text-dark); letter-spacing: -0.2px; }
+    .cat-info-count { font-size: 12px; color: var(--text-light); margin-top: 2px; font-weight: 400; }
+    .cat-arrow {
+      margin-top: auto; font-size: 14px; color: var(--sage);
+      font-weight: 600; opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .cat-card:hover .cat-arrow { opacity: 1; transform: translateX(3px); }
+
+    /* ── FEATURED CALCULATORS ───────────────────────────────────── */
+    .featured-section { background: var(--bg); }
+    .calc-feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .calc-feat-card {
+      background: var(--white); border-radius: var(--r-xl); padding: 26px;
+      border: 1.5px solid var(--border);
+      transition: all 0.25s; display: block;
+    }
+    .calc-feat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--sage-light);
+    }
+    .feat-card-top {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; margin-bottom: 14px;
+    }
+    .feat-icon {
+      width: 48px; height: 48px; background: var(--sage-pale);
+      border-radius: var(--r); display: flex; align-items: center;
+      justify-content: center; font-size: 22px;
+    }
+    .feat-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 10px;
+      border-radius: var(--r-full);
+    }
+    .feat-badge.popular   { background: var(--sage-pale);    color: var(--sage-dark); }
+    .feat-badge.important { background: var(--data-pale);    color: var(--data-dark); }
+    .feat-badge.new       { background: var(--violet-pale);  color: var(--violet-dark); }
+    .feat-name {
+      font-size: 17px; font-weight: 700; color: var(--text-dark);
+      margin-bottom: 6px; letter-spacing: -0.3px;
+    }
+    .feat-desc {
+      font-size: 14px; font-weight: 400; color: var(--text-mid);
+      line-height: 1.65; margin-bottom: 18px;
+    }
+    .feat-link {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600; color: var(--sage);
+      transition: gap 0.2s;
+    }
+    .calc-feat-card:hover .feat-link { gap: 10px; }
+
+    /* ── HOW IT WORKS + TRUST — unified blue section ──────────── */
+    .how-section {
+      background: #DDE5F0;
+      padding-bottom: 48px;
+    }
+    .how-section .section-eyebrow { color: var(--data); }
+    .how-section .section-title   { color: var(--data-dark); }
+
+    .steps-wrap {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 32px; max-width: 840px; margin: 0 auto; position: relative;
+    }
+    /* Connector line — steel blue */
+    .steps-wrap::before {
+      content: ''; position: absolute; top: 26px;
+      left: calc(16.666% + 28px); right: calc(16.666% + 28px);
+      height: 2px; background: var(--data); opacity: 0.45;
+    }
+    .step { text-align: center; position: relative; }
+    .step-num {
+      width: 52px; height: 52px; background: var(--data); color: var(--text-inv);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; margin: 0 auto 20px;
+      position: relative; z-index: 1;
+      box-shadow: 0 4px 16px rgba(36,67,104,0.28);
+    }
+    .step h3 {
+      font-size: 15px; font-weight: 700; margin-bottom: 8px;
+      color: var(--data-dark); letter-spacing: -0.2px;
+    }
+    .step p { font-size: 14px; font-weight: 400; color: var(--text-mid); line-height: 1.7; }
+
+    /* ── TRUST PILLARS — same blue background, flows directly ─── */
+    .trust-section {
+      background: #DDE5F0;
+      padding-top: 16px;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .trust-item {
+      background: var(--white); border-radius: var(--r-xl);
+      padding: 28px 24px; transition: transform 0.2s;
+      border: none;
+    }
+    .trust-item:hover { transform: translateY(-2px); }
+    .trust-icon-wrap {
+      width: 52px; height: 52px; background: #E6EDF8;
+      border-radius: var(--r); display: flex; align-items: center;
+      justify-content: center; font-size: 24px; margin-bottom: 16px;
+    }
+    .trust-item h4 {
+      font-size: 15px; font-weight: 700; color: var(--data-dark);
+      margin-bottom: 8px; letter-spacing: -0.2px;
+    }
+    .trust-item p { font-size: 13px; font-weight: 400; color: var(--text-mid); line-height: 1.7; }
+
+    /* ── AMAZON SECTION ─────────────────────────────────────────── */
+    .amz-section { padding: 56px 28px; background: var(--bg); border-top: 1px solid var(--border); }
+    .amz-card {
+      background: var(--white); border-radius: var(--r-2xl);
+      overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+    }
+    .amz-left {
+      padding: 36px 40px; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    }
+    .amz-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--sage-pale); color: var(--sage-dark);
+      font-size: 11px; font-weight: 700; padding: 5px 12px;
+      border-radius: var(--r-full); letter-spacing: 0.5px;
+      text-transform: uppercase; align-self: flex-start;
+      border: 1px solid var(--sage-light);
+    }
+    .amz-title {
+      font-size: clamp(20px, 2.4vw, 28px); font-weight: 700;
+      color: var(--text-dark); line-height: 1.25; letter-spacing: -0.8px;
+    }
+    .amz-body { font-size: 14px; font-weight: 400; color: var(--text-mid); line-height: 1.65; }
+    .amz-right {
+      padding: 28px 32px;
+      display: flex; flex-direction: column; gap: 10px; justify-content: center;
+    }
+    .amz-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .amz-cat {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      font-size: 12px; font-weight: 600; color: var(--text-dark);
+      background: var(--bg); border: 1.5px solid var(--border);
+      padding: 10px 12px; border-radius: var(--r);
+      text-decoration: none; transition: all .18s; line-height: 1.3;
+    }
+    .amz-cat:hover { border-color: var(--sage); background: var(--sage-pale); color: var(--sage); }
+    .amz-cat-inner { display: flex; align-items: center; gap: 5px; }
+    .amz-cat-arrow { opacity: .35; font-size: 10px; flex-shrink: 0; }
+    .amz-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--sage-dark); color: var(--text-inv);
+      font-size: 14px; font-weight: 700;
+      padding: 13px 20px; border-radius: var(--r-full);
+      text-decoration: none; transition: background .2s, transform .15s;
+      text-align: center; letter-spacing: -0.1px;
+    }
+    .amz-btn:hover { background: var(--sage); transform: translateY(-1px); }
+    .amz-disclosure { font-size: 11px; color: var(--text-light); line-height: 1.5; text-align: center; }
+
+    /* ── FOOTER ─────────────────────────────────────────────────── */
+    .site-footer { background: var(--sage-dark); color: rgba(255,255,255,0.5); padding: 56px 0 0; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 48px;
+    }
+    .footer-logo-wrap {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .footer-logo-text {
+      font-size: 17px; font-weight: 700; color: rgba(255,255,255,0.9);
+      letter-spacing: -0.2px;
+    }
+    .footer-brand p {
+      font-size: 14px; line-height: 1.75; max-width: 260px;
+      color: rgba(255,255,255,0.45); font-weight: 400;
+    }
+    .footer-col h5 {
+      color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.45);
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: rgba(255,255,255,0.9); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 24px 0; display: flex; flex-direction: column; gap: 6px;
+    }
+    .footer-disclaimer {
+      font-size: 12px; color: rgba(255,255,255,0.28); line-height: 1.7;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.28); }
+
+    /* ── MOBILE DRAWER ──────────────────────────────────────────── */
+    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; }
+    .mobile-menu.open { display: block; }
+    .mobile-overlay {
+      position: absolute; inset: 0;
+      background: rgba(30,42,35,.5); backdrop-filter: blur(4px);
+    }
+    .mobile-drawer {
+      position: absolute; top: 0; right: 0;
+      width: min(300px, 84vw); height: 100%;
+      background: var(--white); display: flex; flex-direction: column;
+      box-shadow: -4px 0 48px rgba(0,0,0,.18);
+      animation: drawerIn .22s cubic-bezier(.22,.61,.36,1);
+    }
+    @keyframes drawerIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+    .mobile-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 20px 16px; border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer-logo { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .mobile-close {
+      background: none; border: none; font-size: 20px; padding: 4px 8px;
+      cursor: pointer; color: var(--text-light); border-radius: 8px; line-height: 1;
+      transition: background .15s;
+    }
+    .mobile-close:hover { background: var(--sage-pale); }
+    .mobile-nav-links { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: var(--r);
+      font-size: 16px; font-weight: 600; color: var(--text-dark);
+      text-decoration: none; transition: background .15s, color .15s;
+    }
+    .mobile-nav-link:hover { background: var(--sage-pale); color: var(--sage); }
+    .mobile-link-icon {
+      width: 40px; height: 40px; background: var(--sage-pale);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+    .mobile-browse-btn {
+      display: block; margin: 0 12px 20px; padding: 14px;
+      background: var(--sage-dark); color: var(--text-inv);
+      border-radius: var(--r-full); font-size: 15px; font-weight: 700;
+      text-align: center; text-decoration: none; transition: background .15s;
+    }
+    .mobile-browse-btn:hover { background: var(--sage); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero { text-align: center; }
+      .hero-sub { max-width: none; margin-left: auto; margin-right: auto; }
+      .hero-search-wrap { margin-left: auto; margin-right: auto; }
+      .hero-popular { justify-content: center; }
+    }
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .amz-card { grid-template-columns: 1fr; }
+      .amz-left { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }
+      .amz-right { padding: 24px; }
+    }
+    @media (max-width: 700px) {
+      .steps-wrap { grid-template-columns: 1fr; }
+      .steps-wrap::before { display: none; }
+      .stats-inner { flex-direction: row; flex-wrap: wrap; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 660px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex !important; }
+      .nav-cta { display: none; }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .section { padding: 56px 0; }
+      .hero { padding: 56px 20px 64px; }
+      .hero-popular { display: none; }
+    }
+  
+/* Nav bar matches footer background */
+.site-nav{background:var(--sage-dark);border-bottom:1px solid rgba(255,255,255,.12)}
+.nav-links a,.nav-links a.active{color:#fff}
+.nav-links a:hover{color:rgba(255,255,255,.75)}
+.nav-cta{background:#fff;color:var(--sage-dark)}
+.nav-cta:hover{background:rgba(255,255,255,.88)}
+.nav-hamburger span{background:#fff}
+.nav-hamburger:hover{background:rgba(255,255,255,.12)}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-<div class="wrap">
-<button class="icon-btn search-btn" aria-label="Search" aria-controls="search-panel" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-<nav class="nav" aria-label="Primary left"><a href="health-care.html">Health & Care</a><a href="nutrition.html">Nutrition</a><a href="lifestyle.html">Lifestyle</a></nav>
-<a class="logo" href="index.html" aria-label="Cappuccino home">Cappuccino</a>
-<nav class="nav right" aria-label="Primary right"><a href="breeds/index.html">Breeds</a><a href="shopping-guide.html">Shopping Guide</a><a href="journal.html">Health Journal</a></nav>
-<button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-</div>
-<div class="search-panel" id="search-panel" hidden><div class="wrap"><label class="sr" for="q">Search Cappuccino</label><input id="q" type="search" placeholder="Search articles, e.g. vaccines, senior, allergy" autocomplete="off"><ul class="results" aria-live="polite"></ul></div></div>
-<nav class="mobile-nav" id="mnav" aria-label="Mobile"><a href="health-care.html">Health & Care</a><a href="nutrition.html">Nutrition</a><a href="lifestyle.html">Lifestyle</a><a href="breeds/index.html">Breeds</a><a href="shopping-guide.html">Shopping Guide</a><a href="journal.html">Health Journal</a><a href="contact.html">Contact</a></nav>
-</header>
-<main id="main">
-<section class="hero home" style="--mimg:url('Images/hero-home-m.jpg?v=bc109996');background-image:url('Images/hero-home.jpg?v=df524cdd');background-position:center 28%" role="img" aria-label="A woman with curly hair hugging her Shiba Inu on a bed in morning light">
-<div class="wrap"><div class="copy">
-<p class="kicker">Featured story</p>
-<h1>The Dog Health Journal <span>Your Vet Will Thank You For</span></h1>
-<p>Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track.</p>
-<a class="btn" href="dog-health-journal.html">Read the post →</a>
-</div></div></section>
 
-<section class="band"><div class="wrap">
-<div class="section-head"><div><h2>Start here</h2><p>Our launch guides: the essentials every dog owner asks about.</p></div><a class="btn dark" href="health-care.html">All Health &amp; Care</a></div>
-<div class="grid"><a class="card" href="dog-vaccine-schedule.html"><img src="Images/vaccines.jpg?v=955142c0" alt="A person holding a white dog&#x27;s paw in a grassy park" loading="lazy" width="1600" height="1067">
-<div class="body"><span class="tag">Health & Care</span><h3>Dog Vaccine Schedule, Explained: Puppies, Adults, and Seniors</h3><p>Core versus lifestyle vaccines, why puppies need a series, and how often adult dogs need boosters, in plain English.</p><span class="meta">9 min read</span></div></a><a class="card" href="dog-health-journal.html"><img src="Images/journal.jpg?v=271262b3" alt="An open notebook beside a cappuccino and a pastry on a linen bed cover" loading="lazy" width="1600" height="1067">
-<div class="body"><span class="tag">Health & Care</span><h3>How to Keep a Dog Health Journal (and Why Your Vet Will Thank You)</h3><p>Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track.</p><span class="meta">8 min read</span></div></a><a class="card" href="dog-food-allergy-vs-intolerance.html"><img src="Images/food-allergy.jpg?v=98401719" alt="A brown dog eating kibble from a white bowl" loading="lazy" width="1600" height="1067">
-<div class="body"><span class="tag">Nutrition</span><h3>Dog Food Allergy vs. Food Intolerance: What’s the Difference?</h3><p>One involves the immune system and often shows up as itchy skin. The other usually upsets the stomach. Here’s how vets tell them apart.</p><span class="meta">8 min read</span></div></a><a class="card" href="prepare-dog-for-boarding-daycare.html"><img src="Images/boarding.jpg?v=380dce23" alt="Two retrievers playing tug with a toy on green grass" loading="lazy" width="1600" height="1067">
-<div class="body"><span class="tag">Lifestyle</span><h3>How to Prepare Your Dog for Boarding or Daycare</h3><p>Vaccines to schedule early, the trial day most owners skip, and a packing list that makes drop-off calm for everyone.</p><span class="meta">8 min read</span></div></a><a class="card" href="senior-dog-care-basics.html"><img src="Images/senior.jpg?v=b45092ab" alt="An older black and white dog looking up at the camera" loading="lazy" width="1600" height="1067">
-<div class="body"><span class="tag">Health & Care</span><h3>Senior Dog Basics: When Your Dog Becomes a Senior and What Changes</h3><p>Big dogs can be seniors at 7, small dogs closer to 12. Here’s what to watch for, what to ask your vet, and easy changes at home.</p><span class="meta">9 min read</span></div></a></div>
-</div></section>
+<!-- ════════════════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════════════ -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="SageMyHealth home">
+      <img src="calculators/assets/sage-logo-footer.png" alt="SageMyHealth" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#categories">Calculators</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Health Guides</a></li>
+    </ul>
+    <a href="#categories" class="nav-cta">Browse All</a>
+    <button class="nav-hamburger" id="nav-hamburger"
+            onclick="openMobileMenu()" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<div class="section-head"><h2>Explore Cappuccino</h2></div>
-<div class="cats"><a class="cat" href="health-care.html"><img src="Images/hub-health.jpg?v=d3d4498d" alt="" loading="lazy" style="object-position:58% 50%"><span>Health & Care<small>Vaccines, check-ups, senior care</small></span></a><a class="cat" href="nutrition.html"><img src="Images/hub-nutrition.jpg?v=ef7a2229" alt="" loading="lazy" style="object-position:72% 50%"><span>Nutrition<small>Labels, allergies, healthy weight</small></span></a><a class="cat" href="lifestyle.html"><img src="Images/hub-lifestyle.jpg?v=67736c95" alt="" loading="lazy" style="object-position:80% 50%"><span>Lifestyle<small>Daycare, boarding, travel</small></span></a><a class="cat" href="breeds/index.html"><img src="Images/hub-breeds.jpg?v=06bc7ed0" alt="" loading="lazy" style="object-position:31% 50%"><span>Breeds<small>Breed-by-breed health guides</small></span></a><a class="cat" href="shopping-guide.html"><img src="Images/hub-shopping.jpg?v=8c7532db" alt="" loading="lazy" style="object-position:30% 50%"><span>Shopping Guide<small>Gear picked for safety and fit</small></span></a></div>
-</div></section>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
+  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-head">
+      <img src="calculators/assets/sage-logo-header.png" alt="SageMyHealth" style="height:32px;width:auto;object-fit:contain;" />
+      <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html#categories" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">🧮</span>Calculators
+      </a>
+      <a href="about.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">🌿</span>About
+      </a>
+      <a href="blog.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">📖</span>Health Guides
+      </a>
+    </nav>
+    <a href="index.html#categories" class="mobile-browse-btn" onclick="closeMobileMenu()">Browse All Calculators →</a>
+  </div>
+</div>
 
-<section class="band green"><div class="wrap split">
-<div><h2>Written plainly. Shared honestly.</h2>
-<ul class="checks">
-<li>Real notes from life with my own dogs, shared as a tool, never as medical advice</li>
-<li>Sources from veterinary guidelines and peer-reviewed research, linked in every article</li>
-<li>A “When to call your vet” box in every health guide. We inform; we never diagnose.</li>
-<li>Honest product picks, with no supplements or health-claim products, ever</li>
-</ul>
-<p class="fine"><a href="editorial-policy.html">Read our Editorial Policy</a></p></div>
-<img src="Images/vaccines.jpg?v=955142c0" alt="" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover" loading="lazy">
-</div></section>
+<!-- ════════════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <!-- Left: messaging -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Evidence-based · Free · Private
+      </div>
+      <h1>Know your numbers.<br><span class="accent">Own your health.</span></h1>
+      <p class="hero-sub">62 clinical-grade calculators across every domain of health — built for people who monitor their baseline, not just manage symptoms.</p>
 
-<section class="band" id="waitlist"><div class="wrap split">
-<img src="Images/journal.jpg?v=271262b3" alt="" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover" loading="lazy">
-<div><p class="tag">Free · No account needed</p><h2>A health journal for your dog</h2>
-<p>Keep vet visits and vaccines, weight, daily diet, medications and allergies in one place, and see what's done and what's coming up. Free, with no account needed. Membership, coming soon, adds lab results, medical history and a year-over-year report. It organizes your records; it doesn't diagnose.</p>
-<p><a class="btn dark" href="journal.html">Start your dog's journal</a></p>
-</div></div></section>
-</main>
-<footer class="site-foot">
-<div class="wrap">
-<div class="foot-grid">
-<div><a class="logo" href="index.html">Cappuccino</a><p>Clear, honest notes for everyday dog health, care, and living well together.</p></div>
-<div><h4>Read</h4><ul><li><a href="health-care.html">Health &amp; Care</a></li><li><a href="nutrition.html">Nutrition</a></li><li><a href="lifestyle.html">Lifestyle</a></li><li><a href="breeds/index.html">Breeds</a></li><li><a href="shopping-guide.html">Shopping Guide</a></li><li><a href="journal.html">Health Journal</a></li><li><a href="membership.html">Membership</a></li></ul></div>
-<div><h4>About</h4><ul><li><a href="about.html">About Cappuccino</a></li><li><a href="editorial-policy.html">Editorial Policy</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-<div><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="medical-disclaimer.html">Medical Disclaimer</a></li></ul></div>
+      <div class="hero-search-wrap">
+        <div class="hero-search">
+          <input type="text" id="searchInput"
+                 placeholder='Search — try "blood pressure" or "sleep debt"'
+                 autocomplete="off" />
+          <button class="hero-search-btn" onclick="doSearch()">Search</button>
+        </div>
+      </div>
+      <div class="hero-cta-row">
+        <span class="hero-cta-label">Curious where to start?</span>
+        <a href="#categories" class="hero-browse-btn">See the Most Used Calculators →</a>
+      </div>
+      <div class="hero-popular">
+        <span class="hero-popular-label">Popular:</span>
+        <a href="calculators/bmi.html"          class="pop-pill">BMI</a>
+        <a href="calculators/tdee.html"          class="pop-pill">Daily Calories</a>
+        <a href="calculators/blood-pressure.html" class="pop-pill">Blood Pressure</a>
+        <a href="calculators/sleep-debt.html"    class="pop-pill">Sleep Debt</a>
+        <a href="calculators/biological-age.html" class="pop-pill">Biological Age</a>
+        <a href="calculators/prediabetes-risk.html" class="pop-pill">Prediabetes Risk</a>
+      </div>
+    </div>
+
+    <!-- Right: metric preview cards -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="metric-card">
+        <div class="metric-icon red">❤️</div>
+        <div class="metric-body">
+          <div class="metric-label">Blood Pressure</div>
+          <div class="metric-value">118<span>/ 76 mmHg</span></div>
+          <div class="metric-status ok">Optimal range</div>
+        </div>
+        <svg class="metric-chart" viewBox="0 0 56 40" fill="none">
+          <polyline points="0,32 8,28 16,30 24,20 32,22 40,14 48,16 56,10"
+            stroke="#6F9AC5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon orange">🧠</div>
+        <div class="metric-body">
+          <div class="metric-label">Sleep Debt</div>
+          <div class="metric-value">2.5<span>hrs</span></div>
+          <div class="metric-status warn">Recoverable</div>
+        </div>
+        <svg class="metric-chart" viewBox="0 0 56 40" fill="none">
+          <polyline points="0,14 8,20 16,12 24,22 32,16 40,24 48,18 56,26"
+            stroke="#E8873A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon violet">⏳</div>
+        <div class="metric-body">
+          <div class="metric-label">Biological Age</div>
+          <div class="metric-value">34<span>yrs</span></div>
+          <div class="metric-status violet">4 yrs below calendar</div>
+        </div>
+        <svg class="metric-chart" viewBox="0 0 56 40" fill="none">
+          <polyline points="0,28 8,22 16,24 24,18 32,16 40,12 48,14 56,8"
+            stroke="#A496C8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-icon">🧮</div>
+      <div>
+        <div class="stat-num">62</div>
+        <div class="stat-label">Free calculators</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🏥</div>
+      <div>
+        <div class="stat-num">11</div>
+        <div class="stat-label">Health domains</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🔒</div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Data stored ever</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">⚗️</div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Clinical-grade formulas</div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="foot-disc">
-<p>Cappuccino is reader-supported. Some links are affiliate links, and we may earn a commission at no extra cost to you. <a href="affiliate-disclosure.html">Learn more</a>.</p>
-<p>Content is for general information only and is not a substitute for advice from your veterinarian. In an emergency, contact your vet or nearest emergency animal hospital.</p>
-<p>© 2027 Cappuccino. All rights reserved.</p>
-</div>
-</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     BRAND POSITIONING STATEMENT
+════════════════════════════════════════════════════════════════ -->
+<section class="brand-statement">
+  <div class="brand-statement-inner">
+    <p class="brand-eyebrow">Our Belief</p>
+    <h2 class="brand-headline">
+      Health is lifelong. <span class="light">So is the practice<br>of knowing your numbers.</span>
+    </h2>
+    <p class="brand-body">Good health isn't a single moment—it's a lifelong practice of measuring, understanding, and adjusting. 
+      SageMyHealth gives you a clearer view of your own body, with thoughtful tools to track what matters, make sense of the data, and make decisions grounded in evidence, not guesswork.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     CATEGORIES
+════════════════════════════════════════════════════════════════ -->
+<section class="section cat-section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Browse by Category</p>
+      <h2 class="section-title">Every domain of your health, covered</h2>
+      <p class="section-sub">From body composition to brain health — precise formulas with clear, honest explanations.</p>
+    </div>
+
+    <div class="category-grid">
+
+      <!-- Body & Fitness -->
+      <div class="cat-group-label">
+        <span class="cat-group-pill body">Body &amp; Fitness</span>
+        <div class="cat-group-line"></div>
+      </div>
+      <a href="categories/weight-body.html" class="cat-card body">
+        <div class="cat-icon-wrap">⚖️</div>
+        <div><div class="cat-info-name">Weight &amp; Body</div><div class="cat-info-count">4 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="categories/nutrition-diet.html" class="cat-card body">
+        <div class="cat-icon-wrap">🥗</div>
+        <div><div class="cat-info-name">Nutrition &amp; Diet</div><div class="cat-info-count">4 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="categories/fitness-exercise.html" class="cat-card body">
+        <div class="cat-icon-wrap">🏃</div>
+        <div><div class="cat-info-name">Fitness &amp; Longevity</div><div class="cat-info-count">4 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="categories/hair-skin-health.html" class="cat-card body">
+        <div class="cat-icon-wrap">💆</div>
+        <div><div class="cat-info-name">Hair &amp; Skin Health</div><div class="cat-info-count">4 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+
+      <!-- Heart, Blood & Sugar -->
+      <div class="cat-group-label">
+        <span class="cat-group-pill heart">Heart, Blood &amp; Sugar</span>
+        <div class="cat-group-line"></div>
+      </div>
+      <a href="categories/heart-cardiovascular.html" class="cat-card heart">
+        <div class="cat-icon-wrap">❤️</div>
+        <div><div class="cat-info-name">Heart &amp; Lungs</div><div class="cat-info-count">6 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="categories/blood-iron-health.html" class="cat-card heart">
+        <div class="cat-icon-wrap">🩸</div>
+        <div><div class="cat-info-name">Blood &amp; Iron Health</div><div class="cat-info-count">4 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="categories/diabetes-blood-sugar.html" class="cat-card heart">
+        <div class="cat-icon-wrap">💉</div>
+        <div><div class="cat-info-name">Diabetes &amp; Blood Sugar</div><div class="cat-info-count">8 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+
+      <!-- Mind & Sleep -->
+      <div class="cat-group-label">
+        <span class="cat-group-pill mind">Mind &amp; Sleep</span>
+        <div class="cat-group-line"></div>
+      </div>
+      <a href="categories/mental-health.html" class="cat-card mind">
+        <div class="cat-icon-wrap">🧠</div>
+        <div><div class="cat-info-name">Mind &amp; Brain</div><div class="cat-info-count">10 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="categories/sleep-recovery.html" class="cat-card mind">
+        <div class="cat-icon-wrap">😴</div>
+        <div><div class="cat-info-name">Sleep &amp; Recovery</div><div class="cat-info-count">4 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+
+      <!-- Women & Screening -->
+      <div class="cat-group-label">
+        <span class="cat-group-pill women">Women &amp; Screening</span>
+        <div class="cat-group-line"></div>
+      </div>
+      <a href="categories/womens-health.html" class="cat-card women">
+        <div class="cat-icon-wrap">🌸</div>
+        <div><div class="cat-info-name">Women's Health &amp; Fertility</div><div class="cat-info-count">6 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="categories/cancer-risk.html" class="cat-card women">
+        <div class="cat-icon-wrap">🎗</div>
+        <div><div class="cat-info-name">Cancer Risk Screening</div><div class="cat-info-count">5 calculators</div></div>
+        <div class="cat-arrow">→</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     FEATURED CALCULATORS
+════════════════════════════════════════════════════════════════ -->
+<section class="section featured-section">
+  <div class="container">
+    <div class="section-header center">
+      <p class="section-eyebrow">Most Used</p>
+      <h2 class="section-title">Start here</h2>
+      <p class="section-sub">Our most-visited calculators — quick, clinical, and completely free.</p>
+    </div>
+    <div class="calc-feat-grid">
+      <a href="calculators/bmi.html" class="calc-feat-card">
+        <div class="feat-card-top"><div class="feat-icon">⚖️</div><span class="feat-badge popular">Popular</span></div>
+        <div class="feat-name">BMI Calculator</div>
+        <p class="feat-desc">Find where your weight sits relative to your height — and what it actually means for your health risk.</p>
+        <div class="feat-link">Calculate now <span>→</span></div>
+      </a>
+      <a href="calculators/tdee.html" class="calc-feat-card">
+        <div class="feat-card-top"><div class="feat-icon">🔥</div><span class="feat-badge popular">Popular</span></div>
+        <div class="feat-name">Daily Calories (TDEE)</div>
+        <p class="feat-desc">How many calories does your body actually burn? Get a personalized energy target built around your real life.</p>
+        <div class="feat-link">Calculate now <span>→</span></div>
+      </a>
+      <a href="calculators/blood-pressure.html" class="calc-feat-card">
+        <div class="feat-card-top"><div class="feat-icon">❤️</div><span class="feat-badge popular">Popular</span></div>
+        <div class="feat-name">Blood Pressure Checker</div>
+        <p class="feat-desc">Understand what your systolic and diastolic numbers actually mean — and what stage your reading falls in.</p>
+        <div class="feat-link">Calculate now <span>→</span></div>
+      </a>
+      <a href="calculators/prediabetes-risk.html" class="calc-feat-card">
+        <div class="feat-card-top"><div class="feat-icon">💉</div><span class="feat-badge important">Important</span></div>
+        <div class="feat-name">Prediabetes Risk</div>
+        <p class="feat-desc">96 million Americans have prediabetes. 8 in 10 don't know. Check your risk in under 2 minutes.</p>
+        <div class="feat-link">Calculate now <span>→</span></div>
+      </a>
+      <a href="calculators/sleep-debt.html" class="calc-feat-card">
+        <div class="feat-card-top"><div class="feat-icon">😴</div><span class="feat-badge popular">Popular</span></div>
+        <div class="feat-name">Sleep Debt Calculator</div>
+        <p class="feat-desc">Calculate how much sleep your body is owed — and understand why being tired isn't always about last night.</p>
+        <div class="feat-link">Calculate now <span>→</span></div>
+      </a>
+      <a href="calculators/biological-age.html" class="calc-feat-card">
+        <div class="feat-card-top"><div class="feat-icon">⏳</div><span class="feat-badge new">New</span></div>
+        <div class="feat-name">Biological Age</div>
+        <p class="feat-desc">Your birthday and your body's age aren't the same number. See how your lifestyle affects how fast you're aging.</p>
+        <div class="feat-link">Calculate now <span>→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════════════════════════ -->
+<section class="section how-section">
+  <div class="container">
+    <div class="section-header center">
+      <p class="section-eyebrow">How It Works</p>
+      <h2 class="section-title">Simple as it should be</h2>
+    </div>
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Choose a calculator</h3>
+        <p>Browse by category or search for what you need. Every tool here is health-focused — nothing else.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Enter your numbers</h3>
+        <p>A few quick inputs — age, weight, measurements. We never store or share any of your data, ever.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Get your result + context</h3>
+        <p>See your score in clinical context, with clear guidance on what it means and what to do next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     TRUST PILLARS
+════════════════════════════════════════════════════════════════ -->
+<section class="section-sm trust-section">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon-wrap">🔬</div>
+        <h4>Clinical-Grade Formulas</h4>
+        <p>Every calculation uses the same validated medical formulas that clinicians and researchers rely on.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">🔒</div>
+        <h4>Your Data Stays Yours</h4>
+        <p>We never store, sell, or transmit your health data. All calculations happen locally in your browser.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">🌿</div>
+        <h4>Health-Only Focus</h4>
+        <p>No finance, no fitness gadgets, no distraction. Everything here is about your health — nothing else.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">💬</div>
+        <h4>Clear, Not Clinical</h4>
+        <p>Results are explained in plain language — precise enough to be useful, human enough to understand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     AMAZON PICKS
+════════════════════════════════════════════════════════════════ -->
+<section class="amz-section">
+  <div class="container">
+    <div class="amz-card">
+      <div class="amz-left">
+        <span class="amz-badge">🌿 SageMyHealth Picks</span>
+        <h2 class="amz-title">Health essentials, handpicked for you</h2>
+        <p class="amz-body">Top-rated products curated by category — because acting on your numbers should be as easy as calculating them.</p>
+      </div>
+      <div class="amz-right">
+        <div class="amz-cats">
+          <a href="https://amzn.to/3SlXjN7" target="_blank" rel="sponsored noopener" class="amz-cat">
+            <span class="amz-cat-inner">🌸 K Beauty Skincare</span><span class="amz-cat-arrow">→</span>
+          </a>
+          <a href="https://amzn.to/4vjG51q" target="_blank" rel="sponsored noopener" class="amz-cat">
+            <span class="amz-cat-inner">☀️ K Beauty Sunscreen</span><span class="amz-cat-arrow">→</span>
+          </a>
+          <a href="https://amzn.to/4xGmkTt" target="_blank" rel="sponsored noopener" class="amz-cat">
+            <span class="amz-cat-inner">🦷 Fluoride-Free Toothpaste</span><span class="amz-cat-arrow">→</span>
+          </a>
+          <a href="https://amzn.to/4vq1FBm" target="_blank" rel="sponsored noopener" class="amz-cat">
+            <span class="amz-cat-inner">🦠 Probiotics &amp; Prebiotics</span><span class="amz-cat-arrow">→</span>
+          </a>
+        </div>
+        <a href="https://amzn.to/4ewCbes" target="_blank" rel="sponsored noopener" class="amz-btn">
+          Browse all health essentials on Amazon &nbsp;→
+        </a>
+        <p class="amz-disclosure">As an Amazon Associate, SageMyHealth may earn a small commission from qualifying purchases — at no extra cost to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="calculators/assets/sage-logo-footer.png" alt="SageMyHealth" style="height:37px;width:auto;object-fit:contain;" />
+        </div>
+        <p>Health is lifelong. So is the practice of knowing your numbers. Precise tools, clear answers — every day.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Calculators</h5>
+        <ul>
+          <li><a href="calculators/bmi.html">BMI</a></li>
+          <li><a href="calculators/tdee.html">Daily Calories</a></li>
+          <li><a href="calculators/blood-pressure.html">Blood Pressure</a></li>
+          <li><a href="calculators/blood-glucose.html">Blood Glucose</a></li>
+          <li><a href="calculators/sleep-debt.html">Sleep Debt</a></li>
+          <li><a href="#categories">View All →</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>More Tools</h5>
+        <ul>
+          <li><a href="calculators/anxiety-score.html">Anxiety Score</a></li>
+          <li><a href="calculators/prediabetes-risk.html">Prediabetes Risk</a></li>
+          <li><a href="calculators/biological-age.html">Biological Age</a></li>
+          <li><a href="calculators/burnout-risk.html">Burnout Risk</a></li>
+          <li><a href="calculators/prevent-risk.html">PREVENT Risk</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Health Guides</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="mailto:hello@sagemyhealth.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer"><strong style="color:rgba(255,255,255,0.4)">Medical Disclaimer:</strong> SageMyHealth calculators are for informational purposes only and are not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider with questions about your health.</p>
+      <p class="footer-copy">© 2025 SageMyHealth.com — All rights reserved.</p>
+    </div>
+  </div>
 </footer>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCRIPTS (search + mobile menu — unchanged)
+════════════════════════════════════════════════════════════════ -->
 <script>
-{
-const IDX=[{"t": "How to Keep a Dog Health Journal (and Why Your Vet Will Thank You)", "u": "dog-health-journal.html", "c": "Health & Care", "k": "Five minutes a week of simple notes turns “I think something’s off” into a clear story your vet can act on. Here’s exactly what to track. A journal records your dog’s normal, so changes stand out early. Track five basics: weight, appetite, water, stool, and energy. Add sleeping breathing rate for seniors and dogs with heart concerns. Log every food change, medication, vaccine, and boarding stay with dates. Bring it to every vet visit. Patterns with dates help your vet more than memory. \n Dogs can’t tell us when something feels different. They show it in small ways: half a bowl left at dinner, an extra trip to the water dish, a slower climb up the stairs. One day, these things are easy to miss. Over three weeks they form a pattern, and patterns are what your veterinarian needs. \n A dog health journal is simply a dated record of your dog’s normal and of anything that changes. It doesn’t replace a vet. It makes every vet visit more useful. \n\n Why a journal helps \n \n  It defines “normal.”  You can’t notice a change in thirst if you never knew how much your dog usually drinks. \n  Memory is unreliable.  “When did the scratching start?” is hard to answer in an exam room. A dated note answers it in seconds. \n  It connects causes.  New treats on Monday, soft stool on Wednesday. Written down, the link is obvious. \n  It travels.  Boarding staff, pet sitters, and emergency clinics all work better with a one-page summary. \n \n\n Start with a one-page baseline \n Write this once, then update it when something changes. \n  \n  Baseline item  What to write down  \n  Basics  Name, breed or mix, date of birth (or estimated age), sex, spayed or neutered, microchip number  \n  Weight  Current weight and date. Weigh on the same scale each time.  \n  Food  Brand, formula, amount per meal, meals per day, treats and chews  \n  Medications and preventives  Name, dose, schedule, prescribing vet, start date  \n  Vaccines  Each vaccine, date given, and due date (copy from your vet’s records)  \n"}, {"t": "Dog Vaccine Schedule, Explained: Puppies, Adults, and Seniors", "u": "dog-vaccine-schedule.html", "c": "Health & Care", "k": "Core versus lifestyle vaccines, why puppies need a series, and how often adult dogs need boosters, in plain English. Core vaccines are recommended for every dog. Lifestyle (noncore) vaccines depend on where your dog lives and what it does. Puppies get a series of shots a few weeks apart, finishing at 16 weeks or older. After the first-year booster, many core vaccines are given every three years. Others, like leptospirosis, are yearly. Your vet tailors the schedule to your dog. This guide helps you ask good questions. \n Vaccines are one of the simplest, most effective ways to protect your dog. The schedule can still feel confusing: some shots are yearly, some every three years, and boarding facilities ask for others. This guide explains how it fits together so you can have a clear conversation with your vet. \n\n Core and lifestyle vaccines \n The American Animal Hospital Association (AAHA) publishes vaccination guidelines that many US veterinarians follow. They sort vaccines into two groups. \n  Core vaccines  are recommended for every dog because the diseases are widespread, serious, or can spread to people: \n \n  Distemper  \n  Adenovirus  (protects against infectious canine hepatitis) \n  Parvovirus  \n  Parainfluenza  (often included in the same combination shot) \n  Rabies  (also required by law in most of the US) \n  Leptospirosis , which AAHA added as a recommended core vaccine for all dogs in its 2024 update \n \n Distemper, adenovirus, parvovirus, and parainfluenza are usually given together in one combination shot. You may see it written as DAPP, DHPP, or DA2PP on your records. \n  Lifestyle (noncore) vaccines  depend on your dog’s risk: \n \n  Bordetella  (a common cause of “kennel cough”): often required for boarding, daycare, grooming, and training classes \n  Canine influenza:  for dogs in group settings or areas with outbreaks \n  Lyme disease:  for dogs in areas where Lyme-carrying ticks are common \n  Rattlesnake toxoid:  considered in some regions \n \n\n Why puppies need a series of shots \n"}, {"t": "Dog Food Allergy vs. Food Intolerance: What’s the Difference?", "u": "dog-food-allergy-vs-intolerance.html", "c": "Nutrition", "k": "One involves the immune system and often shows up as itchy skin. The other usually upsets the stomach. Here’s how vets tell them apart. A food allergy is an immune reaction. A food intolerance is not. Food allergies in dogs often show up as itchy skin, paws, and ears, or as repeat ear infections. The most commonly reported triggers are proteins such as beef, dairy, and chicken, not grains. The reliable way to diagnose a food allergy is a vet-guided elimination diet. Blood, saliva, and hair tests are not reliable. \n “My dog is allergic to chicken” is one of the most common things owners say, and sometimes it’s true. Often, though, what’s happening is something different, and the difference changes what you should do next. \n\n The short answer \n  \n    Food allergy  Food intolerance  \n  What’s happening  The immune system overreacts to an ingredient, usually a protein  The gut has trouble with a food. The immune system isn’t involved.  \n  Typical signs  Itchy skin, licking or chewing paws, ear infections, sometimes stomach upset  Gas, loose stool, vomiting, belly discomfort  \n  Amount needed  Even small amounts can trigger it  Often depends on how much was eaten  \n  Common examples  Beef, dairy, chicken, wheat  Rich or fatty food, sudden diet changes, dairy  \n  \n\n What a food allergy looks like \n Vets call it a cutaneous adverse food reaction, because in dogs it most often shows up in the skin. Common signs include: \n \n Itching that doesn’t follow the seasons \n Licking or chewing the paws \n Itchy ears or ear infections that keep coming back \n Itching around the face, armpits, belly, or rear \n Sometimes, loose stool or more frequent bowel movements \n \n Many other conditions cause the same signs, including environmental allergies (pollen, dust mites), fleas, and skin infections. That overlap is why food allergy can’t be confirmed by symptoms alone. \n\n The most common triggers \n A 2016 review of published studies, in  BMC Veterinary Research , found that the food allergens reported most ofte"}, {"t": "How to Prepare Your Dog for Boarding or Daycare", "u": "prepare-dog-for-boarding-daycare.html", "c": "Lifestyle", "k": "Vaccines to schedule early, the trial day most owners skip, and a packing list that makes drop-off calm for everyone. Book vaccines two or more weeks before the stay. Many facilities require rabies, DAPP, and Bordetella. Do a trial day or overnight first, especially for a first stay. Pack your dog’s own food, pre-portioned, to avoid a sudden diet change. Watch for coughing in the two weeks after pickup. \n A good boarding stay or daycare day starts weeks before drop-off. A little preparation means fewer surprises at check-in, a calmer dog, and less worry for you. \n\n Three to four weeks before \n Check vaccine requirements \n Each facility sets its own rules, so ask for their list in writing. Most require some or all of: \n \n  Rabies  \n  DAPP or DHPP  (the distemper and parvovirus combination shot) \n  Bordetella  (for kennel cough) \n Sometimes  canine influenza , a recent fecal test, and proof of flea and tick prevention \n \n Many facilities want vaccines given a week or more before the first visit so they have time to work. Canine influenza needs two doses a few weeks apart. Book your vet appointment early. Our  vaccine guide  explains what each one does. \n Tour the facility \n Ask to see where dogs sleep and play. Questions worth asking: \n \n How are dogs grouped by size and play style? \n What is the staff-to-dog ratio during group play? \n Is someone on site overnight? \n Which vet do you use in an emergency, and how will you reach me? \n Can you give medications, and how do you record them? \n \n\n One to two weeks before \n Do a trial run \n Most good daycares require a temperament evaluation. For boarding, a half-day or single overnight before a long trip lets your dog learn that you come back. It also lets staff learn your dog. \n Update ID \n Make sure the microchip is registered with your current phone number, and that your dog’s collar tag is readable. \n Write a one-page care sheet "}, {"t": "Senior Dog Basics: When Your Dog Becomes a Senior and What Changes", "u": "senior-dog-care-basics.html", "c": "Health & Care", "k": "Big dogs can be seniors at 7, small dogs closer to 12. Here’s what to watch for, what to ask your vet, and easy changes at home. AAHA defines a senior dog as one in the last 25% of its expected lifespan, so the age depends on size and breed. Senior dogs should see the vet about every six months, even if they seem healthy. Watch for changes in thirst, weight, mobility, sleep, and behavior. They’re often the first signs of a problem. Small changes at home, like rugs, ramps, and night lights, make a big difference. \n “Old age is not a disease” is a saying among vets. Getting older does bring changes, though, and catching them early often means more good years. Here’s how to know when your dog has become a senior and what to do about it. \n\n When is a dog a senior? \n There’s no single birthday. AAHA defines a senior dog as one in the last 25% of its estimated lifespan. Because smaller dogs tend to live longer: \n \n  Small breeds  may not be seniors until around 12 years old. \n  Large and giant breeds  can reach senior status as early as 7 to 8. \n \n Mixed breeds fall somewhere in between. Your vet can help you place your dog. \n\n Vet visits: twice a year \n AAHA recommends that senior dogs see their veterinarian every six months, even when they look healthy. Dogs age faster than we do, so six months can bring real change. A senior visit usually includes: \n \n A nose-to-tail physical exam, including a look at teeth and gums \n Weight and body condition \n Lab work such as blood and urine tests, which can find problems before signs show \n Questions about mobility, behavior, sleep, appetite, and thirst \n Parasite prevention, testing, and vaccines \n \n Bring notes. Your observations at home are some of the most useful information your vet gets. A  dog health journal  makes this easy. \n\n Common changes to watch for \n Stiffness and mobility \n Arthritis is one of the most common conditions in older dogs, and early treatment can help. Watch for slowness getting up, hesitating at stairs or the car, laggin"}, {"t": "Health & Care", "u": "health-care.html", "c": "Section", "k": "Vaccines, check-ups, senior care, and the everyday signs worth noticing."}, {"t": "Nutrition", "u": "nutrition.html", "c": "Section", "k": "Food labels, allergies, weight, and feeding at every life stage, explained without fads or miracle claims."}, {"t": "Lifestyle", "u": "lifestyle.html", "c": "Section", "k": "Daycare, boarding, travel, routines, and the small rituals of a good life with a dog."}, {"t": "Breeds", "u": "breeds/index.html", "c": "Section", "k": "Breed-by-breed health guides: what each breed is prone to, what to screen for, and questions to ask a breeder or your vet."}, {"t": "Shopping Guide", "u": "shopping-guide.html", "c": "Section", "k": "Practical gear picks chosen for safety, fit, and durability. We never recommend supplements or medications with health claims."}, {"t": "About Cappuccino", "u": "about.html", "c": "About", "k": "About Cappuccino"}, {"t": "Editorial Policy", "u": "editorial-policy.html", "c": "About", "k": "Editorial Policy"}, {"t": "Privacy Policy", "u": "privacy-policy.html", "c": "About", "k": "Privacy Policy"}, {"t": "Affiliate Disclosure", "u": "affiliate-disclosure.html", "c": "About", "k": "Affiliate Disclosure"}, {"t": "Medical Disclaimer", "u": "medical-disclaimer.html", "c": "About", "k": "Medical Disclaimer"}, {"t": "Contact", "u": "contact.html", "c": "About", "k": "Contact"}, {"t": "Labrador Retriever", "u": "breeds/labrador-retriever.html", "c": "Breed", "k": "Lab Sporting Friendly, eager, and endlessly food-motivated, the Lab is a family dog that also loves a job. Hip dysplasia Elbow dysplasia Weight gain Exercise-induced collapse Cruciate ligament tears Ear infections"}, {"t": "Golden Retriever", "u": "breeds/golden-retriever.html", "c": "Breed", "k": "Golden Sporting Gentle, devoted, and famously patient, the Golden is one of the easiest family dogs to love. Higher cancer risk Hemangiosarcoma Lymphoma Hip dysplasia Elbow dysplasia Allergic skin disease Hypothyroidism"}, {"t": "German Shepherd", "u": "breeds/german-shepherd.html", "c": "Breed", "k": "GSD, Alsatian Herding Confident, loyal, and highly trainable, the German Shepherd thrives with a job and a clear routine. Hip dysplasia Elbow dysplasia Degenerative myelopathy Bloat (GDV) Hemangiosarcoma Allergic skin disease"}, {"t": "German Shorthaired Pointer", "u": "breeds/german-shorthaired-pointer.html", "c": "Breed", "k": "GSP Sporting A tireless, versatile bird dog that wants to run, swim, and work beside you all day. Hip dysplasia Bloat (GDV) Eyelid problems Lymphoma"}, {"t": "Great Dane", "u": "breeds/great-dane.html", "c": "Breed", "k": " Working A gentle giant: dignified, friendly, and much calmer than his size suggests. Bloat (GDV) Dilated cardiomyopathy Osteosarcoma Hip dysplasia Wobbler syndrome Hypothyroidism"}, {"t": "Great Pyrenees", "u": "breeds/great-pyrenees.html", "c": "Breed", "k": "Pyr, Pyrenean Mountain Dog Working A calm, majestic livestock guardian that watches over its flock and its family. Hip dysplasia Bloat (GDV) Osteosarcoma Luxating patella"}, {"t": "Goldendoodle", "u": "breeds/goldendoodle.html", "c": "Breed", "k": "Groodle, Doodle Mixed A Golden Retriever and Poodle cross, popular for its friendly nature and fluffy coat. Hip dysplasia Elbow dysplasia Ear infections Allergic skin disease Progressive retinal atrophy"}, {"t": "Labradoodle", "u": "breeds/labradoodle.html", "c": "Breed", "k": "Doodle Mixed A Labrador and Poodle cross, first bred in Australia as a lower-shedding guide dog. Hip dysplasia Elbow dysplasia Ear infections Progressive retinal atrophy Addison's disease"}, {"t": "Breed directory", "u": "breeds/index.html", "c": "Breeds", "k": "find a breed dog breeds a-z compare size energy shedding"}];
-const b=document.querySelector('.menu-btn'),m=document.getElementById('mnav'),sb=document.querySelector('.search-btn'),sp=document.getElementById('search-panel'),q=document.getElementById('q'),ul=sp&&sp.querySelector('.results');
-const closeMenu=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')};
-const closeSearch=()=>{sp.hidden=true;sb.setAttribute('aria-expanded','false')};
-if(b&&m)b.addEventListener('click',()=>{closeSearch();const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
-const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const render=()=>{const t=q.value.trim().toLowerCase();if(!t){ul.innerHTML='';return}
- const words=t.split(/\s+/);const hits=IDX.map(r=>{const h=(r.t+' '+r.k).toLowerCase();let s=0;for(const w of words){if(r.t.toLowerCase().includes(w))s+=3;else if(h.includes(w))s+=1;else return null}return [s,r]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,8);
- ul.innerHTML=hits.length?hits.map(([,r])=>`<li><a href="${esc(r.u)}"><span class="tag">${esc(r.c)}</span>${esc(r.t)}</a></li>`).join(''):'<li class="none">No matches yet. Try “vaccine”, “senior”, or “food”.</li>'};
-if(sb&&sp){sb.addEventListener('click',()=>{closeMenu();sp.hidden=!sp.hidden;sb.setAttribute('aria-expanded',!sp.hidden);if(!sp.hidden)q.focus()});
- q.addEventListener('input',render);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeMenu()}})}
-for(const f of document.querySelectorAll('form[data-endpoint]')){
- f.addEventListener('submit',async e=>{e.preventDefault();const s=f.querySelector('.form-status');const ep=f.dataset.endpoint;
-  if(!ep){s.textContent='Thanks! Our form is being set up. Please email us at hello@cappuccino.pet for now.';return}
-  try{const r=await fetch(ep,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-   s.textContent=r.ok?'Thank you! We got it.':'Something went wrong. Please email hello@cappuccino.pet.';if(r.ok)f.reset()}
-  catch(err){s.textContent='Something went wrong. Please email hello@cappuccino.pet.'}});
-}
-}
+  function doSearch() {
+    var q = document.getElementById('searchInput').value.trim().toLowerCase();
+    if (!q) return;
+    var map = {
+      'how many weeks pregnant':'calculators/due-date.html',
+      'executive dysfunction':'calculators/executive-function.html',
+      'maintenance calorie':'calculators/tdee.html',
+      'energy availability':'calculators/energy-deficit-calculator.html',
+      'cardiovascular risk':'calculators/prevent-risk.html',
+      'insulin sensitivity':'calculators/insulin-sensitivity.html',
+      'heart disease risk':'calculators/prevent-risk.html',
+      'insulin resistance':'calculators/insulin-resistance.html',
+      'metabolic syndrome':'calculators/metabolic-syndrome.html',
+      'executive function':'calculators/executive-function.html',
+      'sleep deprivation':'calculators/sleep-debt.html',
+      'exercise calorie':'calculators/calories-burned.html',
+      'female hair loss':'calculators/female-hair-loss-screener.html',
+      'hair after birth':'calculators/postpartum-hair-loss.html',
+      'autistic burnout':'calculators/adhd-burnout.html',
+      'cognitive health':'calculators/cognitive-health.html',
+      'waist to height':'calculators/waist-to-height.html',
+      'calories burned':'calculators/calories-burned.html',
+      'women hair loss':'calculators/female-hair-loss-screener.html',
+      'postpartum hair':'calculators/postpartum-hair-loss.html',
+      'fasting insulin':'calculators/insulin-sensitivity.html',
+      'brain nutrition':'calculators/brain-nutrition-score.html',
+      'healthy weight':'calculators/healthy-weight.html',
+      'energy deficit':'calculators/energy-deficit-calculator.html',
+      'under fuelling':'calculators/energy-deficit-calculator.html',
+      'biological age':'calculators/biological-age.html',
+      'hair nutrition':'calculators/hair-nutrition-deficiency.html',
+      'blood pressure':'calculators/blood-pressure.html',
+      'menstrual iron':'calculators/menstrual-iron.html',
+      'adhd nutrition':'calculators/adhd-nutrition.html',
+      'mental clarity':'calculators/cognitive-health.html',
+      'mental fatigue':'calculators/brain-fatigue.html',
+      'how much sleep':'calculators/sleep-need.html',
+      'fertile window':'calculators/conception-window.html',
+      'saturated fat':'calculators/fat-intake-calculator.html',
+      'hair thinning':'calculators/hair-loss-risk.html',
+      'lung capacity':'calculators/lung-capacity.html',
+      'lung function':'calculators/lung-capacity.html',
+      'blood glucose':'calculators/blood-glucose.html',
+      'diabetes risk':'calculators/prediabetes-risk.html',
+      'brain fatigue':'calculators/brain-fatigue.html',
+      'sleep deficit':'calculators/sleep-debt.html',
+      'sleep quality':'calculators/sleep-quality.html',
+      'breast cancer':'calculators/breast-cancer-risk.html',
+      'ideal weight':'calculators/healthy-weight.html',
+      'carbohydrate':'calculators/carb-calculator.html',
+      'how much fat':'calculators/fat-intake-calculator.html',
+      'burn calorie':'calculators/calories-burned.html',
+      'underfueling':'calculators/energy-deficit-calculator.html',
+      'hair vitamin':'calculators/hair-nutrition-deficiency.html',
+      'target heart':'calculators/heart-rate.html',
+      '10 year risk':'calculators/ascvd-risk.html',
+      'hypertension':'calculators/blood-pressure.html',
+      'heavy period':'calculators/menstrual-iron.html',
+      'pre-diabetes':'calculators/prediabetes-risk.html',
+      'adhd burnout':'calculators/adhd-burnout.html',
+      'colon cancer':'calculators/colorectal-cancer-risk.html',
+      'bowel cancer':'calculators/colorectal-cancer-risk.html',
+      'dietary fat':'calculators/fat-intake-calculator.html',
+      'cardio zone':'calculators/heart-rate.html',
+      'stroke risk':'calculators/ascvd-risk.html',
+      'respiratory':'calculators/lung-capacity.html',
+      'period iron':'calculators/menstrual-iron.html',
+      'hypothyroid':'calculators/thyroid-fatigue.html',
+      'blood sugar':'calculators/blood-glucose.html',
+      'prediabetes':'calculators/prediabetes-risk.html',
+      'memory test':'calculators/cognitive-health.html',
+      'colonoscopy':'calculators/colorectal-cancer-risk.html',
+      'lung cancer':'calculators/lung-cancer-risk.html',
+      'fat intake':'calculators/fat-intake-calculator.html',
+      'heart rate':'calculators/heart-rate.html',
+      'focus test':'calculators/cognitive-health.html',
+      'brain food':'calculators/brain-nutrition-score.html',
+      'sleep need':'calculators/sleep-need.html',
+      'sleep debt':'calculators/sleep-debt.html',
+      'conception':'calculators/conception-window.html',
+      'colorectal':'calculators/colorectal-cancer-risk.html',
+      'body mass':'calculators/bmi.html',
+      'hydration':'calculators/water-intake.html',
+      'longevity':'calculators/biological-age.html',
+      'hair loss':'calculators/hair-loss-risk.html',
+      'heart age':'calculators/ascvd-risk.html',
+      'breathing':'calculators/lung-capacity.html',
+      'adhd diet':'calculators/adhd-nutrition.html',
+      'brain age':'calculators/brain-age.html',
+      'brain fog':'calculators/brain-fatigue.html',
+      'mind diet':'calculators/brain-nutrition-score.html',
+      'menstrual':'calculators/period-tracker.html',
+      'ovulation':'calculators/conception-window.html',
+      'fertility':'calculators/conception-window.html',
+      'pack year':'calculators/lung-cancer-risk.html',
+      'nutrition':'categories/nutrition-diet.html',
+      'pregnancy':'calculators/due-date.html',
+      'calories':'calculators/tdee.html',
+      'real age':'calculators/biological-age.html',
+      'cvd risk':'calculators/prevent-risk.html',
+      'ferritin':'calculators/iron-deficiency.html',
+      'low iron':'calculators/iron-deficiency.html',
+      'insomnia':'calculators/sleep-need.html',
+      'due date':'calculators/due-date.html',
+      'prostate':'calculators/prostate-cancer-risk.html',
+      'diabetes':'calculators/blood-glucose.html',
+      'calorie':'calculators/tdee.html',
+      'bio age':'calculators/biological-age.html',
+      'balding':'calculators/hair-loss-risk.html',
+      'prevent':'calculators/prevent-risk.html',
+      'anaemia':'calculators/anemia-screener.html',
+      'thyroid':'calculators/thyroid-fatigue.html',
+      'glucose':'calculators/blood-glucose.html',
+      'anxiety':'calculators/anxiety-score.html',
+      'burnout':'calculators/burnout-risk.html',
+      'masking':'calculators/adhd-burnout.html',
+      'smoking':'calculators/lung-cancer-risk.html',
+      'fitness':'categories/fitness-exercise.html',
+      'biotin':'calculators/hair-nutrition-deficiency.html',
+      'anemia':'calculators/anemia-screener.html',
+      'period':'calculators/period-tracker.html',
+      'cancer':'categories/cancer-risk.html',
+      'weight':'calculators/bmi.html',
+      'waist':'calculators/waist-to-height.html',
+      'carbs':'calculators/carb-calculator.html',
+      'water':'calculators/water-intake.html',
+      'red-s':'calculators/energy-deficit-calculator.html',
+      'ascvd':'calculators/ascvd-risk.html',
+      'panic':'calculators/anxiety-score.html',
+      'sleep':'calculators/sleep-need.html',
+      'cycle':'calculators/period-tracker.html',
+      'brain':'calculators/brain-fatigue.html',
+      'heart':'calculators/heart-rate.html',
+      'whtr':'calculators/waist-to-height.html',
+      'tdee':'calculators/tdee.html',
+      'carb':'calculators/carb-calculator.html',
+      'reds':'calculators/energy-deficit-calculator.html',
+      'iron':'calculators/iron-deficiency.html',
+      'homa':'calculators/insulin-sensitivity.html',
+      'psqi':'calculators/sleep-quality.html',
+      'gail':'calculators/breast-cancer-risk.html',
+      'hair':'calculators/hair-loss-risk.html',
+      'adhd':'calculators/adhd-burnout.html',
+      'bmi':'calculators/bmi.html',
+      'gad':'calculators/anxiety-score.html'
+    };
+    for (var key in map) {
+      if (q.includes(key)) { window.location.href = map[key]; return; }
+    }
+    document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+  }
+  document.getElementById('searchInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSearch();
+  });
+</script>
+
+<script>
+  function openMobileMenu() {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMobileMenu(); });
 </script>
 </body>
 </html>
