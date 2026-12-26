@@ -1,4 +1,4 @@
-// Cappuccino Health Journal API — Cloudflare Pages Function (functions/api/[[route]].js)
+// Cappuccino Pet Journal API — Cloudflare Pages Function (functions/api/[[route]].js)
 // Needs a D1 database bound to this Pages project as "DB". Tables are created automatically.
 
 const SCHEMA = [
@@ -15,25 +15,31 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS diet (id INTEGER PRIMARY KEY AUTOINCREMENT, pet_id INTEGER NOT NULL, types TEXT, product TEXT, amount TEXT, meals TEXT, start_date TEXT, end_date TEXT, notes TEXT)`,
   `CREATE TABLE IF NOT EXISTS meds (id INTEGER PRIMARY KEY AUTOINCREMENT, pet_id INTEGER NOT NULL, name TEXT, dose TEXT, frequency TEXT, reason TEXT, start_date TEXT, end_date TEXT, prescriber TEXT, notes TEXT)`,
   `CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY AUTOINCREMENT, pet_id INTEGER NOT NULL, kind TEXT, title TEXT, date TEXT, status TEXT, clinic TEXT, notes TEXT)`,
+  `CREATE TABLE IF NOT EXISTS doses (id INTEGER PRIMARY KEY AUTOINCREMENT, pet_id INTEGER NOT NULL, med_id TEXT, date TEXT, slot TEXT, text TEXT)`,
+  `CREATE TABLE IF NOT EXISTS routines (id INTEGER PRIMARY KEY AUTOINCREMENT, pet_id INTEGER NOT NULL, title TEXT, kind TEXT, time TEXT, amount TEXT, days TEXT, notes TEXT)`,
+  `CREATE TABLE IF NOT EXISTS contacts (id INTEGER PRIMARY KEY AUTOINCREMENT, pet_id INTEGER NOT NULL, name TEXT, role TEXT, phone TEXT, email TEXT, address TEXT, hours TEXT, notes TEXT)`,
   `CREATE INDEX IF NOT EXISTS i_pets ON pets(user_id)`,
   `CREATE INDEX IF NOT EXISTS i_sess ON sessions(user_id)`,
 ];
 
 // Which fields each collection accepts (anything else is ignored).
 const COLS = {
-  pets:      ["name","breed","sex","neutered","dob","microchip","color","notes","goal_low","goal_high","goal_unit"],
+  pets:      ["name","breed","sex","neutered","dob","microchip","color","notes","goal_low","goal_high","goal_unit","likes","dislikes","fears","habits"],
+  routines:  ["title","kind","time","amount","days","notes"],
+  contacts:  ["name","role","phone","email","address","hours","notes"],
   care:      ["title","kind","due_date","done_date","clinic","notes"],
   weights:   ["date","value","unit","notes"],
   measures:  ["date","neck","chest","length","height","unit","notes"],
   allergies: ["allergen","kind","reaction","severity","noted_on","notes"],
   labs:      ["date","kind","clinic","notes","vals"],
   diet:      ["types","product","amount","meals","start_date","end_date","notes"],
-  meds:      ["name","dose","frequency","reason","start_date","end_date","prescriber","notes"],
+  meds:      ["name","dose","frequency","schedule","times","days","reason","start_date","end_date","prescriber","notes"],
+  doses:     ["med_id","date","slot","text"],
   history:   ["kind","title","date","status","clinic","notes"],
 };
 const NUMERIC = new Set(["value","neck","chest","length","height"]);
-const CHILD = ["care","weights","measures","allergies","labs","diet","meds","history"];
-const ORDER = { care:"COALESCE(done_date,due_date) DESC", weights:"date ASC", measures:"date ASC", allergies:"id ASC", labs:"date ASC", diet:"COALESCE(start_date,'') DESC", meds:"COALESCE(start_date,'') DESC", history:"COALESCE(date,'') DESC" };
+const CHILD = ["care","weights","measures","allergies","labs","diet","meds","history","doses","routines","contacts"];
+const ORDER = { care:"COALESCE(done_date,due_date) DESC", weights:"date ASC", measures:"date ASC", allergies:"id ASC", labs:"date ASC", diet:"COALESCE(start_date,'') DESC", meds:"COALESCE(start_date,'') DESC", history:"COALESCE(date,'') DESC", doses:"date ASC", routines:"COALESCE(time,'99') ASC", contacts:"id ASC" };
 const SESSION_DAYS = 182; // stay signed in for about 6 months
 const RESET_MINUTES = 60;
 const enc = new TextEncoder();
@@ -42,7 +48,8 @@ let ready = false;
 async function init(db) {
   if (ready) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
-  for (const c of ["goal_low", "goal_high", "goal_unit"]) { try { await db.prepare(`ALTER TABLE pets ADD COLUMN ${c} TEXT`).run(); } catch {} } // newer columns on older databases
+  for (const c of ["goal_low", "goal_high", "goal_unit", "likes", "dislikes", "fears", "habits"]) { try { await db.prepare(`ALTER TABLE pets ADD COLUMN ${c} TEXT`).run(); } catch {} } // newer columns on older databases
+  for (const c of ["schedule", "times", "days"]) { try { await db.prepare(`ALTER TABLE meds ADD COLUMN ${c} TEXT`).run(); } catch {} }
   ready = true;
 }
 
@@ -301,10 +308,10 @@ async function sendResetEmail(env, to, link) {
   const from = env.RESET_FROM || "Cappuccino <hello@cappuccino.pet>";
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#332d2f;max-width:520px">
     <p style="font-size:22px;letter-spacing:.12em;margin:0 0 18px">CAPPUCCINO</p>
-    <p>We got a request to reset the password for your Cappuccino Health Journal account.</p>
+    <p>We got a request to reset the password for your Cappuccino Pet Journal account.</p>
     <p><a href="${link}" style="display:inline-block;background:#332d2f;color:#fff1db;padding:12px 22px;border-radius:3px;text-decoration:none;letter-spacing:.12em;font-size:13px">RESET PASSWORD</a></p>
     <p style="font-size:13px;color:#7a716b">This link works once and expires in ${RESET_MINUTES} minutes. If you didn't ask for this, you can ignore this email; your password won't change.</p></div>`;
-  const text = `Reset your Cappuccino Health Journal password:\n${link}\n\nThis link works once and expires in ${RESET_MINUTES} minutes. If you didn't ask for this, ignore this email.`;
+  const text = `Reset your Cappuccino Pet Journal password:\n${link}\n\nThis link works once and expires in ${RESET_MINUTES} minutes. If you didn't ask for this, ignore this email.`;
   try {
     const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { "authorization": "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
       body: JSON.stringify({ from, to: [to], subject: "Reset your Cappuccino password", html, text }) });
