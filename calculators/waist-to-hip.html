@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6K2H9YW2V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X6K2H9YW2V');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waist-to-Hip Ratio Calculator (WHR) — SageMyHealth</title>
+  <meta name="description" content="Calculate your waist-to-hip ratio (WHR) and see your risk level using WHO cut-offs for men and women. Find out whether your body shape points to higher heart and diabetes risk." />
+  <meta name="keywords" content="waist to hip ratio calculator, WHR calculator, waist hip ratio chart, healthy waist to hip ratio, apple vs pear body shape, abdominal obesity" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://sagemyhealth.com/calculators/waist-to-hip.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SageMyHealth" />
+  <meta property="og:title" content="Waist-to-Hip Ratio Calculator" />
+  <meta property="og:description" content="Calculate your waist-to-hip ratio (WHR) and see your risk level using WHO cut-offs for men and women. Find out whether your body shape points to higher heart and diabetes risk." />
+  <meta property="og:url" content="https://sagemyhealth.com/calculators/waist-to-hip.html" />
+  <meta property="og:image" content="https://sagemyhealth.com/calculators/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Waist-to-Hip Ratio Calculator" />
+  <meta name="twitter:description" content="Calculate your waist-to-hip ratio (WHR) and see your risk level using WHO cut-offs for men and women. Find out whether your body shape points to higher heart and diabetes risk." />
+  <meta name="twitter:image" content="https://sagemyhealth.com/calculators/assets/logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "Waist-to-Hip Ratio Calculator",
+    "description": "Calculate your waist-to-hip ratio (WHR) and see your risk level using WHO cut-offs for men and women. Find out whether your body shape points to higher heart and diabetes risk.",
+    "url": "https://sagemyhealth.com/calculators/waist-to-hip.html",
+    "publisher": { "@type": "Organization", "name": "SageMyHealth", "url": "https://sagemyhealth.com/" },
+    "isAccessibleForFree": true,
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sagemyhealth.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Weight & Body", "item": "https://sagemyhealth.com/categories/weight-body.html" },
+        { "@type": "ListItem", "position": 3, "name": "Waist-to-Hip Ratio Calculator", "item": "https://sagemyhealth.com/calculators/waist-to-hip.html" }
+      ]
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Brand-system tokens for variables this page referenced but never defined */
+    :root{--placeholder:#A3B2AA}
+
+    :root {
+      --sage: #5D7A66;
+      --sage-dark: #3D5044;
+      --sage-mid: #86AD95;
+      --sage-light: #BED0BF;
+      --sage-pale: #E9F2EB;
+      --sage-off: #F3FFF6;
+      --data: #6F9AC5;
+      --data-dark: #244368;
+      --data-pale: #E4EAF4;
+      --warm: #B99D8B;
+      --warm-pale: #F4EFEE;
+      --violet: #A496C8;
+      --violet-pale: #EBE6F6;
+      --text-dark: #1E2A23;
+      --text-mid: #4A5C52;
+      --text-light: #7A908A;
+      --white: #FFFFFF;
+      --bg: #FAFDF9;
+      --border: #D8E8DC;
+      --border-mid: #BED0BF;
+      --shadow-xs: 0 1px 3px rgba(61,80,68,0.05);
+      --shadow-sm: 0 2px 10px rgba(61,80,68,0.08);
+      --shadow-md: 0 4px 24px rgba(61,80,68,0.12);
+      --shadow-lg: 0 8px 40px rgba(61,80,68,0.16);
+      --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 100px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-dark); background: #F5F7FA; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* NAV */
+    .site-nav { position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; flex: 1; justify-content: center; }
+    .nav-links a { color: var(--text-mid); font-size: 15px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--sage); }
+        .nav-cta { background: var(--sage-dark); color: white; border: none; padding: 10px 22px; border-radius: var(--r-full); font-size: 14px; font-weight: 600; transition: background .2s, transform .15s; white-space: nowrap; display: inline-block; cursor: pointer; }
+    .nav-cta:hover { background: var(--sage); transform: translateY(-1px); }
+
+    /* PAGE */
+    .calc-page { padding: 36px 0 72px; }
+    .calc-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* BREADCRUMB */
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-light); margin-bottom: 24px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--sage); }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .bc-sep { color: var(--border-mid); }
+
+    /* PAGE HEADER */
+    .page-header { margin-bottom: 28px; }
+    .calc-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--sage); background: var(--white); padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; letter-spacing: .3px; border: 1px solid var(--border); }
+    .page-header h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: var(--text-dark); letter-spacing: -.5px; margin-bottom: 10px; line-height: 1.15; }
+    .page-header p { font-size: 15px; color: var(--text-mid); line-height: 1.7; max-width: 700px; }
+
+    /* TWO-COLUMN LAYOUT */
+    .calc-wrapper-inner { display: grid; grid-template-columns: 480px 1fr; gap: 24px; align-items: start; }
+
+    /* FORM CARD */
+    .form-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .form-card-header { padding: 24px 28px 0; }
+    .form-card-title { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .form-card-sub { font-size: 13px; color: var(--text-light); margin-bottom: 20px; }
+    .form-body { padding: 0 28px 28px; }
+
+    /* UNIT TOGGLE */
+    .unit-toggle { display: flex; background: var(--sage-pale); border-radius: var(--r-sm); padding: 3px; margin-bottom: 22px; }
+    .unit-btn { flex: 1; padding: 8px; border: none; background: transparent; font-size: 13px; font-weight: 600; color: var(--text-light); border-radius: 7px; transition: all .15s; }
+    .unit-btn.active { background: white; color: var(--sage); box-shadow: var(--shadow-xs); }
+
+    /* INPUTS */
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-label { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .input-sub { font-size: 11px; color: var(--text-light); margin-top: -4px; }
+
+    .measure-input { width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: var(--r); font-size: 20px; font-weight: 700; color: var(--text-dark); text-align: center; transition: border-color .2s, box-shadow .2s; background: white; -moz-appearance: textfield; }
+    .measure-input::-webkit-inner-spin-button, .measure-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+    .measure-input:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(59,106,58,0.12); }
+    .measure-input::placeholder { font-size: 16px; font-weight: 400; color: var(--placeholder); }
+    .input-unit { font-size: 11px; font-weight: 600; color: var(--text-light); text-align: center; margin-top: 4px; letter-spacing: .3px; text-transform: uppercase; }
+    .error-msg { color: #DC2626; font-size: 12px; margin-top: 4px; display: none; }
+
+    /* HOW TO MEASURE */
+    .measure-tip { background: var(--sage-pale); border-radius: var(--r); padding: 14px 16px; margin-bottom: 20px; }
+    .measure-tip-title { font-size: 12px; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+    .measure-tip p { font-size: 12px; color: var(--text-mid); line-height: 1.7; }
+    .measure-tip strong { color: var(--text-dark); }
+
+    .calc-btn { width: 100%; background: var(--sage); color: white; border: none; padding: 14px; border-radius: var(--r); font-size: 16px; font-weight: 700; transition: all .18s; }
+    .calc-btn:hover { background: var(--sage-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .calc-btn:active { transform: translateY(0); }
+
+    /* RESULTS COL */
+    .results-col { display: flex; flex-direction: column; gap: 20px; }
+
+    /* RESULT CARD */
+    .result-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; display: none; }
+    .result-card.visible { display: block; animation: slideUp .35s ease; }
+    @keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    .result-band { height: 6px; width: 100%; }
+    .result-body { padding: 24px; }
+
+    /* Ratio display */
+    .ratio-display { text-align: center; margin-bottom: 8px; }
+    .ratio-num { font-size: 68px; font-weight: 800; letter-spacing: -3px; line-height: 1; }
+    .ratio-label { font-size: 13px; color: var(--text-light); margin-top: 4px; margin-bottom: 20px; text-align: center; }
+
+    /* Rule of 0.5 */
+    .half-rule { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; background: var(--sage-pale); border-radius: var(--r); margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .half-icon { font-size: 22px; }
+    .half-text { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+    .half-text strong { color: var(--text-dark); display: block; font-size: 14px; }
+
+    /* Severity scale */
+    .sev-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .sev-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--r-sm); border: 1.5px solid transparent; }
+    .sev-item.active { border-color: currentColor; }
+    .sev-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .sev-name { font-size: 13px; font-weight: 600; flex: 1; }
+    .sev-range { font-size: 12px; color: var(--text-light); }
+    .sev-risk { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+
+    /* Category colors */
+    .c-slim-under { color: #4F46E5; }
+    .c-healthy { color: #16A34A; }
+    .c-overweight { color: #D97706; }
+    .c-high { color: #EA580C; }
+    .c-very-high { color: #DC2626; }
+
+    .bg-slim-under { background: #EEF2FF; }
+    .bg-healthy    { background: #F0FDF4; }
+    .bg-overweight { background: #FEFCE8; }
+    .bg-high       { background: #FFF7ED; }
+    .bg-very-high  { background: #FEF2F2; }
+
+    .band-slim-under { background: linear-gradient(90deg, #818CF8, #4F46E5); }
+    .band-healthy    { background: linear-gradient(90deg, #4ADE80, #16A34A); }
+    .band-overweight { background: linear-gradient(90deg, #FCD34D, #D97706); }
+    .band-high       { background: linear-gradient(90deg, #FB923C, #EA580C); }
+    .band-very-high  { background: linear-gradient(90deg, #F87171, #DC2626); }
+
+    .risk-slim-under { background: #EEF2FF; color: #4338CA; }
+    .risk-healthy    { background: #DCFCE7; color: #166534; }
+    .risk-overweight { background: #FEF9C3; color: #854D0E; }
+    .risk-high       { background: #FFEDD5; color: #9A3412; }
+    .risk-very-high  { background: #FEE2E2; color: #991B1B; }
+
+    /* Message */
+    .msg-block { border-radius: var(--r); padding: 18px; margin-bottom: 16px; border-left: 4px solid; }
+    .msg-block h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); }
+    .msg-block p  { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+    .tips-title { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+    .tips-list li::before { content: '✤'; color: var(--sage); font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+
+    /* INFO CARDS */
+    .info-card { background: white; border-radius: var(--r-xl); box-shadow: var(--shadow-sm); padding: 22px 24px; }
+    .info-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+    .info-card p  { font-size: 13px; color: var(--text-mid); line-height: 1.75; }
+    .info-card p + p { margin-top: 10px; }
+
+    /* Compare BMI */
+    .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .compare-card { background: var(--sage-pale); border-radius: var(--r); padding: 14px; }
+    .compare-card-title { font-size: 12px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .compare-card p { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+
+    /* RELATED */
+    .related-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .related-card { background: white; border: 1.5px solid var(--border); border-radius: var(--r); padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: all .18s; }
+    .related-card:hover { border-color: var(--sage); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .related-icon { width: 36px; height: 36px; background: var(--sage-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .related-info strong { display: block; font-size: 13px; font-weight: 600; }
+    .related-info span  { font-size: 11px; color: var(--text-light); }
+
+    /* DISCLAIMER */
+    .note-block { background: var(--sage-pale); border-radius: var(--r); padding: 13px 16px; font-size: 12px; color: var(--text-light); line-height: 1.7; display: flex; gap: 8px; align-items: flex-start; }
+    .note-block svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* FOOTER */
+    .site-footer { background: var(--sage-dark); color: rgba(255,255,255,.5); padding: 48px 0 0; margin-top: 48px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 40px; }
+    .footer-logo { display: flex; align-items: center; gap: 8px; color: white; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; max-width: 260px; color: rgba(255,255,255,.45); }
+    .footer-col h5 { color: white; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { font-size: 14px; color: rgba(255,255,255,.45); transition: color .2s; }
+    .footer-col a:hover { color: rgba(255,255,255,.9); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; display: flex; flex-direction: column; gap: 6px; }
+    .footer-disclaimer { font-size: 12px; color: rgba(255,255,255,.28); line-height: 1.7; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.28); }
+
+    @media (max-width: 900px) {
+      .calc-wrapper-inner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 660px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex !important; }
+      .nav-cta { display: none; }
+      .related-grid { grid-template-columns: 1fr; }
+      .compare-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  
+    /* ── MOBILE HAMBURGER ────────────────────────────── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      background: none; border: none; padding: 8px; margin-left: 8px;
+      border-radius: 8px; cursor: pointer; transition: background .15s; flex-shrink: 0;
+    }
+    .nav-hamburger:hover { background: var(--sage-light, #EBF2EC); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2.5px;
+      background: var(--text-dark, #1A2E1E); border-radius: 2px; transition: all .2s;
+    }
+    /* ── MOBILE DRAWER ───────────────────────────────── */
+    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; }
+    .mobile-menu.open { display: block; }
+    .mobile-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.45); backdrop-filter: blur(2px); }
+    .mobile-drawer {
+      position: absolute; top: 0; right: 0;
+      width: min(300px, 84vw); height: 100%;
+      background: #fff; display: flex; flex-direction: column;
+      box-shadow: -4px 0 40px rgba(0,0,0,.18);
+      animation: drawerIn .22s cubic-bezier(.22,.61,.36,1);
+    }
+    @keyframes drawerIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+    .mobile-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 20px 14px; border-bottom: 1px solid var(--border, #E2EBE4);
+    }
+    .mobile-drawer-logo { font-size: 15px; font-weight: 700; color: var(--text-dark, #1A2E1E); }
+    .mobile-close {
+      background: none; border: none; font-size: 20px; padding: 4px 8px;
+      cursor: pointer; color: var(--text-light, #718096); border-radius: 6px; line-height: 1;
+      transition: background .15s, color .15s;
+    }
+    .mobile-close:hover { background: var(--sage-light, #EBF2EC); color: var(--text-dark, #1A2E1E); }
+    .mobile-nav-links { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: 12px;
+      font-size: 16px; font-weight: 600; color: var(--text-dark, #1A2E1E);
+      text-decoration: none; transition: background .15s, color .15s;
+    }
+    .mobile-nav-link:hover { background: var(--sage-pale); color: var(--sage, #3B6A3A); }
+    .mobile-link-icon {
+      width: 40px; height: 40px; background: var(--sage-light, #EBF2EC);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .mobile-browse-btn {
+      display: block; margin: 0 12px 20px; padding: 14px;
+      background: var(--sage-dark); color: #fff; border-radius: var(--r-full);
+      font-size: 15px; font-weight: 700; text-align: center;
+      text-decoration: none; transition: background .15s;
+    }
+    .mobile-browse-btn:hover { background: var(--sage); }
+
+    /* Waist-to-hip additions (built from the waist-to-height components) */
+    .sex-group { margin-bottom: 18px; }
+    .sex-group .input-label { display: block; margin-bottom: 8px; }
+    .sex-group .unit-toggle { margin-bottom: 6px; }
+    .sex-group .input-sub { margin-top: 0; }
+    .metric-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .metric { background: var(--sage-pale); border-radius: var(--r-sm); padding: 12px 14px; }
+    .metric-label { font-size: 11px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: .4px; }
+    .metric-value { font-size: 18px; font-weight: 800; color: var(--text-dark); margin: 2px 0 6px; }
+    .metric-cut { font-size: 11px; color: var(--text-light); margin-bottom: 6px; }
+    .metric .sev-risk { display: inline-block; }
+    @media (max-width: 520px) { .metric-pair { grid-template-columns: 1fr; } }
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is waist-to-hip ratio better than BMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For heart attack risk, the evidence favours it. In the INTERHEART study of about 27,000 people across 52 countries, waist-to-hip ratio showed a strong, graded link with heart attack, while BMI's link largely disappeared once waist-to-hip ratio was taken into account. BMI can't tell where fat is stored; waist-to-hip ratio can."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are the cut-offs different for men and women?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Women naturally carry more fat around the hips and thighs, partly because of oestrogen and pelvic shape, so a healthy female waist-to-hip ratio is lower. The World Health Organization therefore uses 0.85 for women and 0.90 for men as the point where risk of metabolic complications rises substantially."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use waist-to-hip or waist-to-height ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both measure central fat, and they work well together. Waist-to-height ratio uses one simple goal for everyone — keep your waist below half your height. Waist-to-hip ratio adds information about your hips, where fat is metabolically less harmful. If both are in the healthy range, that is reassuring."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When can waist-to-hip ratio be misleading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you lose fat from your waist and hips at the same time, the ratio may barely change even though your health is improving — so track your waist measurement too. Results are not valid during pregnancy, and they can be skewed by very muscular hips or by measuring at the wrong spot. Cut-offs were developed mainly in European populations, and lower waist thresholds are often used for people of Asian ancestry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does waist-to-hip ratio change after menopause?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often, yes. As oestrogen falls, fat storage tends to shift from the hips towards the abdomen, so waist-to-hip ratio can rise even if weight stays the same. That shift is one reason heart disease risk increases after menopause, and it is a good time to start tracking your waist."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="assets/sage-logo-header.png" alt="SageMyHealth" style="height:47px;width:auto;object-fit:contain;" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html#categories">Calculators</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../blog.html">Health Guides</a></li>
+    </ul>
+    <a href="../index.html#categories" class="nav-cta">Browse All</a>
+    <button class="nav-hamburger" id="nav-hamburger"
+            onclick="openMobileMenu()" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
+  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-head">
+      <img src="assets/sage-logo-header.png" alt="SageMyHealth" style="height:32px;width:auto;object-fit:contain;"/>
+      <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="../index.html#categories" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F9EE;</span>Calculators
+      </a>
+      <a href="../about.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F49A;</span>About
+      </a>
+      <a href="../blog.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <span class="mobile-link-icon">&#x1F4D6;</span>Health Guides
+      </a>
+    </nav>
+    <a href="../index.html#categories" class="mobile-browse-btn" onclick="closeMobileMenu()">Browse All Calculators &#x2192;</a>
+  </div>
+</div>
+
+<!-- PAGE -->
+<main class="calc-page">
+  <div class="calc-wrapper">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="bc-sep">›</span>
+      <a href="../categories/weight-body.html">Weight &amp; Body</a>
+      <span class="bc-sep">›</span>
+      <span>Waist-to-Hip Ratio</span>
+    </nav>
+
+    <header class="page-header">
+      <div class="calc-tag">⚖️ Weight &amp; Body</div>
+      <h1>Waist-to-Hip Ratio Calculator</h1>
+      <p>Your waist-to-hip ratio (WHR) shows where your body stores fat — around the middle or around the hips. It is one of the strongest simple predictors of heart disease and type 2 diabetes. Enter two measurements to see your ratio against the World Health Organization cut-offs.</p>
+    </header>
+
+    <div class="calc-wrapper-inner">
+
+      <!-- FORM CARD -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <div class="form-card-title">Enter your measurements</div>
+          <div class="form-card-sub">Use a soft tape measure. Both measurements must be in the same unit.</div>
+        </div>
+        <div class="form-body">
+
+          <!-- Sex -->
+          <div class="sex-group">
+            <span class="input-label" id="sex-label">Sex</span>
+            <div class="unit-toggle" role="group" aria-labelledby="sex-label">
+              <button class="unit-btn" id="btn-female" onclick="setSex('female')">Female</button>
+              <button class="unit-btn" id="btn-male" onclick="setSex('male')">Male</button>
+            </div>
+            <div class="input-sub">WHO cut-offs differ for men and women.</div>
+            <div class="error-msg" id="sex-err">Please choose female or male</div>
+          </div>
+
+          <!-- Unit toggle -->
+          <div class="unit-toggle" role="group" aria-label="Unit system">
+            <button class="unit-btn active" id="btn-cm" onclick="setUnit('cm')">Centimetres (cm)</button>
+            <button class="unit-btn" id="btn-in" onclick="setUnit('in')">Inches (in)</button>
+          </div>
+
+          <div class="input-row">
+            <div class="input-group">
+              <label class="input-label" for="waist">Waist</label>
+              <div class="input-sub">Midway: lowest rib to hip bone</div>
+              <input class="measure-input" type="number" id="waist" placeholder="80" min="40" max="200" step="0.1" inputmode="decimal" />
+              <div class="input-unit" id="waist-unit">cm</div>
+              <div class="error-msg" id="waist-err">Please enter a valid waist measurement</div>
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="hip">Hips</label>
+              <div class="input-sub">Widest part of buttocks</div>
+              <input class="measure-input" type="number" id="hip" placeholder="98" min="50" max="200" step="0.1" inputmode="decimal" />
+              <div class="input-unit" id="hip-unit">cm</div>
+              <div class="error-msg" id="hip-err">Please enter a valid hip measurement</div>
+            </div>
+          </div>
+          <div class="error-msg" id="ratio-err" style="margin:-10px 0 16px">These measurements don't look right together — check that waist and hips aren't swapped.</div>
+
+          <!-- How to measure -->
+          <div class="measure-tip">
+            <div class="measure-tip-title">How to measure (WHO method)</div>
+            <p>Stand relaxed with feet together and breathe out normally. <strong>Waist:</strong> place the tape midway between your lowest rib and the top of your hip bone. <strong>Hips:</strong> wrap it around the widest part of your buttocks. Keep the tape level and snug without pressing into the skin, and average two readings.</p>
+          </div>
+
+          <button class="calc-btn" onclick="calculate()">Calculate my ratio</button>
+        </div>
+      </div>
+
+      <!-- RESULTS COL -->
+      <div class="results-col">
+
+        <!-- RESULT CARD -->
+        <div class="result-card" id="result-card">
+          <div class="result-band" id="result-band"></div>
+          <div class="result-body">
+
+            <div class="ratio-display">
+              <div class="ratio-num" id="r-ratio">—</div>
+            </div>
+            <div class="ratio-label">Waist-to-Hip Ratio</div>
+
+            <!-- WHO threshold -->
+            <div class="half-rule">
+              <div class="half-icon" id="half-icon">📏</div>
+              <div class="half-text">
+                <strong id="half-verdict">—</strong>
+                <span id="half-sub">—</span>
+              </div>
+            </div>
+
+            <!-- Both WHO measures -->
+            <div class="metric-pair">
+              <div class="metric">
+                <div class="metric-label">Waist-to-hip ratio</div>
+                <div class="metric-value" id="m-whr">—</div>
+                <div class="metric-cut" id="m-whr-cut">—</div>
+                <span class="sev-risk" id="m-whr-chip">—</span>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Waist circumference</div>
+                <div class="metric-value" id="m-wc">—</div>
+                <div class="metric-cut" id="m-wc-cut">—</div>
+                <span class="sev-risk" id="m-wc-chip">—</span>
+              </div>
+            </div>
+
+            <!-- Severity scale -->
+            <div class="sev-row">
+              <div class="sev-item c-healthy" id="sev-low">
+                <div class="sev-dot" style="background:#16A34A"></div>
+                <div class="sev-name">Lower risk</div>
+                <div class="sev-range" id="range-low">—</div>
+                <div class="sev-risk risk-healthy">Low</div>
+              </div>
+              <div class="sev-item c-overweight" id="sev-inc">
+                <div class="sev-dot" style="background:#D97706"></div>
+                <div class="sev-name">Increased risk</div>
+                <div class="sev-range" id="range-inc">—</div>
+                <div class="sev-risk risk-overweight">Increased</div>
+              </div>
+              <div class="sev-item c-very-high" id="sev-sub">
+                <div class="sev-dot" style="background:#DC2626"></div>
+                <div class="sev-name">Substantially increased</div>
+                <div class="sev-range" id="range-sub">—</div>
+                <div class="sev-risk risk-very-high">High</div>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="msg-block" id="msg-block">
+              <h3 id="msg-heading">—</h3>
+              <p id="msg-body">—</p>
+            </div>
+
+            <p class="tips-title">What to do next:</p>
+            <ul class="tips-list" id="tips-list"></ul>
+
+          </div>
+        </div>
+
+        <!-- WHY WHR -->
+        <div class="info-card">
+          <h3>Why waist-to-hip ratio matters</h3>
+          <p>Fat stored deep in the abdomen — <strong>visceral fat</strong> — is metabolically active. It releases inflammatory signals and fatty acids straight to the liver, driving insulin resistance, high blood pressure and unhealthy cholesterol. Fat on the hips and thighs behaves very differently and may even be protective.</p>
+          <p>Waist-to-hip ratio captures that difference in a single number, which is why it predicts heart attack risk better than weight or BMI alone.</p>
+        </div>
+
+        <!-- Apple vs pear -->
+        <div class="info-card">
+          <h3>Apple or pear: why shape matters</h3>
+          <div class="compare-row">
+            <div class="compare-card">
+              <div class="compare-card-title">🍎 Apple shape (higher ratio)</div>
+              <p>Fat concentrated around the waist and abdomen. Linked to higher risk of heart disease, type 2 diabetes, fatty liver and high blood pressure. More common in men and after menopause.</p>
+            </div>
+            <div class="compare-card">
+              <div class="compare-card-title">🍐 Pear shape (lower ratio)</div>
+              <p>Fat carried more on the hips and thighs. Associated with a more favourable metabolic profile for the same body weight. More common in women before menopause.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related calculators -->
+        <div>
+          <p class="related-title">You might also like</p>
+          <div class="related-grid">
+            <a href="waist-to-height.html" class="related-card">
+              <div class="related-icon">📏</div>
+              <div class="related-info"><strong>Waist-to-Height Ratio</strong><span>Keep your waist under half your height</span></div>
+            </a>
+            <a href="bmi.html" class="related-card">
+              <div class="related-icon">⚖️</div>
+              <div class="related-info"><strong>BMI Calculator</strong><span>Body mass index</span></div>
+            </a>
+            <a href="metabolic-syndrome.html" class="related-card">
+              <div class="related-icon">⚡</div>
+              <div class="related-info"><strong>Metabolic Syndrome</strong><span>5-factor risk check</span></div>
+            </a>
+            <a href="insulin-resistance.html" class="related-card">
+              <div class="related-icon">🩸</div>
+              <div class="related-info"><strong>Insulin Resistance</strong><span>Early metabolic warning signs</span></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="note-block">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#9CA3AF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span><strong>NOTE:</strong> This calculator is for educational purposes only and is intended for adults. It is not valid during pregnancy. Waist-to-hip ratio is one indicator among many — it does not measure total body fat, muscle mass, or individual health history. Always discuss your results with a healthcare provider before making changes to your health plan.</span>
+        </div>
+
+      </div><!-- /.results-col -->
+    </div><!-- /.calc-wrapper-inner -->
+  </div>
+
+<style>
+.calc-editorial{padding:36px 0 12px;border-top:2px solid #E2EAE4;margin-top:40px}
+.calc-editorial-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.editorial-h2{font-size:21px;font-weight:700;color:#1a2e1a;margin:0 0 16px;line-height:1.3}
+.editorial-intro{font-size:15px;color:#374151;line-height:1.8;margin-bottom:20px}
+.editorial-h3{font-size:13px;font-weight:700;color:#3B6A3A;text-transform:uppercase;letter-spacing:.08em;margin:26px 0 10px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:4px}
+.score-cell{border-radius:8px;padding:12px 14px;border:1px solid #C8D9CC}
+.score-cell-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.score-cell-range{font-size:12px;color:#718096;margin-bottom:5px}
+.score-cell-desc{font-size:13px;color:#374151;line-height:1.55}
+.score-cell.green{background:#F0FDF4;border-color:#86EFAC}.score-cell.green .score-cell-label{color:#166534}
+.score-cell.yellow{background:#FFFBEB;border-color:#FCD34D}.score-cell.yellow .score-cell-label{color:#92400E}
+.score-cell.orange{background:#FFF7ED;border-color:#FDBA74}.score-cell.orange .score-cell-label{color:#9A3412}
+.score-cell.red{background:#FEF2F2;border-color:#FCA5A5}.score-cell.red .score-cell-label{color:#991B1B}
+.score-cell.blue{background:#EFF6FF;border-color:#93C5FD}.score-cell.blue .score-cell-label{color:#1E40AF}
+.score-cell.purple{background:#F5F3FF;border-color:#C4B5FD}.score-cell.purple .score-cell-label{color:#5B21B6}
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps}
+.editorial-steps li{counter-increment:steps;display:flex;gap:12px;margin-bottom:12px;font-size:14px;color:#374151;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;min-width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+.faq-block{margin:0 0 4px}
+.faq-item{border:1px solid #C8D9CC;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.faq-item summary{padding:13px 16px;font-size:14px;font-weight:600;color:#1a2e1a;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;background:#F9FCF9;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"\002B";font-size:16px;color:#3B6A3A;flex-shrink:0}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item[open] summary{background:#EBF2EC}
+.faq-answer{padding:4px 16px 14px;font-size:14px;color:#4A5568;line-height:1.75;border-top:1px solid #E2EAE4;background:#fff}
+</style>
+<style>.score-grid{grid-template-columns:repeat(3,1fr)!important;gap:12px}.score-cell{border-radius:10px;padding:16px 18px}.score-cell-desc{font-size:14px}@media(max-width:900px){.score-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:560px){.score-grid{grid-template-columns:1fr!important}}</style>
+
+<!-- ── EDITORIAL CONTENT ── -->
+<section class="calc-editorial">
+<div class="calc-editorial-inner">
+<h2 class="editorial-h2">Understanding Your Waist-to-Hip Ratio</h2>
+<p class="editorial-intro">Waist-to-hip ratio compares the circumference of your waist with that of your hips, and so describes how your body distributes fat. A higher ratio means more fat is stored around the abdomen &#8212; the “apple” pattern &#8212; where visceral fat surrounds the liver and other organs and actively disrupts blood sugar, blood pressure and cholesterol. In the INTERHEART study of about 27,000 people across 52 countries, waist-to-hip ratio had a strong, graded relationship with heart attack: people in the highest fifth had roughly two and a half times the odds of those in the lowest, and the ratio accounted for far more of the population&#8217;s heart attack risk than BMI did. The World Health Organization uses waist-to-hip ratio alongside waist circumference to identify abdominal obesity.</p>
+<p class="editorial-h3">What Your Score Means</p>
+<div class="score-grid"><div class="score-cell green"><div class="score-cell-label">Lower Risk</div><div class="score-cell-range">Men under 0.90 · Women under 0.85</div><div class="score-cell-desc">Fat is distributed in a lower-risk pattern, and waist size is below the WHO action level. Keep up the habits that support this and re-measure once or twice a year.</div></div><div class="score-cell yellow"><div class="score-cell-label">Increased Risk</div><div class="score-cell-range">Ratio below cut-off, but waist 94&#8211;101 cm (men) or 80&#8211;87 cm (women)</div><div class="score-cell-desc">Your ratio looks fine, but waist size on its own signals rising risk. Small reductions in waist circumference now are the easiest to achieve and maintain.</div></div><div class="score-cell red"><div class="score-cell-label">Substantially Increased</div><div class="score-cell-range">Men 0.90+ · Women 0.85+, or waist 102+ cm (men) / 88+ cm (women)</div><div class="score-cell-desc">The WHO threshold for abdominal obesity. Risk of type 2 diabetes and heart disease is substantially higher. A metabolic health check and a plan to reduce waist size are recommended.</div></div></div>
+<style>
+/* What to Do Next — shared layout: number · title (1/3) · description (2/3), even spacing */
+.editorial-steps{list-style:none;padding:0;margin:0 0 4px;counter-reset:steps;display:flex;flex-direction:column;gap:20px}
+.editorial-steps li{counter-increment:steps;display:grid;grid-template-columns:24px calc((100% - 24px) / 3 - 36px) 1fr;column-gap:12px;align-items:start;margin:0;font-size:14px;line-height:1.7}
+.editorial-steps li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:24px;height:24px;background:#3B6A3A;color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+.editorial-steps li strong{font-weight:700;color:#1a2e1a;line-height:1.5}
+.editorial-steps .step-desc{color:#374151;line-height:1.7}
+@media(max-width:760px){.editorial-steps li{grid-template-columns:24px 1fr;row-gap:4px}.editorial-steps .step-desc{grid-column:2}}
+</style>
+<p class="editorial-h3">What to Do Next</p>
+<ol class="editorial-steps">
+<li><strong>Measure the WHO way, every time.</strong><span class="step-desc">Waist midway between your lowest rib and the top of your hip bone; hips at the widest part of your buttocks. Stand relaxed, breathe out normally, keep the tape level, and average two readings. Consistent technique matters more than a perfect tape.</span></li>
+<li><strong>Target your waist, not just the scale.</strong><span class="step-desc">Visceral fat responds well to aerobic exercise &#8212; 150 minutes or more a week of brisk walking, cycling or swimming reduces it even when body weight barely changes. Adding strength training twice a week helps protect muscle.</span></li>
+<li><strong>Check the numbers that travel with central fat.</strong><span class="step-desc">A higher ratio often goes hand in hand with raised blood pressure, blood sugar and triglycerides. Ask your doctor for a blood pressure reading, HbA1c or fasting glucose, and a cholesterol panel if you haven&#8217;t had them recently.</span></li>
+<li><strong>Re-measure every 4&#8211;8 weeks, and track your waist too.</strong><span class="step-desc">If you lose fat from your waist and hips together, your ratio may barely move even as your health improves. Recording your waist circumference alongside the ratio shows progress the ratio alone can hide.</span></li>
+</ol>
+<p class="editorial-h3">Frequently Asked Questions</p>
+<div class="faq-block">
+<details class="faq-item"><summary>Is waist-to-hip ratio better than BMI?</summary><div class="faq-answer"><p>For heart attack risk, the evidence favours it. In the INTERHEART study of about 27,000 people across 52 countries, waist-to-hip ratio showed a strong, graded link with heart attack, while BMI's link largely disappeared once waist-to-hip ratio was taken into account. BMI can't tell where fat is stored; waist-to-hip ratio can.</p></div></details>
+<details class="faq-item"><summary>Why are the cut-offs different for men and women?</summary><div class="faq-answer"><p>Women naturally carry more fat around the hips and thighs, partly because of oestrogen and pelvic shape, so a healthy female waist-to-hip ratio is lower. The World Health Organization therefore uses 0.85 for women and 0.90 for men as the point where risk of metabolic complications rises substantially.</p></div></details>
+<details class="faq-item"><summary>Should I use waist-to-hip or waist-to-height ratio?</summary><div class="faq-answer"><p>Both measure central fat, and they work well together. Waist-to-height ratio uses one simple goal for everyone &#8212; keep your waist below half your height. Waist-to-hip ratio adds information about your hips, where fat is metabolically less harmful. If both are in the healthy range, that is reassuring.</p></div></details>
+<details class="faq-item"><summary>When can waist-to-hip ratio be misleading?</summary><div class="faq-answer"><p>If you lose fat from your waist and hips at the same time, the ratio may barely change even though your health is improving &#8212; so track your waist measurement too. Results are not valid during pregnancy, and they can be skewed by very muscular hips or by measuring at the wrong spot. Cut-offs were developed mainly in European populations, and lower waist thresholds are often used for people of Asian ancestry.</p></div></details>
+<details class="faq-item"><summary>Does waist-to-hip ratio change after menopause?</summary><div class="faq-answer"><p>Often, yes. As oestrogen falls, fat storage tends to shift from the hips towards the abdomen, so waist-to-hip ratio can rise even if weight stays the same. That shift is one reason heart disease risk increases after menopause, and it is a good time to start tracking your waist.</p></div></details>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  document.querySelectorAll('.faq-block').forEach(function(block){
+    block.querySelectorAll('details.faq-item').forEach(function(el){
+      el.addEventListener('toggle',function(){
+        if(this.open){
+          block.querySelectorAll('details.faq-item').forEach(function(other){
+            if(other!==el) other.removeAttribute('open');
+          });
+        }
+      });
+    });
+  });
+})();
+</script>
+
+<style>
+.eeat-section{background:#F2F7F3;border-top:1px solid #C8D9CC;margin-top:24px;padding:12px 0 6px}
+.eeat-inner{max-width:800px;margin:0 auto;padding:0 24px}
+.eeat-refs-heading{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#3B6A3A;margin-bottom:10px}
+.eeat-refs-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.eeat-refs-list li{font-size:13px;color:#4A5568;line-height:1.6;padding-left:16px;position:relative}
+.eeat-refs-list li::before{content:"›";position:absolute;left:0;color:#3B6A3A;font-weight:700}
+.eeat-refs-list a{color:#3B6A3A;text-decoration:underline;word-break:break-word}
+.eeat-refs-list a:hover{color:#0A3D2A}
+.eeat-author{margin-top:6px;padding-top:5px;border-top:1px solid #C8D9CC;font-size:12px;color:#718096;line-height:1.6}
+.eeat-disclaimer{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #C8D9CC;border-left:4px solid #3B6A3A;border-radius:0;padding:14px 18px;margin-bottom:24px}
+.eeat-disclaimer-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.eeat-disclaimer p{font-size:13px;color:#4A5568;line-height:1.6;margin:0}
+/* Remove gap between content and footer */
+.calc-page{padding-bottom:0}
+.site-footer{margin-top:0}
+</style>
+<!-- ── E-E-A-T: ABOUT THIS CALCULATOR ── -->
+<section class="eeat-section" aria-label="About this calculator">
+  <div class="eeat-inner">
+    <div class="eeat-disclaimer">
+      <span class="eeat-disclaimer-icon">⚕</span>
+      <p><strong>Medical disclaimer:</strong> This tool is for informational and educational purposes only. It does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional regarding any health questions or concerns.</p>
+    </div>
+    <h3 class="eeat-refs-heading">Clinical References</h3>
+    <ul class="eeat-refs-list">
+          <li>World Health Organization. <em>Waist circumference and waist–hip ratio: report of a WHO expert consultation, Geneva, 8–11 December 2008.</em> Geneva: WHO; 2011. <a href="https://www.who.int/publications/i/item/9789241501491" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Yusuf S, Hawken S, Ôunpuu S, et al.; INTERHEART Study Investigators. Obesity and the risk of myocardial infarction in 27,000 participants from 52 countries: a case-control study. <em>Lancet.</em> 2005;366(9497):1640–1649. <a href="https://doi.org/10.1016/S0140-6736(05)67663-5" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Lear SA, James PT, Ko GT, Kumanyika S. Appropriateness of waist circumference and waist-to-hip ratio cutoffs for different ethnic groups. <em>Eur J Clin Nutr.</em> 2010;64(1):42–61. <a href="https://doi.org/10.1038/ejcn.2009.70" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+          <li>Ashwell M, Gunn P, Gibson S. Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors: systematic review and meta-analysis. <em>Obes Rev.</em> 2012;13(3):275–286. <a href="https://pubmed.ncbi.nlm.nih.gov/22106927/" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+    </ul>
+    <p class="eeat-author">Content prepared by the <strong>SageMyHealth editorial team</strong>, drawing on peer-reviewed clinical literature and established medical guidelines. Last reviewed: <strong>December 2026</strong>.</p>
+  </div>
+</section>
+
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/sage-logo-footer.png" alt="SageMyHealth" style="height:37px;width:auto;object-fit:contain;" />
+        </div>
+        <p>Free, trusted health calculators with warm guidance — helping you understand your numbers.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Calculators</h5>
+        <ul>
+          <li><a href="bmi.html">BMI</a></li>
+          <li><a href="tdee.html">Daily Calories</a></li>
+          <li><a href="waist-to-height.html">Waist-to-Height</a></li>
+          <li><a href="blood-pressure.html">Blood Pressure</a></li>
+          <li><a href="blood-glucose.html">Blood Glucose</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="../index.html#categories">Body Composition</a></li>
+          <li><a href="../index.html#categories">Cardiovascular</a></li>
+          <li><a href="../index.html#categories">Mental Health</a></li>
+          <li><a href="../index.html#categories">Nutrition</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Info</h5>
+        <ul>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 SageMyHealth.com — All rights reserved.</p>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+  var currentUnit = 'cm', currentSex = '';
+  var CM_PER_IN = 2.54;
+
+  // WHO expert consultation (2008): waist-to-hip ratio and waist circumference cut-offs
+  var CUT = {
+    male:   { whr: 0.90, wcInc: 94, wcSub: 102 },
+    female: { whr: 0.85, wcInc: 80, wcSub: 88 }
+  };
+
+  function setSex(s) {
+    currentSex = s;
+    document.getElementById('btn-female').classList.toggle('active', s === 'female');
+    document.getElementById('btn-male').classList.toggle('active', s === 'male');
+    document.getElementById('sex-err').style.display = 'none';
+    var cm = currentUnit === 'cm';
+    document.getElementById('waist').placeholder = cm ? (s === 'male' ? '90' : '80') : (s === 'male' ? '35' : '31');
+    document.getElementById('hip').placeholder = cm ? (s === 'male' ? '100' : '98') : (s === 'male' ? '39' : '38');
+    if (document.getElementById('result-card').classList.contains('visible')) calculate();
+  }
+
+  function setUnit(u) {
+    if (u === currentUnit) return;
+    // convert values already entered instead of clearing them
+    ['waist', 'hip'].forEach(function (id) {
+      var el = document.getElementById(id), v = parseFloat(el.value);
+      if (!isNaN(v)) el.value = (u === 'in' ? v / CM_PER_IN : v * CM_PER_IN).toFixed(1);
+    });
+    currentUnit = u;
+    document.getElementById('btn-cm').classList.toggle('active', u === 'cm');
+    document.getElementById('btn-in').classList.toggle('active', u === 'in');
+    document.getElementById('waist-unit').textContent = u;
+    document.getElementById('hip-unit').textContent = u;
+    setSex(currentSex);
+  }
+
+  function fmtLen(cm) {
+    return currentUnit === 'cm' ? Math.round(cm) + ' cm' : (cm / CM_PER_IN).toFixed(1) + ' in';
+  }
+
+  function validate() {
+    var ok = true, vals = {};
+    var lim = currentUnit === 'cm' ? { waist: [40, 200], hip: [50, 200] } : { waist: [16, 80], hip: [20, 80] };
+    ['sex-err', 'waist-err', 'hip-err', 'ratio-err'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
+    if (!currentSex) { document.getElementById('sex-err').style.display = 'block'; ok = false; }
+    ['waist', 'hip'].forEach(function (id) {
+      var el = document.getElementById(id), v = parseFloat(el.value);
+      el.style.borderColor = '';
+      if (isNaN(v) || v < lim[id][0] || v > lim[id][1]) {
+        document.getElementById(id + '-err').style.display = 'block';
+        el.style.borderColor = '#DC2626';
+        ok = false;
+      } else vals[id] = v;
+    });
+    if (ok) {
+      var r = vals.waist / vals.hip;
+      if (r < 0.5 || r > 1.5) { document.getElementById('ratio-err').style.display = 'block'; ok = false; }
+    }
+    if (!ok) { document.getElementById('result-card').classList.remove('visible'); return null; }
+    var f = currentUnit === 'cm' ? 1 : CM_PER_IN;
+    return { waistCm: vals.waist * f, hipCm: vals.hip * f, ratio: vals.waist / vals.hip };
+  }
+
+  var LEVEL = [
+    { key: 'low', band: 'band-healthy',    color: '#16A34A', bg: '#F0FDF4', border: '#16A34A' },
+    { key: 'inc', band: 'band-overweight', color: '#D97706', bg: '#FEFCE8', border: '#D97706' },
+    { key: 'sub', band: 'band-very-high',  color: '#DC2626', bg: '#FEF2F2', border: '#DC2626' }
+  ];
+
+  var TIPS = {
+    low: [
+      'Keep up the habits that support this — regular activity, a fibre-rich diet, limited alcohol and good sleep.',
+      'Re-measure once or twice a year, or sooner if your weight or routine changes.',
+      'Pair this with your waist-to-height ratio for a fuller picture of central fat.'
+    ],
+    inc: [
+      'Aim to bring your waist below the WHO action level — even a few centimetres makes a measurable difference.',
+      'Build towards 150 minutes a week of moderate aerobic activity; it targets visceral fat directly.',
+      'Cut back on sugary drinks, refined carbohydrates and alcohol, which are closely linked to abdominal fat.',
+      'Ask your doctor about a blood pressure check and an HbA1c or fasting glucose test.'
+    ],
+    sub: [
+      'Book a metabolic health check: blood pressure, HbA1c or fasting glucose, and a cholesterol panel.',
+      'Set a realistic first goal — a 5–10 cm reduction in waist size meaningfully lowers cardiometabolic risk.',
+      'Combine 150+ minutes a week of aerobic activity with strength training twice a week.',
+      'A dietitian or structured weight-management programme can make change easier to sustain.'
+    ]
+  };
+
+  function calculate() {
+    var v = validate();
+    if (!v) return;
+    var c = CUT[currentSex];
+    var r2 = Math.round(v.ratio * 100) / 100;          // judge on the 2-decimal value shown
+    var whrHigh = r2 >= c.whr;
+    var wcLevel = v.waistCm >= c.wcSub ? 2 : (v.waistCm >= c.wcInc ? 1 : 0);
+    var level = Math.max(whrHigh ? 2 : 0, wcLevel);
+    var L = LEVEL[level];
+    var sexWord = currentSex === 'male' ? 'men' : 'women';
+
+    var card = document.getElementById('result-card');
+    card.classList.add('visible');
+    document.getElementById('result-band').className = 'result-band ' + L.band;
+
+    var rn = document.getElementById('r-ratio');
+    rn.textContent = r2.toFixed(2);
+    rn.style.color = L.color;
+
+    // WHO threshold box
+    var diff = Math.abs(r2 - c.whr).toFixed(2);
+    document.getElementById('half-icon').textContent = whrHigh ? '⚠️' : '✅';
+    document.getElementById('half-verdict').textContent = (whrHigh ? 'At or above' : 'Below') + ' the WHO cut-off of ' + c.whr.toFixed(2) + ' for ' + sexWord + '.';
+    document.getElementById('half-sub').textContent = !whrHigh
+      ? 'You are ' + diff + ' under the threshold for abdominal obesity.'
+      : (r2 === c.whr ? 'You are right at the threshold for abdominal obesity.' : 'You are ' + diff + ' above the threshold for abdominal obesity.');
+
+    // Both WHO measures
+    var chipCls = ['risk-healthy', 'risk-overweight', 'risk-very-high'];
+    var chipTxt = ['Lower risk', 'Increased', 'Substantially increased'];
+    document.getElementById('m-whr').textContent = r2.toFixed(2);
+    document.getElementById('m-whr-cut').textContent = 'WHO cut-off for ' + sexWord + ': ' + c.whr.toFixed(2);
+    var a = document.getElementById('m-whr-chip'); a.className = 'sev-risk ' + chipCls[whrHigh ? 2 : 0]; a.textContent = chipTxt[whrHigh ? 2 : 0];
+    document.getElementById('m-wc').textContent = fmtLen(v.waistCm);
+    document.getElementById('m-wc-cut').textContent = 'Increased from ' + fmtLen(c.wcInc) + ' · high from ' + fmtLen(c.wcSub);
+    var b2 = document.getElementById('m-wc-chip'); b2.className = 'sev-risk ' + chipCls[wcLevel]; b2.textContent = chipTxt[wcLevel];
+
+    // Scale for the chosen sex and unit
+    document.getElementById('range-low').textContent = 'Ratio < ' + c.whr.toFixed(2) + ', waist < ' + fmtLen(c.wcInc);
+    document.getElementById('range-inc').textContent = 'Waist ' + fmtLen(c.wcInc) + ' – ' + fmtLen(c.wcSub - 1);
+    document.getElementById('range-sub').textContent = 'Ratio ≥ ' + c.whr.toFixed(2) + ' or waist ≥ ' + fmtLen(c.wcSub);
+    ['low', 'inc', 'sub'].forEach(function (k, i) {
+      var el = document.getElementById('sev-' + k);
+      el.classList.toggle('active', i === level);
+      el.style.background = i === level ? L.bg : '';
+    });
+
+    // Message
+    var h, body;
+    if (level === 0) {
+      h = 'Your waist-to-hip ratio is in the lower-risk range.';
+      body = 'Your ratio of ' + r2.toFixed(2) + ' is below the WHO cut-off for ' + sexWord + ', and your waist is below the WHO action level. More of your body fat is stored in a lower-risk pattern, which is associated with healthier blood sugar, blood pressure and cholesterol.';
+    } else if (level === 1) {
+      h = 'Your ratio is below the cut-off, but your waist size adds some risk.';
+      body = 'Your waist-to-hip ratio is under the WHO threshold, but a waist of ' + fmtLen(v.waistCm) + ' is above the level where the WHO considers metabolic risk to be increased for ' + sexWord + '. Larger hips can keep the ratio low even when abdominal fat is rising, so it is worth acting on your waist measurement now.';
+    } else if (whrHigh) {
+      h = 'Your waist-to-hip ratio is above the WHO threshold.';
+      body = 'A ratio of ' + r2.toFixed(2) + ' meets the WHO definition of abdominal obesity for ' + sexWord + ', which carries a substantially increased risk of type 2 diabetes and heart disease. In the INTERHEART study, people with the highest ratios had about two and a half times the odds of a heart attack. The good news: reducing abdominal fat lowers risk, often before the scale moves much.';
+    } else {
+      h = 'Your waist circumference is in the high-risk range.';
+      body = 'Your ratio is below the WHO cut-off, but a waist of ' + fmtLen(v.waistCm) + ' is at the level the WHO links to substantially increased metabolic risk for ' + sexWord + '. Waist size on its own is a strong signal, so it deserves the same attention as a high ratio.';
+    }
+    var mb = document.getElementById('msg-block');
+    mb.style.background = L.bg;
+    mb.style.borderLeftColor = L.border;
+    document.getElementById('msg-heading').textContent = h;
+    document.getElementById('msg-body').textContent = body;
+
+    var tips = TIPS[L.key].concat(['Of South Asian, Chinese or Japanese ancestry? Many guidelines use a lower waist cut-off of 90 cm for men, because risk rises at smaller waist sizes.']);
+    var tl = document.getElementById('tips-list');
+    tl.innerHTML = '';
+    tips.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; tl.appendChild(li); });
+
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  ['waist', 'hip'].forEach(function (id) {
+    document.getElementById(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') calculate(); });
+  });
+</script>
+
+
+<script>
+  /* Mobile menu */
+  function openMobileMenu() {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMobileMenu(); });
+</script>
+
+</body>
+</html>

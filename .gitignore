@@ -1,0 +1,16 @@
+# Files that should never be published to sagemyhealth.com
+
+# macOS folder metadata
+.DS_Store
+**/.DS_Store
+
+# Social media content (Instagram / TikTok scripts)
+WhatTheFact_*
+
+# Unpublished drafts
+_drafts/
+
+# Working images not used by any page
+cooking.png
+cooking (1).png
+images/Logomark_*.png

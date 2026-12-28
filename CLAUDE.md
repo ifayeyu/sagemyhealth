@@ -9,6 +9,16 @@
 
 ---
 
+## Categorization — SINGLE SOURCE OF TRUTH
+- **`calculators.json`** (repo root) is the ONE place that defines categories and which calculator belongs where. Never hand-edit category assignments in multiple files.
+- Each calculator entry has: `file`, `title`, `blurb`, `category` (canonical slug → drives its breadcrumb + calc-tag), optional `also_in` (extra category pages to cross-list on, e.g. breast cancer appears on Cancer Risk without leaving Women's Health), and `status` (`live` or `coming-soon`).
+- Categories carry a `group` (homepage band) and optional `subgroups` (splits a hub page into labelled sections, e.g. Mind & Brain). `groups` (top-level) lists the band order. `retired` maps an old merged-away slug → its new slug; the generator writes a meta-refresh **redirect stub** at the old URL and prunes it from the sitemap.
+- After editing the manifest, run **`python3 scripts/sync_calc_tags.py`** (rewrites each calculator's on-page calc-tag + breadcrumb + JSON-LD breadcrumb from the manifest) **then `python3 scripts/generate_site.py`** — it regenerates every `categories/*.html` hub page (grouped/sub-grouped), the homepage grouped category grid + stat numbers + search index, the retired-category redirect stubs, and the sitemap.
+- Run **`python3 scripts/check_consistency.py`** before deploying — it fails (exit 1) if any calculator's on-page `calc-tag` disagrees with the manifest, if a file is orphaned (on disk but not in the manifest), or if homepage counts / stats / sitemap drift.
+- `calculators.json` and `scripts/` are BUILD TOOLING — they can be committed for version control but do not need to be served; the live site only needs the generated `index.html`, `categories/`, and `sitemap.xml`.
+
+---
+
 ## Tech constraints
 - Pure static HTML/CSS/JS — **no frameworks, no imports, no build step**
 - Each file is 100% self-contained (all CSS in `<style>`, all JS at bottom of `<body>`)
